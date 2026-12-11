@@ -1,0 +1,15 @@
+{
+  "slug": "workload-identity",
+  "title": "Workload Identity Field Course",
+  "desc": "A free, interactive course on workload identity, SPIFFE and SPIRE: why static secrets fail, how attestation, SPIFFE IDs and SVIDs work, what SPIRE does behind the scenes, mTLS and rotation, Kubernetes and service mesh, keyless cloud access, federation and platform rollout.",
+  "kicker": "Self-paced course · 11 modules · about 60 minutes · beginner to practitioner",
+  "src": "How software proves who it is without passwords or API keys. <a href=\"https://spiffe.io/\" target=\"_blank\" rel=\"noopener\">SPIFFE</a> and SPIRE explained simply, from the first certificate to a platform-wide rollout, with diagrams and simulators. Based on the SPIFFE specifications and SPIRE 1.16 (November 2026).",
+  "light": "--accent:#7C3AED; --accent-ink:#FFFFFF; --accent-soft:#EFE7FE;",
+  "dark": "--accent:#C4A8FF; --accent-ink:#0E1220; --accent-soft:#2C2150;",
+  "reviewed": "December 2026",
+  "disclaimer": "An independent study guide, not affiliated with or endorsed by the SPIFFE project, the CNCF or any cloud provider.",
+  "widgets": [
+    "core",
+    "diagrams"
+  ]
+}

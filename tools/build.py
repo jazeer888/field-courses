@@ -6,6 +6,7 @@ Each course folder holds:
                widgets: names of shared widget packs in tools/widgets/ (<name>.js + optional <name>.css)
   content.js   the M content array and D data, then a line /*@@WIDGETS@@*/,
                then the course's own widgets (W.name = function(el){...})
+  style.css    optional: the course's own CSS (diagrams, widget layouts)
 
 The page gets the current design from tools/design/, so a new course looks like the rest.
 
@@ -31,6 +32,8 @@ def build(slug):
     packs = [fc.HERE / "widgets" / w for w in c.get("widgets", [])]
     widgets = "\n".join(p.with_suffix(".js").read_text().strip() for p in packs)
     css = "\n".join(p.with_suffix(".css").read_text() for p in packs if p.with_suffix(".css").exists())
+    if (d / "style.css").exists():
+        css += "\n" + (d / "style.css").read_text()
     engine = fc.design("engine.js").replace("@@SLUG@@", slug).replace("@@SHELL@@", fc.shell(c.get("refp", "")))
     page = f"""<!doctype html>
 <html lang="en">

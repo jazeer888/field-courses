@@ -9,6 +9,8 @@
   "reviewed": "December 2026",
   "disclaimer": "An independent study guide, not affiliated with or endorsed by Google.",
   "widgets": [
+    "core",
+    "diagrams",
     "well-architected"
   ]
 }

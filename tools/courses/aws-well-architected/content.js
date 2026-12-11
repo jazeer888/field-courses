@@ -21,6 +21,7 @@ const M = [
       <div class="part"><h4>Part III · Use it</h4><div class="sub">Reviews, tools and your checklist</div><ol start="8">
         <li>Reviews, the Well-Architected Tool and lenses</li><li>Final review, cheat sheet and checklist</li></ol></div>
     </div>`},
+  {t:"widget", w:"store", h:"The pillars on one architecture", plain:"A building inspector walks around one house and asks different questions: will it stand, is it locked, what does it cost to heat, how easy is it to repair? The pillars do the same for one cloud design.", intro:"One online store on AWS. Start with the overview, then press Next step to light up what each pillar looks at.", tip:"Keep this picture in mind. Every module that follows zooms in on one pillar of this same store."},
   {t:"quiz", q:"What is the AWS Well-Architected Framework, in one line?", o:[
      "A certification exam that proves an architecture is secure",
      "A list of AWS services you are required to use",
@@ -41,20 +42,15 @@ const M = [
     </div>
     <p>A <b>workload</b> is the thing you review: in the Well-Architected Tool's words, a set of components that deliver business value. An online store, a payments API or a data pipeline can each be one workload.</p>`,
    tip:"Sustainability is the newest pillar and the one people forget. If someone lists five pillars, they learned an older version."},
-  {t:"text", h:"The November 2026 structure: foundations, then workloads", plain:"Before you inspect each flat in a building, you check the foundations they all share. AWS now splits the framework the same way: things you set up once for the whole organization, and things you check for each workload.", html:`
+  {t:"text", h:"The November 2026 structure: foundations, then workloads", wide:true, plain:"Before you inspect each flat in a building, you check the foundations they all share. AWS now splits the framework the same way: things you set up once for the whole organization, and things you check for each workload.", get html(){return `
     <p>On 16 November 2026 AWS consolidated the six separate pillar whitepapers into one Framework document, moved almost every best practice to a standard template, and added a new area called <b>Cloud Foundations</b>.</p>
-    <div class="tree">AWS Well-Architected Framework
-├─ Cloud Foundations    set up once for the whole organization
-│   └─ 7 capabilities   multi-account environment, identity and access,
-│                       central observability, resources and inventory,
-│                       security and compliance, cloud financial
-│                       management, networking and connectivity
-└─ Cloud Workloads      checked for every workload
-    └─ 6 pillars
-        └─ capabilities           e.g. REL09 (backups)
-            └─ best practices     e.g. REL09-BP01 Identify and back up
-                                       all data that needs to be backed up</div>
-    <p>Best practice IDs read as <b>pillar + capability number + BP + number</b>. REL09-BP01 is the first best practice in the ninth reliability capability. You'll see IDs like SEC02-BP02 and COST01-BP01 throughout this course.</p>`,
+    ${dgWrap(pillarsSVG({label:"The AWS Well-Architected Framework as a house: six pillars hold up each workload, lenses add questions for kinds of workload, and Cloud Foundations sits underneath for the whole organization.",
+   roof:"Cloud Workloads: checked for every workload",
+   pillars:[[["Operational","excellence"],"OPS"],[["Security"],"SEC"],[["Reliability"],"REL"],[["Performance","efficiency"],"PERF"],[["Cost","optimization"],"COST"],[["Sustainability"],"SUS"]],
+   band:["Lenses","add questions for a kind of workload: Serverless, SaaS, Generative AI, Machine Learning, IoT…"],
+   detail:"Each pillar → capabilities (e.g. REL09, backups) → best practices (e.g. REL09-BP01)",
+   base:["Cloud Foundations","set up once for the whole organization",["7 capabilities: multi-account environment · identity and access · central observability ·","resources and inventory · security and compliance · cloud financial management ·","networking and connectivity"]]}),"The framework as a house: Cloud Foundations underneath, six pillars for every workload, lenses across them.")}
+    <p>Best practice IDs read as <b>pillar + capability number + BP + number</b>. REL09-BP01 is the first best practice in the ninth reliability capability. You'll see IDs like SEC02-BP02 and COST01-BP01 throughout this course.</p>`;},
    tip:"Older blogs and courses talk about per-pillar 'design principles' and separate pillar whitepapers. The questions they describe still exist, but the current document is organized by capabilities. When the two disagree, go with the current AWS docs."},
   {t:"text", h:"Words you'll hear in every review", html:`
     <dl class="glo">
@@ -71,13 +67,17 @@ const M = [
   {t:"widget", w:"sort_pillars", h:"Sort it: which pillar?", plain:"Every best practice lives in exactly one pillar, even when it helps others too. Sorting a few real ones is the fastest way to get a feel for what each pillar cares about.",
    intro:"These are real best practices from the current framework. Put each one in its pillar.",
    tip:"Several of these help more than one pillar. Autoscaling saves money too, and backups matter for security. The pillar is where AWS files it, based on its main purpose."},
-  {t:"text", h:"The shared responsibility model", plain:"When you rent a flat, the landlord keeps the roof and the wiring safe, and you lock your own front door. AWS looks after the cloud itself; you look after what you put in it.", html:`
+  {t:"text", h:"The shared responsibility model", wide:true, plain:"When you rent a flat, the landlord keeps the roof and the wiring safe, and you lock your own front door. AWS looks after the cloud itself; you look after what you put in it.", get html(){return `
     <p>AWS is responsible for security <b>of</b> the cloud: the hardware, software, networking and facilities that run every service. You are responsible for security <b>in</b> the cloud, and how much that covers depends on the service.</p>
     <div class="tw"><table><thead><tr><th>Service type</th><th>Example</th><th>You manage</th></tr></thead><tbody>
       <tr><td>Infrastructure you configure</td><td>Amazon EC2 virtual servers</td><td>The guest operating system and its patches, application software, and security group (firewall) rules.</td></tr>
       <tr><td>Managed services</td><td>Amazon S3, Amazon DynamoDB</td><td>Data classification, encryption options, backups, versioning, replication and IAM permissions. AWS runs the servers.</td></tr>
     </tbody></table></div>
-    <p>The same idea appears in other pillars. For sustainability, AWS optimizes the sustainability <b>of</b> the cloud (efficient shared infrastructure, renewable power, water stewardship) and you optimize sustainability <b>in</b> the cloud (how much you run and for how long).</p>`,
+    ${dgWrap(sharedSVG({label:"Shared responsibility on AWS: with EC2 you manage the operating system, application, settings and data; with managed services such as S3 and DynamoDB AWS runs the servers and software while you manage settings, data and access. AWS always secures hosts, network and facilities.", prov:"AWS",
+   cols:[["Infrastructure you configure","e.g. Amazon EC2"],["Managed services","e.g. Amazon S3, DynamoDB"]],
+   rows:["Data and access (IAM)","Settings: firewall rules, backups","Application software","Operating system and patches","Hosts, network, facilities"],
+   cells:[["you","you"],["you","you"],["you","prov"],["you","prov"],["prov","prov"]]}),"The line moves with the service: the more AWS manages, the less you patch. Data and access are always yours.")}
+    <p>The same idea appears in other pillars. For sustainability, AWS optimizes the sustainability <b>of</b> the cloud (efficient shared infrastructure, renewable power, water stewardship) and you optimize sustainability <b>in</b> the cloud (how much you run and for how long).</p>`;},
    tip:"Managed services move work to AWS, but never all of it. Permissions and data classification are always yours."},
   {t:"quiz", q:"Your team runs a web app on Amazon EC2 instances. A critical vulnerability is announced in the Linux kernel. Who patches the operating system on those instances?", o:[
      "Your team, because the guest operating system on EC2 is the customer's responsibility",
@@ -102,7 +102,7 @@ const M = [
       <tr><td><b>Change management</b></td><td class="num">REL06–REL08</td><td>Do you monitor, adapt to demand and deploy changes safely?</td></tr>
       <tr><td><b>Failure management</b></td><td class="num">REL09–REL13</td><td>Can you back up, withstand failures, test them and recover from disaster?</td></tr>
     </tbody></table></div>`},
-  {t:"text", h:"Availability in numbers", plain:"\"Three nines\" sounds close to perfect, but it still allows a working day of downtime a year. Each extra nine cuts the allowed downtime by ten, and usually costs a lot more to reach.", html:`
+  {t:"text", h:"Availability in numbers", wide:true, plain:"\"Three nines\" sounds close to perfect, but it still allows a working day of downtime a year. Each extra nine cuts the allowed downtime by ten, and usually costs a lot more to reach.", get html(){return `
     <p><b>Availability</b> is the percentage of time a workload is available for use.</p>
     <div class="tw"><table><thead><tr><th>Availability</th><th>Downtime allowed per year</th></tr></thead><tbody>
       <tr><td class="num">99%</td><td>3 days 15 hours</td></tr>
@@ -112,18 +112,20 @@ const M = [
       <tr><td class="num">99.999%</td><td>5 minutes</td></tr>
     </tbody></table></div>
     <p>Two rules do most of the math. <b>Hard dependencies multiply</b>: three components at 99.99% in a chain give 99.99% × 99.99% × 99.99% ≈ 99.97%. <b>Independent redundant copies</b> combine the other way: two copies at 99.9% fail together only 0.1% × 0.1% of the time, so the pair reaches 99.9999%.</p>
-    <p>You can also estimate availability from how often things fail and how fast you fix them: <span class="mono">MTBF ÷ (MTBF + MTTR)</span>. A component that fails every 150 days and takes 1 hour to repair is about 99.97% available.</p>`,
+    ${dgWrap(availSVG(),"Chains multiply, so every extra hard dependency lowers the total. Independent copies multiply the chance of failure instead, so the pair is far more available than either copy.")}
+    <p>You can also estimate availability from how often things fail and how fast you fix them: <span class="mono">MTBF ÷ (MTBF + MTTR)</span>. A component that fails every 150 days and takes 1 hour to repair is about 99.97% available.</p>`;},
    tip:"AWS also separates the data plane (the part that serves requests) from the control plane (the part that creates and changes resources). Data planes generally aim for higher availability, so a highly available design shouldn't need to create new resources during a failure to keep working."},
   {t:"widget", w:"avail", h:"Calculate: what does the whole store achieve?", plain:"A chain is as weak as its links multiplied together. Adding a second copy of a weak link helps a lot. Adding copies of a link you can't control doesn't help at all.",
    intro:"An online store needs every one of these four parts to take an order. Change each part's availability and how many independent copies run, and watch the whole workload against a 99.9% target.",
    tip:"Start by adding a second copy of the app servers and the database. Then notice that the payment provider now limits you, and you can't add copies of someone else's API. That's when you design for graceful degradation, for example accepting the order and charging later. The figures here are illustrative, not published AWS SLAs."},
-  {t:"text", h:"Recovery objectives: RTO and RPO", plain:"If your laptop is stolen, two questions matter: how long until you're working again, and how much work you lost since the last backup. RTO is the first question, RPO is the second.", html:`
+  {t:"text", h:"Recovery objectives: RTO and RPO", wide:true, plain:"If your laptop is stolen, two questions matter: how long until you're working again, and how much work you lost since the last backup. RTO is the first question, RPO is the second.", get html(){return `
     <ul>
       <li><b>Recovery time objective (RTO)</b>: the maximum acceptable delay between the interruption of service and its restoration.</li>
       <li><b>Recovery point objective (RPO)</b>: the maximum acceptable time since the last data recovery point. In other words, how much data you can afford to lose.</li>
     </ul>
+    ${dgWrap(rtoSVG(),"RPO looks back from the disaster to the last recovery point; RTO looks forward to when service is back.")}
     <p>Both are business decisions, not technical ones. Best practice REL13-BP01 is to define them per workload, and REL13-BP02 is to use a recovery strategy that actually meets them.</p>
-    <p>One trap catches many teams: <b>replication is not a backup</b>. If someone deletes a table or ransomware encrypts your data, replication copies the damage to the other side within seconds. You still need point-in-time backups (REL09-BP01), and they should be secured and encrypted (REL09-BP02).</p>`},
+    <p>One trap catches many teams: <b>replication is not a backup</b>. If someone deletes a table or ransomware encrypts your data, replication copies the damage to the other side within seconds. You still need point-in-time backups (REL09-BP01), and they should be secured and encrypted (REL09-BP02).</p>`;}},
   {t:"widget", w:"dr", h:"Pick a disaster recovery strategy", plain:"Insurance gets more expensive the faster it pays out. Disaster recovery works the same way: the shorter your RTO and RPO, the more of a second environment you keep running all the time.",
    intro:"Set the business's recovery targets, and the widget picks the cheapest of AWS's four strategies that meets both. Click any strategy to see how it works.",
    tip:"Ask the business what an hour of downtime and an hour of lost orders actually cost. That number, not engineering taste, decides between pilot light and warm standby."},
@@ -187,7 +189,7 @@ const M = [
       <tr><td><b>Continuous optimization</b></td><td class="num">COST08–COST10</td><td>Keep reviewing as prices, services and usage change</td></tr>
     </tbody></table></div>
     <p>Examples from COST01: establish cloud budgets and forecasts (BP01), implement goals and targets (BP02), track the project lifecycle (BP03), and keep up to date with new service releases (BP04).</p>`},
-  {t:"text", h:"Waste versus trade-off", plain:"Throwing away food you never eat is waste. Skipping meals to save money is a trade-off, and you pay for it somewhere else. Good cost work removes the first kind and makes the second kind on purpose.", html:`
+  {t:"text", h:"Waste versus trade-off", wide:true, plain:"Throwing away food you never eat is waste. Skipping meals to save money is a trade-off, and you pay for it somewhere else. Good cost work removes the first kind and makes the second kind on purpose.", get html(){return `
     <p>The common levers, roughly in the order to pull them:</p>
     <ol>
       <li><b>Remove what nobody uses</b>: unattached disks, old snapshots, idle load balancers, forgotten test environments.</li>
@@ -196,7 +198,8 @@ const M = [
       <li><b>Commit</b>: for the steady baseline that's left, use Savings Plans or Reserved Instances in exchange for a lower rate.</li>
       <li><b>Pick the right storage class</b>: move old data to cheaper tiers.</li>
     </ol>
-    <p>Anything after that usually takes something from another pillar: fewer zones, less logging, smaller safety margins. That can still be the right call, but it's a decision, not a saving.</p>`,
+    <p>Anything after that usually takes something from another pillar: fewer zones, less logging, smaller safety margins. That can still be the right call, but it's a decision, not a saving.</p>
+    ${dgWrap(costSVG(),"Capacity sized for the peak pays for the whole red area every day. Capacity that follows demand pays only for a thin margin above it. Illustrative numbers.")}`;},
    tip:"Rightsize before you commit. A one-year commitment to oversized servers locks the waste in for a year."},
   {t:"widget", w:"costsim", h:"Simulate: cut the bill for an online store", plain:"Switch levers on and off and watch the monthly bill. Some savings are free. Some are paid for by another pillar, and the widget tells you which.",
    intro:"The store costs $9,000 a month. Try to save at least 30% without weakening reliability, security or operations.",
@@ -216,14 +219,15 @@ const M = [
 ]},
 
 { title:"Operational excellence", refs:["Pillar · OPS01–OPS07"], steps:[
-  {t:"text", h:"Prepare, operate, evolve", plain:"A good restaurant kitchen preps before service, runs service calmly with everyone knowing their station, and talks through what went wrong after closing. Operational excellence is that rhythm for software.", html:`
+  {t:"text", h:"Prepare, operate, evolve", wide:true, plain:"A good restaurant kitchen preps before service, runs service calmly with everyone knowing their station, and talks through what went wrong after closing. Operational excellence is that rhythm for software.", get html(){return `
     <p>The pillar's seven capabilities fall into three phases:</p>
     <div class="tw"><table><thead><tr><th>Phase</th><th>What it's about</th></tr></thead><tbody>
       <tr><td><b>Prepare</b></td><td>Adopt change flow processes with quality gates, mitigate deployment risks, and establish workload supportability for production.</td></tr>
       <tr><td><b>Operate</b></td><td>Observe from multiple perspectives, derive essential insights, and create an effective event response.</td></tr>
       <tr><td><b>Evolve</b></td><td>Learn and evolve from events, so the same problem doesn't come back.</td></tr>
     </tbody></table></div>
-    <p>Concrete best practices from the change capability (OPS03): adopt a configuration, build and release pipeline (BP01), test and validate any and all changes (BP02), and fully automate integration and deployment (BP04).</p>`},
+    <p>Concrete best practices from the change capability (OPS03): adopt a configuration, build and release pipeline (BP01), test and validate any and all changes (BP02), and fully automate integration and deployment (BP04).</p>
+    ${dgWrap(pipeSVG(),"Each release is small, reaches a few users first, and can be undone automatically. A bad change costs minutes, not an evening.")}`;}},
   {t:"widget", w:"deploy", h:"Simulate: ship a bad release four ways", plain:"Every team eventually ships a bug. What separates a small incident from a big one is how much of your traffic the bug reaches before you notice, and how fast you can undo it.",
    intro:"The same broken release goes out with four different deployment methods. Compare how many users are hit and for how long.",
    tip:"Canary releases only protect you if the pipeline compares the new version's health against the old one and rolls back on its own. A canary that a human has to watch is just a slower rollout."},
@@ -245,7 +249,7 @@ const M = [
 ]},
 
 { title:"Performance efficiency", refs:["Pillar · PERF01–PERF05"], steps:[
-  {t:"text", h:"Five capabilities", plain:"Picking the right vehicle matters more than driving it faster: a bicycle for the city, a lorry for a house move. Performance efficiency is picking and tuning the right resources for the job, and noticing when the job changes.", html:`
+  {t:"text", h:"Five capabilities", wide:true, plain:"Picking the right vehicle matters more than driving it faster: a bicycle for the city, a lorry for a house move. Performance efficiency is picking and tuning the right resources for the job, and noticing when the job changes.", get html(){return `
     <div class="tw"><table><thead><tr><th>ID</th><th>Capability</th></tr></thead><tbody>
       <tr><td class="num">PERF01</td><td>Validate workload performance requirements</td></tr>
       <tr><td class="num">PERF02</td><td>Compute and hardware</td></tr>
@@ -253,7 +257,8 @@ const M = [
       <tr><td class="num">PERF04</td><td>Networking and content delivery</td></tr>
       <tr><td class="num">PERF05</td><td>Monitor, test and improve workload performance</td></tr>
     </tbody></table></div>
-    <p>From PERF02: select the best compute options for your workload (BP01), configure and right-size compute resources (BP03), scale compute resources dynamically (BP04), and use hardware-based compute accelerators where they fit (BP05).</p>`,
+    <p>From PERF02: select the best compute options for your workload (BP01), configure and right-size compute resources (BP03), scale compute resources dynamically (BP04), and use hardware-based compute accelerators where they fit (BP05).</p>
+    ${dgWrap(scaleSVG(),"Two levers for speed: serve repeat work from a cache close to users, and let a rule add servers when metrics show demand rising (and remove them after).")}`;},
    tip:"PERF01 comes first for a reason. Without a written target, like 'checkout responds in under 300 ms for 95% of requests', you can't tell whether any change helped."},
   {t:"widget", w:"scale", h:"Explore: fixed servers versus autoscaling", plain:"Traffic to most systems rises in the evening and falls at night. A fixed number of servers is always either too few at the peak or too many the rest of the day.",
    intro:"This is one day of traffic for the store. Try different fixed sizes, then switch to autoscaling, and compare overloaded hours with the server-hours you pay for.",
@@ -287,14 +292,17 @@ const M = [
 ]},
 
 { title:"Reviews, the Well-Architected Tool and lenses", refs:["WA Tool","Lens Catalog"], steps:[
-  {t:"text", h:"How a review works", plain:"A review is like a health check-up: a set of standard questions, honest answers, a list of things to fix ranked by how much they matter, and a follow-up appointment.", html:`
+  {t:"text", h:"How a review works", wide:true, plain:"A review is like a health check-up: a set of standard questions, honest answers, a list of things to fix ranked by how much they matter, and a follow-up appointment.", get html(){return `
     <p>A Well-Architected Framework Review has three phases: <b>prepare</b>, <b>review</b> and <b>improve</b>. AWS stresses that it's a constructive conversation about architectural decisions, not an audit.</p>
     <ol>
       <li><b>Prepare</b>: pick the workload, get the people who build and run it in the room, and agree which pillars and lenses to cover.</li>
       <li><b>Review</b>: answer each question honestly, noting which best practices you follow. The answers produce <b>high risk issues (HRIs)</b> and <b>medium risk issues (MRIs)</b>.</li>
       <li><b>Improve</b>: list the risks, understand their business impact, choose solutions, prioritize, implement and track. Then repeat.</li>
     </ol>
-    <p>AWS's suggested rhythm: prioritize the HRIs within two to three days of the review, start the improvement plan within a week, and give the plan a duration of 90 or 180 days.</p>`,
+    <p>AWS's suggested rhythm: prioritize the HRIs within two to three days of the review, start the improvement plan within a week, and give the plan a duration of 90 or 180 days.</p>
+    ${dgWrap(reviewSVG({label:"An AWS Well-Architected review as a loop: prepare, review the questions, list high and medium risk issues, improve, then review again. The Well-Architected Tool and lenses feed it.", hot:2, center:"save a milestone, repeat",
+   inputs:[["Well-Architected Tool","questions, milestones"],["Lenses","Serverless, SaaS, AI…"]],
+   loop:[["1 · Prepare","workload, people, lenses"],["2 · Review","answer the questions"],["3 · Risks","HRIs and MRIs"],["4 · Improve","plan for 90 or 180 days"]]}),"Prepare, review, improve, then save a milestone and go round again.")}`;},
    tip:"The most common way reviews fail is answering how the system should work instead of how it does. An honest 'no' that gets fixed beats a hopeful 'yes'."},
   {t:"text", h:"The Well-Architected Tool and lenses", html:`
     <p>The <b>AWS Well-Architected Tool</b> provides a consistent process for reviewing and measuring your architecture. It's available at no cost in the AWS Management Console. In it you:</p>
@@ -321,6 +329,7 @@ const M = [
 ]},
 
 { title:"Final review", refs:["All modules"], steps:[
+  {t:"text", h:"The pillars on one architecture, revisited", wide:true, plain:"Same store, same pillars. Now you know what each one asks.", get html(){return storeRevisit();}},
   {t:"text", h:"How it all connects", wide:true, html:`
     <div class="chain"><span class="k">Cloud Foundations</span><b>→</b><span>Workload</span><b>→</b><span>6 pillars</span><b>→</b><span>Capabilities</span><b>→</b><span>Best practices</span><b>→</b><span class="k">Review</span><b>→</b><span class="x">HRIs and MRIs</span><b>→</b><span>Improvement plan</span><b>→</b><span>Milestone</span><b>→</b><span class="k">Review again</span></div>
     <p>Set up the foundations once for the organization. For each workload, walk the pillars, compare what you do with the best practices, and let the risks drive a plan. Save a milestone, fix the highest risks first, and review again.</p>
@@ -356,6 +365,9 @@ const M = [
 ];
 
 const D = {
+  cloud:{name:"AWS", zone:"Availability Zone", zones:"Availability Zones", edge:"CloudFront · AWS WAF", lb:"Elastic Load Balancing", app:"EC2 Auto Scaling", db:"Amazon RDS Multi-AZ", iam:"AWS IAM", obs:"Amazon CloudWatch",
+    p:{rel:"Reliability",sec:"Security",cost:"Cost optimization",ops:"Operational excellence",perf:"Performance efficiency",sus:"Sustainability"}, mod:{rel:2,sec:3,cost:4,ops:5,perf:6,sus:7},
+    overview:"One online store, the example used in every module. Each of the six pillars asks a different question about the same design. Underneath sits Cloud Foundations, set up once for the whole organization: accounts, identity, observability, networking and more. Press Next step to see which parts each pillar shapes."},
   P:{ops:"Operational excellence",sec:"Security",rel:"Reliability",perf:"Performance efficiency",cost:"Cost optimization",sus:"Sustainability"},
   sorters:{
     pillars:{labels:["Operational excellence","Security","Reliability","Performance efficiency","Cost optimization","Sustainability"],items:[

@@ -1,0 +1,73 @@
+/* diagrams: inline SVG that follows the theme; scrolls sideways inside its frame on narrow phones */
+.dg{border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--raise) 60%,transparent);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.dg svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--f-body)}
+.dg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5;transition:fill .25s,stroke .25s}
+.dg .zone{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 5;opacity:.7}
+.dg .zl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+.dg .t{font-size:16px;font-weight:650;fill:var(--ink)}
+.dg .s{font-size:12.5px;fill:var(--muted)}
+.dg .m{font-family:var(--f-mono);font-size:11.5px;fill:var(--ink-2)}
+.dg .ar{fill:none;stroke:color-mix(in srgb,var(--muted) 55%,transparent);stroke-width:1.6;stroke-dasharray:4 4;transition:stroke .25s,opacity .25s}
+.dg .al{font-size:12px;font-weight:600;fill:var(--muted);transition:fill .25s}
+.dg .mk-m{fill:color-mix(in srgb,var(--muted) 55%,transparent)}
+.dg .mk-a{fill:var(--accent)}
+.dg [data-k].on .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.dg [data-k].on .t{fill:var(--ink)}
+.dg .ar.on{stroke:var(--accent);stroke-width:2.6;stroke-dasharray:none}
+.dg .al.on{fill:var(--accent)}
+.dg .dim{opacity:.35}
+.dg .pick{cursor:pointer}
+.dg .pick:hover .box{stroke:var(--accent)}
+.dg .pick:focus-visible{outline:none}
+.dg .pick:focus-visible .box{stroke:var(--accent);stroke-width:2.5}
+.dg .num{fill:var(--accent);font-family:var(--f-mono);font-size:12px;font-weight:700}
+.dg .numc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dgcap{font-size:13px;color:var(--muted)}
+
+/* step-through controls under a diagram */
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stepper .pos{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.stepnote{border-left:2px solid var(--accent);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:6px;animation:enter .3s var(--ease) both}
+.stepnote b{color:var(--ink)}
+.stepnote .snip{align-self:flex-start;max-width:100%}
+
+/* swipe hint only where the diagram is wider than the screen */
+.dghint{display:none}
+@media (max-width:700px){.dghint{display:inline}p.dghint{display:block}.dg{scroll-behavior:smooth}}
+
+/* explanatory figures inside lessons */
+.dgfig{margin:4px 0 6px;display:flex;flex-direction:column;gap:8px}
+.dg .no .box{fill:color-mix(in srgb,var(--bad-soft) 75%,transparent);stroke:color-mix(in srgb,var(--bad) 55%,transparent)}
+.dg .m.acc{fill:var(--accent);font-weight:700}
+.dg .zl.lc{text-transform:none;letter-spacing:.02em;font-size:13px}
+.stepnote span{overflow-wrap:anywhere}
+
+/* extra shapes used by framework diagrams */
+.dg .ok .box{fill:color-mix(in srgb,var(--ok-soft) 75%,transparent);stroke:color-mix(in srgb,var(--ok) 55%,transparent)}
+.dg .hd{font-size:13.5px;font-weight:650;fill:var(--ink)}
+.dg .tx{font-size:12.5px;fill:var(--ink-2)}
+.dg .axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.dg .grid{stroke:var(--line);stroke-width:1;fill:none}
+.dg .dot{fill:var(--accent)}
+.dg .dot.bad{fill:var(--bad)}
+.dg .band{fill:color-mix(in srgb,var(--accent-soft) 80%,transparent);stroke:var(--accent);stroke-width:1.2}
+.dg .band.bad{fill:color-mix(in srgb,var(--bad-soft) 85%,transparent);stroke:var(--bad)}
+.dg .band.warn{fill:color-mix(in srgb,var(--budget) 22%,transparent);stroke:var(--budget)}
+.dg .waste{fill:color-mix(in srgb,var(--bad) 16%,transparent);stroke:none}
+.dg .ln{fill:none;stroke:var(--ink-2);stroke-width:2}
+.dg .ln.acc{stroke:var(--accent);stroke-width:2.6}
+.dg .ln.cap{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4}
+.dg .roof{fill:color-mix(in srgb,var(--accent-soft) 70%,transparent);stroke:var(--accent);stroke-width:1.5}
+.dg .cell{stroke-width:1.5}
+.dg .cell.you{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .cell.prov{fill:var(--surface);stroke:var(--line)}
+.dg .cell.both{fill:color-mix(in srgb,var(--accent-soft) 45%,var(--surface));stroke:var(--accent);stroke-dasharray:4 3}
+.dg .ct{font-size:12.5px;font-weight:650}
+.dg .ct.you{fill:var(--accent)}
+.dg .ct.prov{fill:var(--muted)}
+.dg .ct.both{fill:var(--accent)}
+.dg .pl rect{stroke-width:1.2}
+.dg .pl text{font-size:12px;font-weight:700}
+.dg .pl.h rect{fill:var(--bad-soft);stroke:var(--bad)} .dg .pl.h text{fill:var(--bad)}
+.dg .pl.m rect{fill:color-mix(in srgb,var(--budget) 22%,transparent);stroke:var(--budget)} .dg .pl.m text{fill:var(--ink-2)}
+.dg .pl.l rect{fill:var(--ok-soft);stroke:var(--ok)} .dg .pl.l text{fill:var(--ok)}

@@ -1,36 +1,4 @@
-/* ---------- shared helpers for the Well-Architected courses ---------- */
-const pct=p=>{let s=(p*100).toFixed(4); s=s.replace(/0+$/,"").replace(/\.$/,""); return s+"%";};
-function dur(min){
-  if(min<1) return Math.round(min*60)+" s";
-  if(min<60) return (min<10?+min.toFixed(1):Math.round(min))+" min";
-  if(min<1440){const h=Math.floor(min/60),m=Math.round(min%60);return h+" h"+(m?" "+m+" min":"");}
-  const d=Math.floor(min/1440),h=Math.round((min%1440)/60);return d+" days"+(h?" "+h+" h":"");
-}
-const money=n=>"$"+Math.round(n).toLocaleString("en-US");
-
-/* card reveal: list of {k,t,s,btn,r:[[tag,text,cls]]} */
-function cards(el,key,list){
-  S.w[key]=S.w[key]||{};
-  const st=S.w[key];
-  el.innerHTML=`<div class="grid2">${list.map((c,i)=>`<div class="pc">${c.k?`<span class="ref" style="align-self:flex-start">${esc(c.k)}</span>`:""}<h4>${esc(c.t)}</h4>${c.s?`<p style="font-size:14px;color:var(--muted)">${esc(c.s)}</p>`:""}
-    ${st[i]?`<div class="more">${c.r.map(r=>`<span class="tag ${r[2]||"a"}">${esc(r[0])}</span><span>${esc(r[1])}</span>`).join("")}</div>`:`<button class="link" type="button" data-i="${i}">${esc(c.btn||"Show what it means")} →</button>`}</div>`).join("")}</div>
-    <p style="font-size:13.5px;color:var(--muted)">${Object.keys(st).length} of ${list.length} opened</p>`;
-  el.querySelectorAll(".link").forEach(b=>b.onclick=()=>{st[b.dataset.i]=1;save();cards(el,key,list);});
-}
-
-/* stage picker: list of {s,t,pill,cls,p,ul:[],ulh} */
-function stages(el,key,list){
-  const v=S.w[key]==null?0:S.w[key];
-  const c=list[v];
-  el.innerHTML=`<div class="stages">${list.map((s,i)=>`<button type="button" class="stage ${i===v?"on":""}" data-i="${i}"><span class="s">${esc(s.s)}</span><b>${esc(s.t)}</b></button>`).join("")}</div>
-    <div class="detail">${c.pill?`<span class="pill ${c.cls||"off"}" style="align-self:flex-start">${esc(c.pill)}</span>`:""}<p>${esc(c.p)}</p>${c.ul?`<div class="wlabel">${esc(c.ulh||"In practice")}</div><ul>${c.ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;
-  el.querySelectorAll(".stage").forEach(b=>b.onclick=()=>{S.w[key]=+b.dataset.i;save();stages(el,key,list);});
-}
-
-Object.keys(D.sorters||{}).forEach(k=>{W["sort_"+k]=el=>sorter(el,"so_"+k,D.sorters[k].items,D.sorters[k].labels);});
-Object.keys(D.cards||{}).forEach(k=>{W["cards_"+k]=el=>cards(el,"ca_"+k,D.cards[k]);});
-Object.keys(D.stages||{}).forEach(k=>{W["stages_"+k]=el=>stages(el,"st_"+k,D.stages[k]);});
-
+/* ---------- Well-Architected course widgets (need the core pack) ---------- */
 /* ---------- availability calculator: chain of components, each with copies ---------- */
 W.avail=function(el){
   const A=D.avail, L=[99,99.5,99.9,99.95,99.99];
@@ -151,25 +119,219 @@ W.review=function(el){
   el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{v[b.dataset.i]=+b.dataset.v;save();W.review(el);});
 };
 
-/* ---------- results ---------- */
-W.results=function(el){
-  let tot=0,right=0,answered=0; const rows=[];
-  M.forEach((m,i)=>{let q=0,r=0,a=0; m.steps.forEach((s,j)=>{ if(s.t!=="quiz")return; q++; const x=S.ans[i+"-"+j]; if(x!=null){a++; if(x===s.a)r++;} });
-    if(q){tot+=q;right+=r;answered+=a;rows.push([i,m.title,q,a,r,m.refs.join(", ")]);}});
-  S.w.ck=S.w.ck||{};
-  const p=tot?Math.round(right/tot*100):0;
-  el.innerHTML=`<div class="stats">
-      <div class="stat"><div class="v">${right}/${tot}</div><div class="l">checkpoints correct</div></div>
-      <div class="stat"><div class="v">${answered}/${tot}</div><div class="l">checkpoints answered</div></div>
-      <div class="stat"><div class="v">${Object.keys(S.seen).length}/${total}</div><div class="l">steps completed</div></div></div>
-    <div class="notice ${p>=80?"ok":"warn"}">${answered<tot?"Some checkpoints are still unanswered. Use the module list to go back to them.":p>=80?esc(D.goodMsg):esc(D.reviseMsg)}</div>
-    <div class="tw"><table><thead><tr><th>Module</th><th>Score</th><th>Revisit</th></tr></thead><tbody>
-      ${rows.map(r=>`<tr><td>${r[0]}. ${esc(r[1])}</td><td class="num">${r[3]?r[4]+"/"+r[2]:"–"}</td><td>${esc(r[5])}</td></tr>`).join("")}</tbody></table></div>
-    <div><div class="wlabel" style="margin-bottom:8px">${esc(D.checkTitle)}</div>
-    <div class="check">${D.checklist.map((c,i)=>`<label for="ck${i}"><input type="checkbox" id="ck${i}" data-i="${i}" ${S.w.ck[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div></div>
-    <div><div class="wlabel" style="margin-bottom:6px">Read next</div><ul>
-      ${D.readNext.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join("")}
-    </ul></div>
-    <div class="starcta"><p><b>Found this course useful?</b> A star on GitHub helps other engineers find Field Courses, and tells me which courses to build next.</p><a class="starbtn" href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg> Star on GitHub</a></div>`;
-  el.querySelectorAll(".check input").forEach(c=>c.onchange=()=>{ if(c.checked)S.w.ck[c.dataset.i]=1; else delete S.w.ck[c.dataset.i]; save(); });
-};
+/* ---------- Well-Architected diagrams (need the diagrams pack and D.cloud) ---------- */
+
+/* one online store; every pillar shapes different parts of it */
+function storeSVG(hl){
+  const C=D.cloud; hl=hl||{};
+  const n=k=>hl.all||(hl.nodes||[]).includes(k), a=k=>hl.all||(hl.arrows||[]).includes(k);
+  return `<svg viewBox="0 0 800 494" role="img" aria-label="An online store on ${esc(C.name)}: customers reach a CDN and web firewall, then a load balancer in one region. App servers and a primary and standby database run in two zones. Identity, a deployment pipeline, monitoring and backups in another region sit around it.">${MK("st")}
+  ${node("users",320,8,160,52,"Customers",[],n("users"))}
+  ${node("edge",250,80,300,60,"CDN + web firewall",[C.edge],n("edge"))}
+  <rect class="zone" x="170" y="158" width="460" height="328" rx="16"/><text class="zl" x="186" y="182">Region</text>
+  ${node("lb",300,172,200,58,"Load balancer",[C.lb],n("lb"))}
+  <rect class="zone" x="186" y="252" width="200" height="200" rx="14"/><text class="zl" x="286" y="472" text-anchor="middle">${esc(C.zone)} A</text>
+  <rect class="zone" x="414" y="252" width="200" height="200" rx="14"/><text class="zl" x="514" y="472" text-anchor="middle">${esc(C.zone)} B</text>
+  ${node("appA",200,280,172,58,"App servers",[C.app],n("appA"))}
+  ${node("appB",428,280,172,58,"App servers",[C.app],n("appB"))}
+  ${node("dbA",200,362,172,76,"Database",["primary",C.db],n("dbA"))}
+  ${node("dbB",428,362,172,76,"Database",["standby",C.db],n("dbB"))}
+  ${node("iam",14,84,142,62,"Identity",[C.iam],n("iam"))}
+  ${node("pipe",14,280,142,74,"Pipeline",["tested, automated","releases"],n("pipe"))}
+  ${node("mon",644,84,142,62,"Monitoring",[C.obs],n("mon"))}
+  ${node("bak",644,362,142,76,"Backups",["a copy in","another region"],n("bak"))}
+  ${arrow("st","M400 62 L400 76",a("in"),"",0,0)}
+  ${arrow("st","M400 142 L400 168",a("in"),"",0,0)}
+  ${arrow("st","M350 232 L300 276",a("lb"),"",0,0)}
+  ${arrow("st","M450 232 L500 276",a("lb"),"",0,0)}
+  ${arrow("st","M286 340 L286 358",a("data"),"",0,0)}
+  ${arrow("st","M444 340 L364 360",a("data"),"",0,0)}
+  ${arrow("st","M376 400 L424 400",a("sync"),"",0,0)}
+  ${arrow("st","M604 400 L640 400",a("bak"),"",0,0)}
+  ${arrow("st","M160 312 L196 308",a("deploy"),"",0,0)}
+  ${arrow("st","M160 130 L190 156",a("access"),"",0,0)}
+  ${arrow("st","M610 156 L640 130",a("metrics"),"",0,0)}
+  </svg>`;
+}
+function storeSteps(){
+  const C=D.cloud, P=C.p, z=C.zones;
+  const ST=[
+    {all:true,h:"One online store, every pillar",p:C.overview},
+    {n:["lb","appA","appB","dbA","dbB","bak"],a:["lb","sync","bak"],h:P.rel,p:`Copies of the app run in two ${z} behind a load balancer, so losing one ${z.replace(/s$/,"")} doesn't take the store down. The database keeps a standby copy in the second ${z.replace(/s$/,"")}, and backups go to another region, because replication copies mistakes and deletions too.`},
+    {n:["edge","iam","dbA","dbB"],a:["access","in"],h:P.sec,p:`A web firewall at the edge filters attacks before they reach the app. Identity (${C.iam}) gives every person and service only the access it needs, with no long-lived keys pasted into code. Data is encrypted at rest and in transit.`},
+    {n:["appA","appB","edge","bak"],a:[],h:P.cost,p:"Pay for what the store actually uses: the app tier scales in at night, the steady baseline can use commitment discounts, the CDN takes load off the servers, and old backups move to cheaper storage or expire. Tags show which team owns which part of the bill."},
+    {n:["pipe","mon","appA","appB"],a:["deploy","metrics"],h:P.ops,p:`Changes reach production through an automated pipeline: infrastructure as code, small releases, gradual rollout and automatic rollback. Monitoring (${C.obs}) watches what customers experience, and every incident feeds back into improvements.`},
+    {n:["edge","lb","appA","appB"],a:["in","lb"],h:P.perf,p:"The CDN serves images and pages from close to customers. The load balancer spreads traffic, and the app tier adds servers when demand rises. Measure first, then tune: pick the right machine types, add caching, and load-test before a big sale."}];
+  if(P.sus) ST.push({n:["appA","appB","edge","bak"],a:[],h:P.sus,p:"Run only what's needed: scale in when traffic drops, prefer managed services that share infrastructure efficiently, keep data only as long as it's useful, and consider regions with lower-carbon electricity where requirements allow."});
+  return ST;
+}
+W.store=function(el){ stepFlow(el,"store",storeSVG,storeSteps()); };
+function storeRevisit(){
+  const C=D.cloud, P=C.p, M2=C.mod;
+  const rows=[["rel","Two zones, load balancer, standby database, backups in another region"],["sec","Web firewall, identity with least privilege, encrypted data"],["cost","App tier that scales in, CDN offload, backup lifecycle, tags"],["ops","Pipeline with gradual rollout and rollback, monitoring"],["perf","CDN, load balancer, autoscaling, load tests"],["sus","Scaling in, managed services, data lifecycle, region choice"]].filter(r=>P[r[0]]);
+  return `${dgWrap(storeSVG({all:true}),"The same store from module 0. Each pillar is a different question asked about the same design.")}
+    <div class="tw"><table><thead><tr><th>Pillar</th><th>Where you see it in the picture</th><th>Module</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td><b>${esc(P[r[0]])}</b></td><td>${esc(r[1])}</td><td class="num">${M2[r[0]]}</td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+/* a house: workload roof, pillars, foundation */
+function pillarsSVG(sp){
+  const n=sp.pillars.length, x0=40, w=(680-(n-1)*12)/n;
+  const col=(p,i)=>{const x=x0+i*(w+12);return `<g data-k="p${i}"><rect class="box" x="${x}" y="88" width="${w}" height="${sp.band?168:92}" rx="10"/>${p[0].map((l,j)=>`<text class="hd" x="${x+w/2}" y="${114+j*17}" text-anchor="middle" style="font-size:12.5px">${esc(l)}</text>`).join("")}<text class="m" x="${x+w/2}" y="${sp.band?158:160}" text-anchor="middle">${esc(p[1])}</text></g>`;};
+  const by=sp.band?272:202;
+  return `<svg viewBox="0 0 760 ${by+130}" role="img" aria-label="${esc(sp.label)}">
+  <polygon class="roof" points="24,74 380,14 736,74"/><text class="hd" x="380" y="58" text-anchor="middle">${esc(sp.roof)}</text>
+  ${sp.pillars.map(col).join("")}
+  ${sp.band?`<rect class="band" x="30" y="190" width="700" height="44" rx="10"/><text class="hd" x="46" y="210">${esc(sp.band[0])}</text><text class="tx" x="46" y="226">${esc(sp.band[1])}</text>`:""}
+  <text class="tx" x="380" y="${by}" text-anchor="middle">${esc(sp.detail)}</text>
+  <g data-k="base" class="on"><rect class="box" x="20" y="${by+16}" width="720" height="98" rx="12"/></g>
+  <text class="t" x="38" y="${by+44}">${esc(sp.base[0])}</text><text class="s" x="${38+sp.base[0].length*9.2}" y="${by+44}">${esc(sp.base[1])}</text>
+  ${sp.base[2].map((l,i)=>`<text class="tx" x="38" y="${by+70+i*19}">${esc(l)}</text>`).join("")}
+  </svg>`;
+}
+
+/* chain versus redundant copies */
+function availSVG(){
+  return `<svg viewBox="0 0 760 300" role="img" aria-label="Three components at 99.99% in a chain give about 99.97%. Two independent copies at 99.9% side by side give about 99.9999%.">${MK("av")}
+  <rect class="zone" x="10" y="10" width="740" height="130" rx="16"/><text class="zl" x="28" y="34">In a chain: hard dependencies multiply</text>
+  ${node("w",30,52,170,64,"Web",["99.99%"],false)}${node("a",240,52,170,64,"API",["99.99%"],false)}${node("d",450,52,170,64,"Database",["99.99%"],false)}
+  <g class="no">${node("r1",650,58,90,52,"≈ 99.97%",[],false)}</g>
+  ${arrow("av","M204 84 L236 84",false,"",0,0)}${arrow("av","M414 84 L446 84",false,"",0,0)}${arrow("av","M624 84 L646 84",true,"",0,0)}
+  <rect class="zone" x="10" y="156" width="740" height="134" rx="16"/><text class="zl" x="28" y="180">Side by side: independent copies</text>
+  ${node("c1",30,194,170,40,"Copy 1 · 99.9%",[],false)}${node("c2",30,242,170,40,"Copy 2 · 99.9%",[],false)}
+  <path class="axis" d="M204 214 L240 214 L240 262 L204 262"/>
+  ${arrow("av","M240 238 L330 238",true,"",0,0)}
+  <g class="ok">${node("r2",336,206,170,64,"≈ 99.9999%",["both must fail at once"],false)}</g>
+  <text class="tx" x="526" y="232">down only 0.1% × 0.1%</text><text class="tx" x="526" y="252">= 0.0001% of the time</text>
+  </svg>`;
+}
+
+/* recovery objectives on a timeline */
+function rtoSVG(){
+  return `<svg viewBox="0 0 760 210" role="img" aria-label="Timeline: last good backup, then the disaster, then service restored. The gap from backup to disaster is the data you can lose, measured by RPO. The gap from disaster to restoration is the downtime, measured by RTO.">${MK("rt")}
+  <rect class="band warn" x="170" y="64" width="260" height="34" rx="8"/><text class="hd" x="300" y="86" text-anchor="middle">RPO · data you can lose</text>
+  <rect class="band bad" x="430" y="64" width="220" height="34" rx="8"/><text class="hd" x="540" y="86" text-anchor="middle">RTO · time you are down</text>
+  <text class="tx" x="300" y="48" text-anchor="middle">orders written here may be gone</text><text class="tx" x="540" y="48" text-anchor="middle">customers can't order</text>
+  ${arrow("rt","M30 128 L736 128",false,"",0,0)}<text class="al" x="726" y="118" text-anchor="end">time</text>
+  <circle class="dot" cx="170" cy="128" r="7"/><circle class="dot bad" cx="430" cy="128" r="7"/><circle class="dot" cx="650" cy="128" r="7"/>
+  <text class="hd" x="170" y="160" text-anchor="middle">Last good backup</text><text class="hd" x="430" y="160" text-anchor="middle">Disaster</text><text class="hd" x="650" y="160" text-anchor="middle">Service restored</text>
+  <text class="tx" x="170" y="180" text-anchor="middle">recovery point</text><text class="tx" x="430" y="180" text-anchor="middle">a region fails, data is deleted</text><text class="tx" x="650" y="180" text-anchor="middle">back in business</text>
+  </svg>`;
+}
+
+/* flows rated by criticality */
+function flowsSVG(){
+  const row=(y,k,t,s,c,lab,on)=>`${node(k,250,y,490,70,t,[s],on)}<g class="pl ${c}"><rect x="640" y="${y+22}" width="84" height="26" rx="13"/><text x="682" y="${y+40}" text-anchor="middle">${lab}</text></g>`;
+  return `<svg viewBox="0 0 760 290" role="img" aria-label="A customer order starts three flows: checkout and payment is high criticality, order confirmation emails are medium, satisfaction surveys are low.">${MK("fl")}
+  ${node("cust",20,108,180,74,"Customer",["places an order"],false)}
+  ${row(18,"f1","Checkout and payment","must work: failure stops revenue","h","High",true)}
+  ${row(110,"f2","Order confirmation email","can wait in a queue and retry later","m","Medium",false)}
+  ${row(202,"f3","Satisfaction survey","can be paused during an incident","l","Low",false)}
+  ${arrow("fl","M204 132 L246 56",true,"",0,0)}${arrow("fl","M204 145 L246 145",false,"",0,0)}${arrow("fl","M204 158 L246 236",false,"",0,0)}
+  </svg>`;
+}
+
+/* SLO and error budget */
+function budgetSVG(){
+  return `<svg viewBox="0 0 760 236" role="img" aria-label="Over 30 days, an SLO of 99.9% leaves an error budget of 0.1%, about 43 minutes. With budget left, ship features; with the budget spent, prioritize reliability.">${MK("eb")}
+  <text class="tx" x="30" y="38">30 days of checkout requests</text><text class="tx" x="730" y="38" text-anchor="end">error budget: 0.1% ≈ 43 min</text>
+  <rect class="band" x="30" y="50" width="640" height="42" rx="8"/><text class="hd" x="350" y="76" text-anchor="middle">99.9% must succeed: the SLO</text>
+  <rect class="band warn" x="674" y="50" width="56" height="42" rx="8"/>
+  ${arrow("eb","M300 98 L200 130",false,"",0,0)}${arrow("eb","M700 98 L590 130",false,"",0,0)}
+  ${node("left",30,134,330,84,"Budget left",["ship features and run experiments"],true)}
+  <g class="no">${node("spent",400,134,330,84,"Budget spent",["pause risky launches,","fix reliability first"],false)}</g>
+  </svg>`;
+}
+
+/* who secures what */
+function sharedSVG(sp){
+  const nc=sp.cols.length, x0=290, cw=(740-x0-(nc-1)*10)/nc, rh=44, y0=sp.cols[0][1]?72:56;
+  const H=y0+sp.rows.length*(rh+8)+(sp.banner?64:8);
+  const lab={you:"You",prov:sp.prov,both:"Shared"};
+  return `<svg viewBox="0 0 760 ${H}" role="img" aria-label="${esc(sp.label)}">
+  ${sp.cols.map((c,i)=>`<text class="hd" x="${x0+i*(cw+10)+cw/2}" y="28" text-anchor="middle">${esc(c[0])}</text>${c[1]?`<text class="s" x="${x0+i*(cw+10)+cw/2}" y="47" text-anchor="middle">${esc(c[1])}</text>`:""}`).join("")}
+  ${sp.rows.map((r,j)=>{const y=y0+j*(rh+8);return `<text class="tx" x="20" y="${y+27}">${esc(r)}</text>`+sp.cells[j].map((c,i)=>`<rect class="cell ${c}" x="${x0+i*(cw+10)}" y="${y}" width="${cw}" height="${rh}" rx="10"/><text class="ct ${c}" x="${x0+i*(cw+10)+cw/2}" y="${y+27}" text-anchor="middle">${esc(lab[c])}</text>`).join("");}).join("")}
+  ${sp.banner?`<rect class="band" x="20" y="${H-56}" width="720" height="44" rx="10"/><text class="hd" x="36" y="${H-36}">${esc(sp.banner[0])}</text><text class="tx" x="36" y="${H-19}">${esc(sp.banner[1])}</text>`:""}
+  </svg>`;
+}
+
+/* fixed capacity versus capacity that follows demand */
+function costSVG(){
+  const d=[.25,.2,.18,.18,.2,.28,.4,.55,.65,.7,.72,.75,.78,.75,.72,.7,.75,.85,.97,1,.92,.7,.5,.35,.25];
+  const X=h=>60+h*27.5, Y=v=>236-v*165, fixed=1.08;
+  const curve=d.map((v,h)=>`${h?"L":"M"}${X(h).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
+  const waste=`M${X(0)} ${Y(fixed)} L${X(24)} ${Y(fixed)} `+d.slice().reverse().map((v,i)=>`L${X(24-i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ")+" Z";
+  let steps="";d.slice(0,24).forEach((v,h)=>{const c=Math.min(fixed,Math.ceil(Math.max(v,d[h+1])*1.1*10)/10);steps+=`${h?"L":"M"}${X(h)} ${Y(c).toFixed(1)} L${X(h+1)} ${Y(c).toFixed(1)} `;});
+  return `<svg viewBox="0 0 760 284" role="img" aria-label="Over a day, demand rises to an evening peak. Capacity fixed at the peak leaves a large shaded area paid for but idle. Capacity that scales with demand stays just above the demand curve.">
+  <path class="ln" d="M60 16 L82 16"/><text class="tx" x="90" y="20">demand</text>
+  <path class="ln acc" d="M160 16 L182 16"/><text class="tx" x="190" y="20">capacity that scales with demand</text>
+  <path class="ln cap" d="M420 16 L442 16"/><text class="tx" x="450" y="20">fixed capacity, sized for the peak</text>
+  <rect class="waste" x="672" y="8" width="22" height="16" rx="3"/><text class="tx" x="700" y="20">idle</text>
+  <path class="waste" d="${waste}"/>
+  <path class="axis" d="M60 238 L720 238"/>
+  <path class="ln cap" d="M${X(0)} ${Y(fixed)} L${X(24)} ${Y(fixed)}"/>
+  <path class="ln acc" d="${steps}"/>
+  <path class="ln" d="${curve}"/>
+  ${[0,6,12,18,24].map(h=>`<text class="s" x="${X(h)}" y="262" text-anchor="middle">${String(h).padStart(2,"0")}:00</text>`).join("")}
+  <text class="hd" x="${X(1)}" y="${Y(.88)}" style="fill:var(--bad)">paid for, sitting idle</text>
+  </svg>`;
+}
+
+/* gradual, reversible releases */
+function pipeSVG(){
+  return `<svg viewBox="0 0 760 236" role="img" aria-label="A change goes from commit to automated build and tests, then to a canary that gets a small share of traffic. If metrics stay healthy it rolls out to everyone; if errors rise it rolls back automatically and the team fixes it.">${MK("pp")}
+  ${node("c",20,24,130,66,"Commit",["a small change"],false)}
+  ${node("b",176,24,156,66,"Build and test",["automated"],false)}
+  ${node("k",358,24,166,66,"Canary",["a small share of traffic"],true)}
+  ${node("w",550,24,190,66,"Watch metrics",["errors, latency"],true)}
+  <g class="ok">${node("r",550,150,190,66,"Roll out to all",["one step at a time"],false)}</g>
+  <g class="no">${node("x",300,150,200,66,"Automatic rollback",["in minutes, not hours"],false)}</g>
+  ${arrow("pp","M154 57 L172 57",false,"",0,0)}${arrow("pp","M336 57 L354 57",false,"",0,0)}${arrow("pp","M528 57 L546 57",false,"",0,0)}
+  ${arrow("pp","M645 94 L645 146",true,"healthy",656,124,false,"start")}
+  ${arrow("pp","M590 94 L480 146",false,"errors rise",548,140,false,"start")}
+  ${arrow("pp","M296 183 L85 183 L85 94",false,"fix it, try again",190,176)}
+  </svg>`;
+}
+
+/* autoscaling and caching */
+function scaleSVG(){
+  return `<svg viewBox="0 0 760 256" role="img" aria-label="Customers hit a CDN and cache for repeat requests and a load balancer for the rest. The load balancer spreads requests across a server group. Metrics such as CPU and request rate feed a scaling rule that adds or removes servers.">${MK("sc")}
+  ${node("u",20,96,140,58,"Customers",[],false)}
+  ${node("cdn",196,18,176,66,"CDN and cache",["serves repeat requests"],true)}
+  ${node("lb",196,150,176,58,"Load balancer",[],false)}
+  <rect class="zone" x="406" y="128" width="196" height="112" rx="14"/><text class="zl" x="420" y="150">Server group</text>
+  ${node("s1",420,164,52,40,"VM",[],false)}${node("s2",480,164,52,40,"VM",[],false)}
+  <g data-k="s3" class="on"><rect class="box" x="540" y="164" width="52" height="40" rx="12" style="stroke-dasharray:4 3"/><text class="t" x="566" y="190" text-anchor="middle">+</text></g>
+  ${node("m",626,18,124,66,"Metrics",["CPU, requests"],false)}
+  ${node("p",626,150,124,66,"Scaling rule",["add or remove"],true)}
+  ${arrow("sc","M164 116 L192 64",false,"",0,0)}${arrow("sc","M164 134 L192 172",false,"",0,0)}
+  ${arrow("sc","M376 179 L402 179",false,"",0,0)}
+  ${arrow("sc","M580 124 L640 88",false,"",0,0)}
+  ${arrow("sc","M688 88 L688 146",true,"",0,0)}
+  ${arrow("sc","M622 196 L606 196",true,"",0,0)}
+  <text class="al on" x="700" y="122">triggers</text>
+  </svg>`;
+}
+
+/* review as a loop */
+function reviewSVG(sp){
+  const L=[[290,20],[550,20],[550,200],[290,200]];
+  const gap=sp.inputs.length>2?92:120, iy=sp.inputs.length>2?16:44;
+  return `<svg viewBox="0 0 760 292" role="img" aria-label="${esc(sp.label)}">${MK("rv")}
+  ${sp.inputs.map((p,i)=>node("i"+i,20,iy+i*gap,224,66,p[0],[p[1]],false)+arrow("rv",`M248 ${iy+i*gap+33} L286 ${56}`,false,"",0,0)).join("")}
+  ${sp.loop.map((p,i)=>node("l"+i,L[i][0],L[i][1],190,72,p[0],[p[1]],i===sp.hot)).join("")}
+  ${arrow("rv","M484 56 L546 56",true,"",0,0)}${arrow("rv","M645 96 L645 196",true,"",0,0)}${arrow("rv","M546 236 L484 236",true,"",0,0)}${arrow("rv","M385 196 L385 96",true,"",0,0)}
+  <text class="al on" x="515" y="150" text-anchor="middle">${esc(sp.center)}</text>
+  </svg>`;
+}
+
+/* pillars crossed by perspectives */
+function matrixSVG(sp){
+  const n=sp.cols.length, x0=200, w=(740-x0-(n-1)*8)/n;
+  return `<svg viewBox="0 0 760 240" role="img" aria-label="${esc(sp.label)}">
+  ${sp.cols.map((c,i)=>{const x=x0+i*(w+8);return `<g data-k="c${i}"><rect class="box" x="${x}" y="16" width="${w}" height="212" rx="10"/>${c.map((l,j)=>`<text class="hd" x="${x+w/2}" y="${40+j*16}" text-anchor="middle" style="font-size:12px">${esc(l)}</text>`).join("")}</g>`;}).join("")}
+  <text class="hd" x="20" y="40">Pillars</text><text class="tx" x="20" y="58">one quality, any workload</text><text class="tx" x="20" y="76">each: principles →</text><text class="tx" x="20" y="92">recommendations</text>
+  ${sp.rows.map((r,i)=>{const y=120+i*54;return `<rect class="band" x="194" y="${y}" width="552" height="42" rx="10"/><text class="hd" x="20" y="${y+18}">${esc(r[0])}</text><text class="tx" x="20" y="${y+35}">perspective</text><text class="tx" x="${x0+12}" y="${y+26}">${esc(r[1])}</text>`;}).join("")}
+  </svg>`;
+}

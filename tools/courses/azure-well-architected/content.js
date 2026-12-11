@@ -21,6 +21,7 @@ const M = [
       <div class="part"><h4>Part III · Use it</h4><div class="sub">Trade-offs, reviews and your checklist</div><ol start="7">
         <li>Trade-offs between pillars</li><li>The Well-Architected Review and Azure Advisor</li><li>Final review, cheat sheet and checklist</li></ol></div>
     </div>`},
+  {t:"widget", w:"store", h:"The pillars on one architecture", plain:"A building inspector walks around one house and asks different questions: will it stand, is it locked, what does it cost to heat, how easy is it to repair? The pillars do the same for one cloud design.", intro:"One online store on Azure. Start with the overview, then press Next step to light up what each pillar looks at.", tip:"Keep this picture in mind. Every module that follows zooms in on one pillar of this same store."},
   {t:"quiz", q:"What is the Azure Well-Architected Framework, in one line?", o:[
      "A set of principles, checklists and trade-off guidance for designing and improving the quality of a workload on Azure",
      "A list of Azure services you must use to pass a certification",
@@ -40,19 +41,13 @@ const M = [
     </div>
     <p>A <b>workload</b> is the thing you're designing: a set of application resources, data and supporting infrastructure that delivers a business goal, such as an online store or a claims-processing system.</p>`,
    tip:"Azure has five pillars, not six. Sustainability is covered as separate workload guidance rather than as a pillar, so don't be surprised when it's missing from the review."},
-  {t:"text", h:"Principles, checklists and guides", plain:"A cookbook has a philosophy in the introduction, then recipes with numbered steps. Each Azure pillar has the same shape: principles that explain the goal, then a numbered checklist you can actually tick off.", html:`
-    <div class="tree">Azure Well-Architected Framework
-├─ 5 pillars, each with:
-│   ├─ design principles        what the pillar is trying to achieve
-│   ├─ design review checklist  numbered items, e.g. RE:04, SE:07, CO:03
-│   │   └─ recommendation guide one detailed guide per checklist item
-│   ├─ trade-offs               what this pillar costs the others
-│   └─ maturity model           a staged path to improve the pillar
-├─ workload guidance            e.g. AI, SaaS, mission-critical, HPC,
-│                               sustainability
-├─ service guides               pillar advice for individual Azure services
-└─ tools                        Well-Architected Review, Azure Advisor</div>
-    <p>Checklist codes use the pillar's two letters and a number: <b>RE</b> reliability, <b>SE</b> security, <b>CO</b> cost optimization, <b>OE</b> operational excellence and <b>PE</b> performance efficiency. RE:04 is the fourth reliability item, about defining reliability and recovery targets. You'll see these codes throughout this course and in every Azure design review.</p>`,
+  {t:"text", h:"Principles, checklists and guides", wide:true, plain:"A cookbook has a philosophy in the introduction, then recipes with numbered steps. Each Azure pillar has the same shape: principles that explain the goal, then a numbered checklist you can actually tick off.", get html(){return `
+    ${dgWrap(pillarsSVG({label:"The Azure Well-Architected Framework as a house: five pillars, each with design principles, a design review checklist, recommendation guides, trade-offs and a maturity model; workload guidance, service guides and tools around them.",
+   roof:"Your workload: e.g. an online store",
+   pillars:[[["Reliability"],"RE:01…"],[["Security"],"SE:01…"],[["Cost","Optimization"],"CO:01…"],[["Operational","Excellence"],"OE:01…"],[["Performance","Efficiency"],"PE:01…"]],
+   detail:"Each pillar: design principles · review checklist (e.g. RE:04) · recommendation guides · trade-offs · maturity model",
+   base:["Around the pillars","",["Workload guidance: AI, SaaS, mission-critical, HPC, sustainability","Service guides: pillar advice for individual Azure services","Tools: Well-Architected Review, Azure Advisor"]]}),"The framework as a house: five pillars, each with principles, a checklist, guides, trade-offs and a maturity model.")}
+    <p>Checklist codes use the pillar's two letters and a number: <b>RE</b> reliability, <b>SE</b> security, <b>CO</b> cost optimization, <b>OE</b> operational excellence and <b>PE</b> performance efficiency. RE:04 is the fourth reliability item, about defining reliability and recovery targets. You'll see these codes throughout this course and in every Azure design review.</p>`;},
    tip:"In a design meeting, quoting the checklist code (\"this is an SE:09 problem\") lets everyone find the same guide in seconds."},
   {t:"text", h:"Words you'll hear in every review", html:`
     <dl class="glo">
@@ -96,18 +91,19 @@ const M = [
       <tr><td class="num">RE:09</td><td>Have disaster recovery plans, and test them</td></tr>
       <tr><td class="num">RE:10</td><td>Measure and model the workload's health</td></tr>
     </tbody></table></div>`},
-  {t:"text", h:"Flows and criticality", plain:"In a hospital, the emergency room gets a backup generator before the gift shop does. Rating flows by criticality is deciding which parts of your system get the generator.", html:`
+  {t:"text", h:"Flows and criticality", wide:true, plain:"In a hospital, the emergency room gets a backup generator before the gift shop does. Rating flows by criticality is deciding which parts of your system get the generator.", get html(){return `
     <p>RE:02 asks you to list the workload's flows and rate each one, because you can't make everything equally reliable for a sensible price.</p>
     <div class="tw"><table><thead><tr><th>Criticality</th><th>What it means</th><th>Store example</th></tr></thead><tbody>
       <tr><td><span class="pill bad">High</span></td><td>Core to the business. Failure stops revenue or breaks a promise to customers.</td><td>Checkout and payment</td></tr>
       <tr><td><span class="pill warn">Medium</span></td><td>Important, but not directly customer-facing, or work that can safely be retried later.</td><td>Sending order confirmation emails</td></tr>
       <tr><td><span class="pill off">Low</span></td><td>Nice to have. Can be paused during an incident.</td><td>Customer satisfaction surveys, moving old logs</td></tr>
-    </tbody></table></div>`,
+    </tbody></table></div>
+    ${dgWrap(flowsSVG(),"Rate each flow, then spend reliability money where failure hurts most. Lower flows can queue, retry or pause.")}`;},
    tip:"Ask the business, not only the engineers. A flow that looks minor in the code, like a tax calculation, can be high criticality because of the law."},
   {t:"widget", w:"sort_flows", h:"Sort it: rate the store's flows", plain:"Give each flow the rating the business would give it. Ask yourself: if this stopped for an hour, what would it cost and who would notice?",
    intro:"Rate each flow of an online store as high, medium or low criticality.",
    tip:"High-criticality flows get redundancy and tight targets first. Low ones can be switched off during an incident to protect the high ones."},
-  {t:"text", h:"Targets in numbers", plain:"\"Three nines\" sounds like perfection, but it still allows about 43 minutes of downtime every month. Each extra nine allows ten times less.", html:`
+  {t:"text", h:"Targets in numbers", wide:true, plain:"\"Three nines\" sounds like perfection, but it still allows about 43 minutes of downtime every month. Each extra nine allows ten times less.", get html(){return `
     <p>An <b>SLO</b> is the target you set, such as 99.9% of checkout requests succeeding over 30 days. An <b>SLA</b> is a contract, for example the one Microsoft publishes per Azure service, with financial consequences when it's missed.</p>
     <div class="tw"><table><thead><tr><th>Availability</th><th>Downtime per month</th><th>Downtime per year</th></tr></thead><tbody>
       <tr><td class="num">99%</td><td>7.2 hours</td><td>3.65 days</td></tr>
@@ -116,7 +112,8 @@ const M = [
       <tr><td class="num">99.99%</td><td>4.32 minutes</td><td>52.56 minutes</td></tr>
       <tr><td class="num">99.999%</td><td>25.9 seconds</td><td>5.26 minutes</td></tr>
     </tbody></table></div>
-    <p>A flow is only as available as everything it depends on, multiplied together. Microsoft's guidance works through an example where a flow depends on Azure Front Door, Azure Container Apps, Azure SQL Managed Instance and Azure Private Link: multiplying their published SLAs gives a composite of about 99.72%, lower than any single service.</p>`,
+    <p>A flow is only as available as everything it depends on, multiplied together. Microsoft's guidance works through an example where a flow depends on Azure Front Door, Azure Container Apps, Azure SQL Managed Instance and Azure Private Link: multiplying their published SLAs gives a composite of about 99.72%, lower than any single service.</p>
+    ${dgWrap(availSVG(),"Chains multiply, so every extra hard dependency lowers the total. Independent copies multiply the chance of failure instead, so the pair is far more available than either copy.")}`;},
    tip:"Service SLAs change and differ by tier and configuration. Always check the current SLA for the exact SKU you use before you promise a number."},
   {t:"widget", w:"avail", h:"Calculate: the store's composite availability", plain:"A chain is as weak as its links multiplied together. A second copy of a weak link helps a lot. Copies of a link you don't control don't help at all.",
    intro:"The checkout flow needs all four of these. Change each part's availability and the number of independent copies (for example across availability zones), and compare the result with a 99.9% target.",
@@ -146,14 +143,18 @@ const M = [
       <tr><td class="num">SE:05</td><td>Identity and access management</td><td class="num">SE:11</td><td>Test security regularly</td></tr>
       <tr><td class="num">SE:06</td><td>Control network ingress and egress</td><td class="num">SE:12</td><td>Prepare incident response</td></tr>
     </tbody></table></div>`},
-  {t:"text", h:"Shared responsibility", plain:"In a rented flat the landlord maintains the building and you lock your own door. The more furnished the flat, the more the landlord looks after, but your keys are always your problem.", html:`
+  {t:"text", h:"Shared responsibility", wide:true, plain:"In a rented flat the landlord maintains the building and you lock your own door. The more furnished the flat, the more the landlord looks after, but your keys are always your problem.", get html(){return `
     <p>Microsoft secures the physical datacenters, network and hosts. What you're responsible for depends on the type of service:</p>
     <div class="tw"><table><thead><tr><th>Service type</th><th>Example</th><th>You also manage</th></tr></thead><tbody>
       <tr><td>Infrastructure (IaaS)</td><td>Azure Virtual Machines</td><td>The operating system and its patches, network rules, applications</td></tr>
       <tr><td>Platform (PaaS)</td><td>Azure App Service, Azure SQL Database</td><td>Application code, configuration and access settings. Microsoft patches the OS and platform.</td></tr>
       <tr><td>Software (SaaS)</td><td>Microsoft 365</td><td>How it's configured and who has access</td></tr>
     </tbody></table></div>
-    <p>Whatever the service type, three things always stay with you: your <b>data</b>, the <b>accounts and identities</b> that access it, and the <b>devices</b> your people use.</p>`,
+    <p>Whatever the service type, three things always stay with you: your <b>data</b>, the <b>accounts and identities</b> that access it, and the <b>devices</b> your people use.</p>
+    ${dgWrap(sharedSVG({label:"Shared responsibility on Azure across IaaS, PaaS and SaaS: you always own data, identities and devices; Microsoft always secures hosts, network and datacenters; the operating system and application move to Microsoft as you go from IaaS to SaaS.", prov:"Microsoft",
+   cols:[["IaaS","e.g. Virtual Machines"],["PaaS","e.g. App Service"],["SaaS","e.g. Microsoft 365"]],
+   rows:["Data, identities, devices","Application code and settings","Operating system and patches","Hosts, network, datacenters"],
+   cells:[["you","you","you"],["you","you","both"],["you","prov","prov"],["prov","prov","prov"]]}),"From IaaS to SaaS, Microsoft takes on more of the stack. Data, identities and devices always stay with you.")}`;},
    tip:"Use managed identities so Azure resources can reach each other without any secret in your code, and keep the secrets you can't avoid in Azure Key Vault."},
   {t:"widget", w:"sort_shared", h:"Sort it: Microsoft or you?", plain:"For each task, decide whether Microsoft does it as part of running Azure, or you do it as part of what you build on top.",
    intro:"Put each responsibility on the right side of the shared responsibility model.",
@@ -173,7 +174,7 @@ const M = [
 ]},
 
 { title:"Cost Optimization", refs:["Pillar · CO:01–CO:14"], steps:[
-  {t:"text", h:"Design principles and the checklist", plain:"Saving money isn't the goal; spending on purpose is. A good budget knows what each pound is for, and cuts the ones that aren't for anything.", html:`
+  {t:"text", h:"Design principles and the checklist", wide:true, plain:"Saving money isn't the goal; spending on purpose is. A good budget knows what each pound is for, and cuts the ones that aren't for anything.", get html(){return `
     <p>The cost pillar's design principles: <b>develop cost-management discipline</b>, <b>design with a cost-efficiency mindset</b>, <b>design for usage optimization</b>, <b>design for rate optimization</b>, and <b>monitor and optimize over time</b>.</p>
     <p>A few of its fourteen checklist items show the range:</p>
     <ul>
@@ -186,7 +187,8 @@ const M = [
       <li><b>CO:08</b> Optimize environment costs, for example dev and test.</li>
       <li><b>CO:12</b> Optimize scaling costs.</li>
       <li><b>CO:13</b> Optimize the personnel time spent on the workload.</li>
-    </ul>`,
+    </ul>
+    ${dgWrap(costSVG(),"Capacity sized for the peak pays for the whole red area every day. Capacity that follows demand pays only for a thin margin above it. Illustrative numbers.")}`;},
    tip:"Usage optimization (use less) and rate optimization (pay less per unit) are separate levers. Do usage first, so you don't negotiate a great rate on something you didn't need."},
   {t:"widget", w:"costsim", h:"Simulate: cut the bill for an online store", plain:"Switch levers on and off and watch the monthly bill. Some savings are pure waste removed. Others are paid for by another pillar, and the widget tells you which.",
    intro:"The store costs $9,000 a month. Try to save at least 30% without weakening reliability, security or operations.",
@@ -206,7 +208,7 @@ const M = [
 ]},
 
 { title:"Operational Excellence", refs:["Pillar · OE:01–OE:11"], steps:[
-  {t:"text", h:"Design principles and the checklist", plain:"A good kitchen has recipes everyone follows, ingredients prepped the same way every time, and a quick look at every plate before it leaves. Operational excellence is that discipline for software.", html:`
+  {t:"text", h:"Design principles and the checklist", wide:true, plain:"A good kitchen has recipes everyone follows, ingredients prepped the same way every time, and a quick look at every plate before it leaves. Operational excellence is that discipline for software.", get html(){return `
     <p>Design principles: <b>embrace DevOps culture</b>, <b>establish development standards</b>, <b>evolve operations with observability</b>, <b>automate for efficiency</b>, and <b>adopt safe deployment practices</b>.</p>
     <div class="tw"><table><thead><tr><th>Code</th><th>Checklist item, in short</th></tr></thead><tbody>
       <tr><td class="num">OE:01</td><td>Define standards and a blameless culture</td></tr>
@@ -220,7 +222,8 @@ const M = [
       <tr><td class="num">OE:09</td><td>Automate testing</td></tr>
       <tr><td class="num">OE:10</td><td>Automate wherever it pays off</td></tr>
       <tr><td class="num">OE:11</td><td>Adopt safe deployment practices</td></tr>
-    </tbody></table></div>`},
+    </tbody></table></div>
+    ${dgWrap(pipeSVG(),"Each release is small, reaches a few users first, and can be undone automatically. A bad change costs minutes, not an evening.")}`;}},
   {t:"widget", w:"deploy", h:"Simulate: ship a bad release four ways", plain:"Every team eventually ships a bug. What separates a small incident from a big one is how much traffic sees it before you notice, and how fast you can undo it.",
    intro:"The same broken release goes out four ways. Compare how many users are hit and for how long.",
    tip:"OE:11 describes small, frequent releases, quality gates and progressive exposure. A canary is progressive exposure in its simplest form."},
@@ -239,7 +242,7 @@ const M = [
 ]},
 
 { title:"Performance Efficiency", refs:["Pillar · PE:01–PE:12"], steps:[
-  {t:"text", h:"Design principles and the checklist", plain:"A restaurant sets a target, like food out within 15 minutes, then plans staff for Friday night, checks the timings, and keeps tuning. Performance efficiency is the same loop.", html:`
+  {t:"text", h:"Design principles and the checklist", wide:true, plain:"A restaurant sets a target, like food out within 15 minutes, then plans staff for Friday night, checks the timings, and keeps tuning. Performance efficiency is the same loop.", get html(){return `
     <p>Design principles: <b>negotiate realistic performance targets</b>, <b>design to meet capacity requirements</b>, <b>achieve and sustain performance</b>, and <b>improve efficiency through optimization</b>.</p>
     <p>Selected checklist items:</p>
     <ul>
@@ -251,7 +254,8 @@ const M = [
       <li><b>PE:06</b> Test performance in an environment that matches production.</li>
       <li><b>PE:09</b> Prioritize the performance of critical flows.</li>
       <li><b>PE:12</b> Continuously optimize performance.</li>
-    </ul>`,
+    </ul>
+    ${dgWrap(scaleSVG(),"Two levers for speed: serve repeat work from a cache close to users, and let a rule add servers when metrics show demand rising (and remove them after).")}`;},
    tip:"Scaling out (more instances) is usually preferred over scaling up (a bigger instance): it has no ceiling and it helps reliability too."},
   {t:"widget", w:"scale", h:"Explore: fixed servers versus autoscaling", plain:"Traffic rises in the evening and falls at night. A fixed number of servers is always too few at the peak or too many the rest of the day.",
    intro:"One day of the store's traffic. Try fixed sizes, then switch to autoscaling, and compare overloaded hours with the server-hours you pay for.",
@@ -292,14 +296,17 @@ const M = [
 ]},
 
 { title:"The Well-Architected Review and Azure Advisor", refs:["Assessment","Azure Advisor"], steps:[
-  {t:"text", h:"Two tools, two jobs", plain:"A yearly health check asks you questions about your habits. A fitness tracker measures what you actually do every day. You want both: the review is the check-up, Advisor is the tracker.", html:`
+  {t:"text", h:"Two tools, two jobs", wide:true, plain:"A yearly health check asks you questions about your habits. A fitness tracker measures what you actually do every day. You want both: the review is the check-up, Advisor is the tracker.", get html(){return `
     <div class="tw"><table><thead><tr><th></th><th>Azure Well-Architected Review</th><th>Azure Advisor</th></tr></thead><tbody>
       <tr><td><b>What it is</b></td><td>A free, self-guided assessment: multiple-choice questions about your workload's design, per pillar.</td><td>A service that analyzes the resources you've actually deployed.</td></tr>
       <tr><td><b>What you get</b></td><td>An overall score, a score per pillar and recommendations linked to guidance. Signed in, you can save and share it, and export results to CSV.</td><td>Recommendations grouped by pillar, and an Advisor score that tracks how many you've acted on.</td></tr>
       <tr><td><b>When</b></td><td>At design time, before go-live, and periodically after. It takes roughly an hour.</td><td>Continuously, once resources exist.</td></tr>
       <tr><td><b>Blind spot</b></td><td>Only as honest as the answers.</td><td>Only sees what's deployed, not the design decisions and processes around it.</td></tr>
     </tbody></table></div>
-    <p>There are also specialized versions of the review, such as one for mission-critical workloads and a go-live review for launches.</p>`,
+    <p>There are also specialized versions of the review, such as one for mission-critical workloads and a go-live review for launches.</p>
+    ${dgWrap(reviewSVG({label:"Azure reviews as a loop: the Well-Architected Review assesses the design and Azure Advisor analyzes deployed resources; recommendations are prioritized into the backlog, fixed, and assessed again.", hot:1, center:"repeat after big changes",
+   inputs:[["Well-Architected Review","design-time questions"],["Azure Advisor","deployed resources"]],
+   loop:[["1 · Assess","a score per pillar"],["2 · Recommend","linked to guidance"],["3 · Prioritize","into the backlog"],["4 · Fix, re-assess","track the score"]]}),"The review checks the design; Advisor checks what's deployed. Both feed one backlog.")}`;},
    tip:"Run the review with the people who build and run the workload, not alone. Disagreements about the answers are where the real risks hide."},
   {t:"widget", w:"review", h:"Simulate a mini review", plain:"Answer honestly for a system you know, or imagine a small online store. Each 'no' becomes a high-priority item and each 'partly' a medium one.",
    intro:"Eight questions in the spirit of the real assessment, across the five pillars.",
@@ -313,6 +320,7 @@ const M = [
 ]},
 
 { title:"Final review", refs:["All modules"], steps:[
+  {t:"text", h:"The pillars on one architecture, revisited", wide:true, plain:"Same store, same pillars. Now you know what each one asks.", get html(){return storeRevisit();}},
   {t:"text", h:"How it all connects", wide:true, html:`
     <div class="chain"><span class="k">Business goals</span><b>→</b><span>Flows rated by criticality</span><b>→</b><span>Targets (SLO, RTO, RPO)</span><b>→</b><span>5 pillars</span><b>→</b><span>Design review checklists</span><b>→</b><span class="x">Trade-offs</span><b>→</b><span class="k">Review + Advisor</span><b>→</b><span>Improve and repeat</span></div>
     <p>Start from what the business needs, find the flows that matter most and set targets for them. Check the design against each pillar's checklist, decide the trade-offs on purpose, and use the Well-Architected Review and Azure Advisor to keep finding the next improvement.</p>`},
@@ -346,6 +354,9 @@ const M = [
 ];
 
 const D = {
+  cloud:{name:"Azure", zone:"Availability zone", zones:"availability zones", edge:"Azure Front Door + WAF", lb:"Application Gateway", app:"VM Scale Sets", db:"Azure SQL Database", iam:"Microsoft Entra ID", obs:"Azure Monitor",
+    p:{rel:"Reliability",sec:"Security",cost:"Cost Optimization",ops:"Operational Excellence",perf:"Performance Efficiency"}, mod:{rel:2,sec:3,cost:4,ops:5,perf:6},
+    overview:"One online store, the example used in every module. Each of the five pillars asks a different question about the same design, and module 7 shows how improving one can cost another. Press Next step to see which parts each pillar shapes."},
   P:{rel:"Reliability",sec:"Security",cost:"Cost Optimization",ops:"Operational Excellence",perf:"Performance Efficiency"},
   sorters:{
     pillars:{labels:["Reliability","Security","Cost Optimization","Operational Excellence","Performance Efficiency"],items:[

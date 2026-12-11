@@ -15,6 +15,7 @@ Each course explains the ideas that matter in plain language, then lets you try 
 | [AWS Well-Architected](https://jazeer888.github.io/field-courses/courses/aws-well-architected/) | Cloud framework | 10 | ~55 min | Available |
 | [Azure Well-Architected](https://jazeer888.github.io/field-courses/courses/azure-well-architected/) | Cloud framework | 10 | ~55 min | Available |
 | [Google Cloud Well-Architected](https://jazeer888.github.io/field-courses/courses/gcp-well-architected/) | Cloud framework | 10 | ~55 min | Available |
+| [Workload Identity: SPIFFE and SPIRE](https://jazeer888.github.io/field-courses/courses/workload-identity/) | Security · Platform | 11 | ~60 min | Available |
 | Platform Engineering | Topic | – | – | Planned |
 
 Want a course on something else? [Request one](https://github.com/jazeer888/field-courses/issues/new?template=course-request.md).

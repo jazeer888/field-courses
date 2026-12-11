@@ -21,6 +21,7 @@ const M = [
       <div class="part"><h4>Part III · Use it</h4><div class="sub">Reviews, tools and your checklist</div><ol start="8">
         <li>Reviewing your architecture</li><li>Final review, cheat sheet and checklist</li></ol></div>
     </div>`},
+  {t:"widget", w:"store", h:"The pillars on one architecture", plain:"A building inspector walks around one house and asks different questions: will it stand, is it locked, what does it cost to heat, how easy is it to repair? The pillars do the same for one cloud design.", intro:"One online store on Google Cloud. Start with the overview, then press Next step to light up what each pillar looks at.", tip:"Keep this picture in mind. Every module that follows zooms in on one pillar of this same store."},
   {t:"quiz", q:"What is the Google Cloud Well-Architected Framework, in one line?", o:[
      "A billing program that discounts well-designed projects",
      "Recommendations and principles, organized into pillars, for designing and running workloads on Google Cloud that are secure, efficient, resilient, high-performing and cost-effective",
@@ -41,12 +42,15 @@ const M = [
     </div>
     <p>Each pillar is a set of <b>principles</b>, and each principle has concrete <b>recommendations</b>. Sustainability became a full pillar in early 2026. Older material calls the whole thing the Google Cloud Architecture Framework.</p>`,
    tip:"Google's security pillar has the longest name: security, privacy and compliance. Expect privacy and regulation questions in it, not only firewalls and keys."},
-  {t:"text", h:"Pillars and perspectives", plain:"A pillar looks at one quality across every kind of system. A perspective looks at one kind of system across every quality, like a checklist written specifically for restaurants that still covers safety, cost and hygiene.", html:`
+  {t:"text", h:"Pillars and perspectives", wide:true, plain:"A pillar looks at one quality across every kind of system. A perspective looks at one kind of system across every quality, like a checklist written specifically for restaurants that still covers safety, cost and hygiene.", get html(){return `
     <div class="tw"><table><thead><tr><th></th><th>Pillar</th><th>Perspective</th></tr></thead><tbody>
       <tr><td><b>Focus</b></td><td>One non-functional area, such as reliability</td><td>One technology or industry, across all six pillars</td></tr>
       <tr><td><b>Examples</b></td><td>Reliability, cost optimization, sustainability</td><td>AI and ML, financial services</td></tr>
       <tr><td><b>Use it when</b></td><td>You're checking one quality of any workload</td><td>Your workload is that kind of system, and you want guidance written for it</td></tr>
-    </tbody></table></div>`,
+    </tbody></table></div>
+    ${dgWrap(matrixSVG({label:"Google Cloud framework: six pillars as columns, each made of principles and recommendations; perspectives such as AI and ML or financial services cut across all six pillars.",
+   cols:[["Operational","excellence"],["Security,","privacy and","compliance"],["Reliability"],["Cost","optimization"],["Performance","optimization"],["Sustainability"]],
+   rows:[["AI and ML","guidance for AI workloads, across all six pillars"],["Financial services","guidance for that industry, across all six pillars"]]}),"Pillars are columns; a perspective runs across all six for one kind of workload.")}`;},
    tip:"Building an AI workload? Read the AI and ML perspective alongside the pillars. It covers concerns the general pillars only touch on."},
   {t:"widget", w:"cards_core", h:"Five core principles behind every pillar", plain:"These five ideas show up again and again, whichever pillar you read. Learn them first and the rest of the framework makes more sense.",
    intro:"Open each core principle to see what it looks like in practice, and what doing the opposite looks like.",
@@ -77,26 +81,28 @@ const M = [
       <li>Conduct thorough postmortems.</li>
     </ol>
     <p>The first two matter most. Google's guidance is to make a system reliable enough for user happiness, and no more: every extra nine costs money and slows down change.</p>`},
-  {t:"text", h:"SLOs and error budgets", plain:"An error budget is a spending allowance for failure. If your target is 99.9%, you're allowed to fail 0.1% of the time. While there's budget left you can take risks and ship features; when it runs out, you slow down and fix reliability.", html:`
+  {t:"text", h:"SLOs and error budgets", wide:true, plain:"An error budget is a spending allowance for failure. If your target is 99.9%, you're allowed to fail 0.1% of the time. While there's budget left you can take risks and ship features; when it runs out, you slow down and fix reliability.", get html(){return `
     <ul>
       <li>An <b>SLI</b> measures what users experience, such as the share of checkout requests that succeed.</li>
       <li>An <b>SLO</b> is the target for that SLI over a window, such as 99.9% over 30 days. Google recommends SMART targets: specific, measurable, achievable, relevant and time-bound.</li>
       <li>The <b>error budget</b> is the gap between 100% and the SLO. At 99.9% over 30 days that's about 43 minutes of full downtime, or the equivalent in partial failures.</li>
     </ul>
-    <p>The budget turns arguments into data. Product teams want features; operators want stability. With an error budget, both agree in advance: ship freely while budget remains, and prioritize reliability work when it's spent.</p>`,
+    ${dgWrap(budgetSVG(),"Not to scale: the budget slice is drawn wider so you can see it.")}
+    <p>The budget turns arguments into data. Product teams want features; operators want stability. With an error budget, both agree in advance: ship freely while budget remains, and prioritize reliability work when it's spent.</p>`;},
    tip:"Partial failures count too. Forty minutes of 30% errors uses as much budget as twelve minutes of a full outage."},
   {t:"widget", w:"budget", h:"Simulate: a month of incidents against the error budget", plain:"Pick an SLO and switch incidents on. Watch how fast a stricter target runs out of budget, and what the team should do next.",
    intro:"The store's checkout SLO is measured over 30 days. Choose a target, then add this month's incidents.",
    tip:"Try the same four incidents at 99.5%, 99.9% and 99.95%. The incidents don't change, only what they mean for the team."},
-  {t:"text", h:"Redundancy and graceful degradation", plain:"A theatre has two exits for safety, and if the lights fail, the show goes on by torchlight instead of everyone going home.", html:`
+  {t:"text", h:"Redundancy and graceful degradation", wide:true, plain:"A theatre has two exits for safety, and if the lights fail, the show goes on by torchlight instead of everyone going home.", get html(){return `
     <p>Redundancy works at three levels, and Google is clear that the level must match the workload: replicate across <b>machines</b>, across <b>zones</b>, and for critical systems across <b>regions</b>. A critical database shouldn't live in only one region.</p>
+    ${dgWrap(availSVG(),"Chains multiply, so every extra hard dependency lowers the total. Independent copies multiply the chance of failure instead, so the pair is far more available than either copy.")}
     <p><b>Graceful degradation</b> means keeping the important things working when demand or failure exceeds what you can handle:</p>
     <ul>
       <li>Throttle requests or drop excess load at the frontend rather than letting everything slow to a halt.</li>
       <li>Return partial results when a non-essential dependency fails.</li>
       <li>Run overload tests to see what actually happens at the limit.</li>
     </ul>
-    <p>When something does go wrong, run a <b>blameless postmortem</b> with criteria agreed in advance for which incidents get one.</p>`},
+    <p>When something does go wrong, run a <b>blameless postmortem</b> with criteria agreed in advance for which incidents get one.</p>`;}},
   {t:"widget", w:"avail", h:"Calculate: what availability can checkout reach?", plain:"Every dependency a request needs multiplies in. A second independent copy of a weak part helps a lot; you can't add copies of a third party.",
    intro:"Checkout needs all four of these. Change each part's availability and the number of independent copies (for example across zones), and compare with a 99.9% SLO.",
    tip:"Even with redundant servers and databases, the payment provider limits you. That's where graceful degradation comes in: accept the order and charge later. The figures are illustrative, not published Google Cloud SLAs."},
@@ -125,7 +131,7 @@ const M = [
       <li><b>Use AI for security</b>: let AI help analyze threats and findings.</li>
       <li><b>Meet regulatory, compliance and privacy needs.</b></li>
     </ul>`},
-  {t:"text", h:"Shared responsibility and shared fate", plain:"Shared responsibility is a contract that says who does what. Shared fate is the landlord also handing you good locks, a checklist and insurance, because if you're burgled, it's their problem too.", html:`
+  {t:"text", h:"Shared responsibility and shared fate", wide:true, plain:"Shared responsibility is a contract that says who does what. Shared fate is the landlord also handing you good locks, a checklist and insurance, because if you're burgled, it's their problem too.", get html(){return `
     <p><b>Shared responsibility</b>: Google always secures the underlying infrastructure. You always own your <b>data</b> and your <b>access policies</b>. Everything in between depends on the service type (IaaS, PaaS, SaaS or functions), and on your industry and location.</p>
     <p><b>Shared fate</b> is Google's name for going further: an ongoing partnership where Google helps you use the cloud securely, because most breaches come from misconfiguration, not from the provider. It includes:</p>
     <ul>
@@ -133,7 +139,12 @@ const M = [
       <li>Tools such as Security Command Center and organization policies to find and prevent misconfiguration.</li>
       <li>Assured Workloads for regulated environments, and the Risk Protection Program, which connects customers with cyber insurance.</li>
     </ul>
-    <p>Shared fate doesn't replace shared responsibility. Your data and access policies are still yours.</p>`,
+    <p>Shared fate doesn't replace shared responsibility. Your data and access policies are still yours.</p>
+    ${dgWrap(sharedSVG({label:"Shared responsibility on Google Cloud: you always own data and access policies, Google always secures the infrastructure, and the middle depends on the service type. Shared fate adds help from Google with your part.", prov:"Google",
+   cols:[["IaaS","e.g. Compute Engine"],["PaaS, functions","managed platforms"],["SaaS","e.g. Google Workspace"]],
+   rows:["Data and access policies","Application code and settings","Operating system and patches","Infrastructure"],
+   cells:[["you","you","you"],["you","you","both"],["you","prov","prov"],["prov","prov","prov"]],
+   banner:["Shared fate","Google also helps with your part: secure defaults, blueprints and landing zones, Security Command Center"]}),"Your data and access policies are always yours; shared fate means Google helps you get them right.")}`;},
    tip:"Start new environments from a secure landing zone blueprint rather than a blank project. It's the cheapest security you'll ever get."},
   {t:"widget", w:"sort_shared", h:"Sort it: Google or you?", plain:"For each task, decide whether Google does it as part of running the cloud, or you do it as part of what you build on top.",
    intro:"Put each responsibility on the right side.",
@@ -153,13 +164,14 @@ const M = [
 ]},
 
 { title:"Cost optimization", refs:["Pillar · cost optimization"], steps:[
-  {t:"text", h:"Cost principles and levers", plain:"Spending less isn't always saving. Saving is spending only on what brings value, and knowing which is which.", html:`
+  {t:"text", h:"Cost principles and levers", wide:true, plain:"Spending less isn't always saving. Saving is spending only on what brings value, and knowing which is which.", get html(){return `
     <p>The cost pillar's principles: <b>align cloud spending with business value</b>, <b>foster a culture of cost awareness</b>, <b>optimize resource usage</b>, and <b>optimize continuously</b>.</p>
     <div class="tw"><table><thead><tr><th>Lever</th><th>What it does</th></tr></thead><tbody>
       <tr><td><b>Visibility</b></td><td>Billing reports, labels on resources, budgets and alerts, the FinOps hub, and billing export to BigQuery for your own analysis.</td></tr>
       <tr><td><b>Usage</b></td><td>Rightsize from recommendations, remove idle resources, autoscale, and let storage move to cheaper classes automatically with Autoclass.</td></tr>
       <tr><td><b>Rates</b></td><td>Committed use discounts (1 or 3 years) for steady usage, sustained use discounts that apply automatically to eligible VMs, and Spot VMs for fault-tolerant work.</td></tr>
-    </tbody></table></div>`,
+    </tbody></table></div>
+    ${dgWrap(costSVG(),"Capacity sized for the peak pays for the whole red area every day. Capacity that follows demand pays only for a thin margin above it. Illustrative numbers.")}`;},
    tip:"Spot VMs are much cheaper but can be stopped at short notice. Use them for batch jobs that checkpoint and retry, never for the only copy of a critical service."},
   {t:"widget", w:"costsim", h:"Simulate: cut the bill for an online store", plain:"Switch levers on and off. Some savings are pure waste removed; others are paid for by another pillar, and the widget says which.",
    intro:"The store costs $9,000 a month. Try to save at least 30% without hurting reliability, security or operations.",
@@ -179,7 +191,7 @@ const M = [
 ]},
 
 { title:"Operational excellence", refs:["Pillar · operational excellence"], steps:[
-  {t:"text", h:"Operational excellence principles", plain:"A fire brigade drills when there's no fire. When the alarm rings, everyone knows their role, the checklist is ready, and afterwards they talk through what to do better.", html:`
+  {t:"text", h:"Operational excellence principles", wide:true, plain:"A fire brigade drills when there's no fire. When the alarm rings, everyone knows their role, the checklist is ready, and afterwards they talk through what to do better.", get html(){return `
     <ol>
       <li>Ensure operational readiness and performance using CloudOps.</li>
       <li>Manage incidents and problems.</li>
@@ -192,7 +204,8 @@ const M = [
       <li>Define <b>roles</b>: an incident commander who coordinates, investigators, a communicator who keeps people informed, and technical experts.</li>
       <li>Keep <b>runbooks</b> and a <b>knowledge base</b> of past incidents, and centralize incident management.</li>
       <li>Hold <b>blameless post-incident reviews</b> and automate responses where you can.</li>
-    </ul>`},
+    </ul>
+    ${dgWrap(pipeSVG(),"Each release is small, reaches a few users first, and can be undone automatically. A bad change costs minutes, not an evening.")}`;}},
   {t:"widget", w:"deploy", h:"Simulate: ship a bad release four ways", plain:"Every team ships a bug sooner or later. The difference between a blip and an outage is how much traffic sees it and how fast you can undo it.",
    intro:"The same broken release goes out four ways. Compare how many users are hit and for how long.",
    tip:"Canary releases with automated analysis are how many teams keep error budget spending under control."},
@@ -205,13 +218,14 @@ const M = [
 ]},
 
 { title:"Performance optimization", refs:["Pillar · performance optimization"], steps:[
-  {t:"text", h:"Performance principles", plain:"A good shop adds checkout staff before the Saturday rush, not after the queue is out the door, and sends them home when it's quiet.", html:`
+  {t:"text", h:"Performance principles", wide:true, plain:"A good shop adds checkout staff before the Saturday rush, not after the queue is out the door, and sends them home when it's quiet.", get html(){return `
     <ul>
       <li><b>Plan resource allocation</b>: define performance requirements for each layer, check quotas, and load test.</li>
       <li><b>Take advantage of elasticity</b>: autoscale (for example targeting around 75% CPU), scale ahead of known peaks, use predictive autoscaling, and let serverless services scale to zero.</li>
       <li><b>Promote modular design</b>: loosely coupled, stateless services that scale independently and handle concurrency.</li>
       <li><b>Continuously monitor and improve performance</b>: set SMART objectives, profile, and measure user-centric signals. Google's HEART framework (Happiness, Engagement, Adoption, Retention, Task success) is one way to choose them.</li>
-    </ul>`,
+    </ul>
+    ${dgWrap(scaleSVG(),"Two levers for speed: serve repeat work from a cache close to users, and let a rule add servers when metrics show demand rising (and remove them after).")}`;},
    tip:"Stateless services are easiest to scale: any instance can serve any request, so adding instances just works."},
   {t:"widget", w:"scale", h:"Explore: fixed servers versus autoscaling", plain:"Traffic rises in the evening and falls at night. A fixed number of servers is too few at the peak or too many the rest of the day.",
    intro:"One day of traffic. Try fixed sizes, then autoscaling at about 75% busy, and compare overloaded hours with server-hours paid for.",
@@ -248,7 +262,7 @@ const M = [
 ]},
 
 { title:"Reviewing your architecture", refs:["Active Assist","Architecture Center"], steps:[
-  {t:"text", h:"How to review against the framework", plain:"A review is a check-up: standard questions, honest answers, a ranked list of what to fix, and a date for the next one.", html:`
+  {t:"text", h:"How to review against the framework", wide:true, plain:"A review is a check-up: standard questions, honest answers, a ranked list of what to fix, and a date for the next one.", get html(){return `
     <p>Google Cloud doesn't require a single formal tool to review against the framework. Teams typically combine:</p>
     <ul>
       <li><b>The framework's own questions and recommendations</b>, pillar by pillar, worked through with the team that builds and runs the workload.</li>
@@ -256,7 +270,10 @@ const M = [
       <li><b>The Architecture Center</b>, with reference architectures and design guides to compare your design against.</li>
       <li><b>Agent skills</b>: Google publishes skills for AI coding agents that help assess a workload against the framework's pillars, with assessment questions and a validation checklist.</li>
     </ul>
-    <p>Turn the findings into a prioritized plan, fix the highest risks first, and review again after significant changes.</p>`,
+    <p>Turn the findings into a prioritized plan, fix the highest risks first, and review again after significant changes.</p>
+    ${dgWrap(reviewSVG({label:"Reviewing on Google Cloud as a loop: the framework's questions, Active Assist and the Architecture Center feed an assessment, a prioritized plan, fixes for the highest risks, and another review after significant changes.", hot:1, center:"review after big changes",
+   inputs:[["Framework questions","pillar by pillar"],["Active Assist","from actual usage"],["Architecture Center","reference designs"]],
+   loop:[["1 · Assess","with the team"],["2 · Prioritize","highest risks first"],["3 · Fix","plan and implement"],["4 · Review again","after big changes"]]}),"Several inputs, one loop: assess, prioritize, fix, and review again.")}`;},
    tip:"Recommendations from Active Assist only see what's deployed. Design decisions, processes and incident readiness still need the human conversation."},
   {t:"widget", w:"review", h:"Simulate a mini review", plain:"Answer honestly for a system you know, or imagine a small online store. Each 'no' becomes a high-priority item and each 'partly' a medium one.",
    intro:"Eight questions in the spirit of the framework, one or two per pillar.",
@@ -273,6 +290,7 @@ const M = [
 ]},
 
 { title:"Final review", refs:["All modules"], steps:[
+  {t:"text", h:"The pillars on one architecture, revisited", wide:true, plain:"Same store, same pillars. Now you know what each one asks.", get html(){return storeRevisit();}},
   {t:"text", h:"How it all connects", wide:true, html:`
     <div class="chain"><span class="k">Core principles</span><b>→</b><span>6 pillars</span><b>→</b><span>Perspectives</span><b>→</b><span>User-focused SLOs</span><b>→</b><span class="x">Error budget</span><b>→</b><span>Review + recommendations</span><b>→</b><span>Prioritized plan</span><b>→</b><span class="k">Improve and repeat</span></div>
     <p>Design for change, simplify, decouple and stay stateless. Check the workload against six pillars, plus a perspective if one fits. Set SLOs from what users experience and let the error budget decide between features and reliability. Review with the team and with Google Cloud's recommendations, fix the biggest risks first, and go again.</p>`},
@@ -305,6 +323,9 @@ const M = [
 ];
 
 const D = {
+  cloud:{name:"Google Cloud", zone:"Zone", zones:"zones", edge:"Cloud CDN · Cloud Armor", lb:"Cloud Load Balancing", app:"managed instance group", db:"Cloud SQL (HA)", iam:"IAM", obs:"Cloud Monitoring",
+    p:{rel:"Reliability",sec:"Security, privacy and compliance",cost:"Cost optimization",ops:"Operational excellence",perf:"Performance optimization",sus:"Sustainability"}, mod:{rel:2,sec:3,cost:4,ops:5,perf:6,sus:7},
+    overview:"One online store, the example used in every module. Each of the six pillars asks a different question about the same design; perspectives such as AI and ML add advice for particular kinds of workload. Press Next step to see which parts each pillar shapes."},
   P:{ops:"Operational excellence",sec:"Security, privacy and compliance",rel:"Reliability",cost:"Cost optimization",perf:"Performance optimization",sus:"Sustainability"},
   sorters:{
     pillars:{labels:["Operational excellence","Security, privacy and compliance","Reliability","Cost optimization","Performance optimization","Sustainability"],items:[

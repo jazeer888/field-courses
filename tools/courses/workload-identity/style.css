@@ -1,0 +1,45 @@
+/* SPIFFE ID checker */
+.idout{font-family:var(--f-mono);font-size:14px;word-break:break-all;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--raise) 60%,transparent);color:var(--ink)}
+.idout .td{color:var(--accent);font-weight:600}
+.rules{display:flex;flex-direction:column;gap:6px;list-style:none;padding:0;margin:0}
+.rules li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--glass-in,var(--surface));border-radius:99px;padding:4px 10px;color:var(--ink-2)}
+.presets button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* registration-entry matcher */
+.entries{display:flex;flex-direction:column;gap:8px}
+.entry{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s}
+.entry.hit{border-color:var(--ok);background:color-mix(in srgb,var(--ok-soft) 70%,transparent)}
+.entry .id{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);word-break:break-all}
+.sels{display:flex;flex-wrap:wrap;gap:6px}
+.sel{font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.sel.y{border-color:color-mix(in srgb,var(--ok) 50%,transparent);color:var(--ok);background:var(--ok-soft)}
+.sel.n{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+
+/* timelines (credential lifetime, rotation) */
+.tl{display:flex;flex-direction:column;gap:8px}
+.tlrow{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13.5px}
+.tlrow.on b{color:var(--accent)}
+.tlbar{height:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);position:relative;overflow:hidden}
+.tlbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--bad);transition:width .5s var(--ease)}
+.tlbar i.ok{background:var(--ok)}
+.tlbar i.warn{background:var(--budget)}
+.tlrow .v{font-family:var(--f-mono);font-size:12px;text-align:right;color:var(--ink-2)}
+.tlaxis{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 92px;gap:10px;font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.tlaxis div{display:flex;justify-content:space-between}
+.day24{position:relative;height:54px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);overflow:hidden}
+.day24 .cert{position:absolute;top:10px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--accent) 55%,transparent);border-right:2px solid var(--surface)}
+.day24 .cert.alt{top:28px;background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.day24 .tick{position:absolute;top:0;bottom:0;width:1.5px;background:var(--ink);opacity:.5}
+.dayax{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);margin-top:4px}
+
+/* call simulator */
+.checks{display:flex;flex-direction:column;gap:8px}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:14.5px}
+.chk .pill{min-width:74px;justify-content:center}
+.chk.skip{opacity:.45}
+@media (max-width:600px){.tlrow,.tlaxis{grid-template-columns:minmax(0,1fr) 80px}.tlrow .tlbar{grid-column:1/-1;grid-row:2}.tlaxis>span:first-child,.tlaxis>span:last-child{display:none}.tlaxis{grid-template-columns:minmax(0,1fr)}}
+
+/* long IDs and URLs in running text wrap instead of pushing the page sideways */
+.card .body code{overflow-wrap:anywhere}

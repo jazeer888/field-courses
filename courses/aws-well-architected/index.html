@@ -438,6 +438,80 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 }
 
 /* ---------- course-specific ---------- */
+/* diagrams: inline SVG that follows the theme; scrolls sideways inside its frame on narrow phones */
+.dg{border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--raise) 60%,transparent);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.dg svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--f-body)}
+.dg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5;transition:fill .25s,stroke .25s}
+.dg .zone{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 5;opacity:.7}
+.dg .zl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+.dg .t{font-size:16px;font-weight:650;fill:var(--ink)}
+.dg .s{font-size:12.5px;fill:var(--muted)}
+.dg .m{font-family:var(--f-mono);font-size:11.5px;fill:var(--ink-2)}
+.dg .ar{fill:none;stroke:color-mix(in srgb,var(--muted) 55%,transparent);stroke-width:1.6;stroke-dasharray:4 4;transition:stroke .25s,opacity .25s}
+.dg .al{font-size:12px;font-weight:600;fill:var(--muted);transition:fill .25s}
+.dg .mk-m{fill:color-mix(in srgb,var(--muted) 55%,transparent)}
+.dg .mk-a{fill:var(--accent)}
+.dg [data-k].on .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.dg [data-k].on .t{fill:var(--ink)}
+.dg .ar.on{stroke:var(--accent);stroke-width:2.6;stroke-dasharray:none}
+.dg .al.on{fill:var(--accent)}
+.dg .dim{opacity:.35}
+.dg .pick{cursor:pointer}
+.dg .pick:hover .box{stroke:var(--accent)}
+.dg .pick:focus-visible{outline:none}
+.dg .pick:focus-visible .box{stroke:var(--accent);stroke-width:2.5}
+.dg .num{fill:var(--accent);font-family:var(--f-mono);font-size:12px;font-weight:700}
+.dg .numc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dgcap{font-size:13px;color:var(--muted)}
+
+/* step-through controls under a diagram */
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stepper .pos{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.stepnote{border-left:2px solid var(--accent);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:6px;animation:enter .3s var(--ease) both}
+.stepnote b{color:var(--ink)}
+.stepnote .snip{align-self:flex-start;max-width:100%}
+
+/* swipe hint only where the diagram is wider than the screen */
+.dghint{display:none}
+@media (max-width:700px){.dghint{display:inline}p.dghint{display:block}.dg{scroll-behavior:smooth}}
+
+/* explanatory figures inside lessons */
+.dgfig{margin:4px 0 6px;display:flex;flex-direction:column;gap:8px}
+.dg .no .box{fill:color-mix(in srgb,var(--bad-soft) 75%,transparent);stroke:color-mix(in srgb,var(--bad) 55%,transparent)}
+.dg .m.acc{fill:var(--accent);font-weight:700}
+.dg .zl.lc{text-transform:none;letter-spacing:.02em;font-size:13px}
+.stepnote span{overflow-wrap:anywhere}
+
+/* extra shapes used by framework diagrams */
+.dg .ok .box{fill:color-mix(in srgb,var(--ok-soft) 75%,transparent);stroke:color-mix(in srgb,var(--ok) 55%,transparent)}
+.dg .hd{font-size:13.5px;font-weight:650;fill:var(--ink)}
+.dg .tx{font-size:12.5px;fill:var(--ink-2)}
+.dg .axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.dg .grid{stroke:var(--line);stroke-width:1;fill:none}
+.dg .dot{fill:var(--accent)}
+.dg .dot.bad{fill:var(--bad)}
+.dg .band{fill:color-mix(in srgb,var(--accent-soft) 80%,transparent);stroke:var(--accent);stroke-width:1.2}
+.dg .band.bad{fill:color-mix(in srgb,var(--bad-soft) 85%,transparent);stroke:var(--bad)}
+.dg .band.warn{fill:color-mix(in srgb,var(--budget) 22%,transparent);stroke:var(--budget)}
+.dg .waste{fill:color-mix(in srgb,var(--bad) 16%,transparent);stroke:none}
+.dg .ln{fill:none;stroke:var(--ink-2);stroke-width:2}
+.dg .ln.acc{stroke:var(--accent);stroke-width:2.6}
+.dg .ln.cap{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4}
+.dg .roof{fill:color-mix(in srgb,var(--accent-soft) 70%,transparent);stroke:var(--accent);stroke-width:1.5}
+.dg .cell{stroke-width:1.5}
+.dg .cell.you{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .cell.prov{fill:var(--surface);stroke:var(--line)}
+.dg .cell.both{fill:color-mix(in srgb,var(--accent-soft) 45%,var(--surface));stroke:var(--accent);stroke-dasharray:4 3}
+.dg .ct{font-size:12.5px;font-weight:650}
+.dg .ct.you{fill:var(--accent)}
+.dg .ct.prov{fill:var(--muted)}
+.dg .ct.both{fill:var(--accent)}
+.dg .pl rect{stroke-width:1.2}
+.dg .pl text{font-size:12px;font-weight:700}
+.dg .pl.h rect{fill:var(--bad-soft);stroke:var(--bad)} .dg .pl.h text{fill:var(--bad)}
+.dg .pl.m rect{fill:color-mix(in srgb,var(--budget) 22%,transparent);stroke:var(--budget)} .dg .pl.m text{fill:var(--ink-2)}
+.dg .pl.l rect{fill:var(--ok-soft);stroke:var(--ok)} .dg .pl.l text{fill:var(--ok)}
+
 /* availability calculator */
 .avlist{display:flex;flex-direction:column;gap:8px}
 .avrow{display:grid;grid-template-columns:minmax(150px,1fr) auto auto 84px;gap:10px 14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
@@ -547,6 +621,7 @@ const M = [
       <div class="part"><h4>Part III · Use it</h4><div class="sub">Reviews, tools and your checklist</div><ol start="8">
         <li>Reviews, the Well-Architected Tool and lenses</li><li>Final review, cheat sheet and checklist</li></ol></div>
     </div>`},
+  {t:"widget", w:"store", h:"The pillars on one architecture", plain:"A building inspector walks around one house and asks different questions: will it stand, is it locked, what does it cost to heat, how easy is it to repair? The pillars do the same for one cloud design.", intro:"One online store on AWS. Start with the overview, then press Next step to light up what each pillar looks at.", tip:"Keep this picture in mind. Every module that follows zooms in on one pillar of this same store."},
   {t:"quiz", q:"What is the AWS Well-Architected Framework, in one line?", o:[
      "A certification exam that proves an architecture is secure",
      "A list of AWS services you are required to use",
@@ -567,20 +642,15 @@ const M = [
     </div>
     <p>A <b>workload</b> is the thing you review: in the Well-Architected Tool's words, a set of components that deliver business value. An online store, a payments API or a data pipeline can each be one workload.</p>`,
    tip:"Sustainability is the newest pillar and the one people forget. If someone lists five pillars, they learned an older version."},
-  {t:"text", h:"The November 2026 structure: foundations, then workloads", plain:"Before you inspect each flat in a building, you check the foundations they all share. AWS now splits the framework the same way: things you set up once for the whole organization, and things you check for each workload.", html:`
+  {t:"text", h:"The November 2026 structure: foundations, then workloads", wide:true, plain:"Before you inspect each flat in a building, you check the foundations they all share. AWS now splits the framework the same way: things you set up once for the whole organization, and things you check for each workload.", get html(){return `
     <p>On 16 November 2026 AWS consolidated the six separate pillar whitepapers into one Framework document, moved almost every best practice to a standard template, and added a new area called <b>Cloud Foundations</b>.</p>
-    <div class="tree">AWS Well-Architected Framework
-├─ Cloud Foundations    set up once for the whole organization
-│   └─ 7 capabilities   multi-account environment, identity and access,
-│                       central observability, resources and inventory,
-│                       security and compliance, cloud financial
-│                       management, networking and connectivity
-└─ Cloud Workloads      checked for every workload
-    └─ 6 pillars
-        └─ capabilities           e.g. REL09 (backups)
-            └─ best practices     e.g. REL09-BP01 Identify and back up
-                                       all data that needs to be backed up</div>
-    <p>Best practice IDs read as <b>pillar + capability number + BP + number</b>. REL09-BP01 is the first best practice in the ninth reliability capability. You'll see IDs like SEC02-BP02 and COST01-BP01 throughout this course.</p>`,
+    ${dgWrap(pillarsSVG({label:"The AWS Well-Architected Framework as a house: six pillars hold up each workload, lenses add questions for kinds of workload, and Cloud Foundations sits underneath for the whole organization.",
+   roof:"Cloud Workloads: checked for every workload",
+   pillars:[[["Operational","excellence"],"OPS"],[["Security"],"SEC"],[["Reliability"],"REL"],[["Performance","efficiency"],"PERF"],[["Cost","optimization"],"COST"],[["Sustainability"],"SUS"]],
+   band:["Lenses","add questions for a kind of workload: Serverless, SaaS, Generative AI, Machine Learning, IoT…"],
+   detail:"Each pillar → capabilities (e.g. REL09, backups) → best practices (e.g. REL09-BP01)",
+   base:["Cloud Foundations","set up once for the whole organization",["7 capabilities: multi-account environment · identity and access · central observability ·","resources and inventory · security and compliance · cloud financial management ·","networking and connectivity"]]}),"The framework as a house: Cloud Foundations underneath, six pillars for every workload, lenses across them.")}
+    <p>Best practice IDs read as <b>pillar + capability number + BP + number</b>. REL09-BP01 is the first best practice in the ninth reliability capability. You'll see IDs like SEC02-BP02 and COST01-BP01 throughout this course.</p>`;},
    tip:"Older blogs and courses talk about per-pillar 'design principles' and separate pillar whitepapers. The questions they describe still exist, but the current document is organized by capabilities. When the two disagree, go with the current AWS docs."},
   {t:"text", h:"Words you'll hear in every review", html:`
     <dl class="glo">
@@ -597,13 +667,17 @@ const M = [
   {t:"widget", w:"sort_pillars", h:"Sort it: which pillar?", plain:"Every best practice lives in exactly one pillar, even when it helps others too. Sorting a few real ones is the fastest way to get a feel for what each pillar cares about.",
    intro:"These are real best practices from the current framework. Put each one in its pillar.",
    tip:"Several of these help more than one pillar. Autoscaling saves money too, and backups matter for security. The pillar is where AWS files it, based on its main purpose."},
-  {t:"text", h:"The shared responsibility model", plain:"When you rent a flat, the landlord keeps the roof and the wiring safe, and you lock your own front door. AWS looks after the cloud itself; you look after what you put in it.", html:`
+  {t:"text", h:"The shared responsibility model", wide:true, plain:"When you rent a flat, the landlord keeps the roof and the wiring safe, and you lock your own front door. AWS looks after the cloud itself; you look after what you put in it.", get html(){return `
     <p>AWS is responsible for security <b>of</b> the cloud: the hardware, software, networking and facilities that run every service. You are responsible for security <b>in</b> the cloud, and how much that covers depends on the service.</p>
     <div class="tw"><table><thead><tr><th>Service type</th><th>Example</th><th>You manage</th></tr></thead><tbody>
       <tr><td>Infrastructure you configure</td><td>Amazon EC2 virtual servers</td><td>The guest operating system and its patches, application software, and security group (firewall) rules.</td></tr>
       <tr><td>Managed services</td><td>Amazon S3, Amazon DynamoDB</td><td>Data classification, encryption options, backups, versioning, replication and IAM permissions. AWS runs the servers.</td></tr>
     </tbody></table></div>
-    <p>The same idea appears in other pillars. For sustainability, AWS optimizes the sustainability <b>of</b> the cloud (efficient shared infrastructure, renewable power, water stewardship) and you optimize sustainability <b>in</b> the cloud (how much you run and for how long).</p>`,
+    ${dgWrap(sharedSVG({label:"Shared responsibility on AWS: with EC2 you manage the operating system, application, settings and data; with managed services such as S3 and DynamoDB AWS runs the servers and software while you manage settings, data and access. AWS always secures hosts, network and facilities.", prov:"AWS",
+   cols:[["Infrastructure you configure","e.g. Amazon EC2"],["Managed services","e.g. Amazon S3, DynamoDB"]],
+   rows:["Data and access (IAM)","Settings: firewall rules, backups","Application software","Operating system and patches","Hosts, network, facilities"],
+   cells:[["you","you"],["you","you"],["you","prov"],["you","prov"],["prov","prov"]]}),"The line moves with the service: the more AWS manages, the less you patch. Data and access are always yours.")}
+    <p>The same idea appears in other pillars. For sustainability, AWS optimizes the sustainability <b>of</b> the cloud (efficient shared infrastructure, renewable power, water stewardship) and you optimize sustainability <b>in</b> the cloud (how much you run and for how long).</p>`;},
    tip:"Managed services move work to AWS, but never all of it. Permissions and data classification are always yours."},
   {t:"quiz", q:"Your team runs a web app on Amazon EC2 instances. A critical vulnerability is announced in the Linux kernel. Who patches the operating system on those instances?", o:[
      "Your team, because the guest operating system on EC2 is the customer's responsibility",
@@ -628,7 +702,7 @@ const M = [
       <tr><td><b>Change management</b></td><td class="num">REL06–REL08</td><td>Do you monitor, adapt to demand and deploy changes safely?</td></tr>
       <tr><td><b>Failure management</b></td><td class="num">REL09–REL13</td><td>Can you back up, withstand failures, test them and recover from disaster?</td></tr>
     </tbody></table></div>`},
-  {t:"text", h:"Availability in numbers", plain:"\"Three nines\" sounds close to perfect, but it still allows a working day of downtime a year. Each extra nine cuts the allowed downtime by ten, and usually costs a lot more to reach.", html:`
+  {t:"text", h:"Availability in numbers", wide:true, plain:"\"Three nines\" sounds close to perfect, but it still allows a working day of downtime a year. Each extra nine cuts the allowed downtime by ten, and usually costs a lot more to reach.", get html(){return `
     <p><b>Availability</b> is the percentage of time a workload is available for use.</p>
     <div class="tw"><table><thead><tr><th>Availability</th><th>Downtime allowed per year</th></tr></thead><tbody>
       <tr><td class="num">99%</td><td>3 days 15 hours</td></tr>
@@ -638,18 +712,20 @@ const M = [
       <tr><td class="num">99.999%</td><td>5 minutes</td></tr>
     </tbody></table></div>
     <p>Two rules do most of the math. <b>Hard dependencies multiply</b>: three components at 99.99% in a chain give 99.99% × 99.99% × 99.99% ≈ 99.97%. <b>Independent redundant copies</b> combine the other way: two copies at 99.9% fail together only 0.1% × 0.1% of the time, so the pair reaches 99.9999%.</p>
-    <p>You can also estimate availability from how often things fail and how fast you fix them: <span class="mono">MTBF ÷ (MTBF + MTTR)</span>. A component that fails every 150 days and takes 1 hour to repair is about 99.97% available.</p>`,
+    ${dgWrap(availSVG(),"Chains multiply, so every extra hard dependency lowers the total. Independent copies multiply the chance of failure instead, so the pair is far more available than either copy.")}
+    <p>You can also estimate availability from how often things fail and how fast you fix them: <span class="mono">MTBF ÷ (MTBF + MTTR)</span>. A component that fails every 150 days and takes 1 hour to repair is about 99.97% available.</p>`;},
    tip:"AWS also separates the data plane (the part that serves requests) from the control plane (the part that creates and changes resources). Data planes generally aim for higher availability, so a highly available design shouldn't need to create new resources during a failure to keep working."},
   {t:"widget", w:"avail", h:"Calculate: what does the whole store achieve?", plain:"A chain is as weak as its links multiplied together. Adding a second copy of a weak link helps a lot. Adding copies of a link you can't control doesn't help at all.",
    intro:"An online store needs every one of these four parts to take an order. Change each part's availability and how many independent copies run, and watch the whole workload against a 99.9% target.",
    tip:"Start by adding a second copy of the app servers and the database. Then notice that the payment provider now limits you, and you can't add copies of someone else's API. That's when you design for graceful degradation, for example accepting the order and charging later. The figures here are illustrative, not published AWS SLAs."},
-  {t:"text", h:"Recovery objectives: RTO and RPO", plain:"If your laptop is stolen, two questions matter: how long until you're working again, and how much work you lost since the last backup. RTO is the first question, RPO is the second.", html:`
+  {t:"text", h:"Recovery objectives: RTO and RPO", wide:true, plain:"If your laptop is stolen, two questions matter: how long until you're working again, and how much work you lost since the last backup. RTO is the first question, RPO is the second.", get html(){return `
     <ul>
       <li><b>Recovery time objective (RTO)</b>: the maximum acceptable delay between the interruption of service and its restoration.</li>
       <li><b>Recovery point objective (RPO)</b>: the maximum acceptable time since the last data recovery point. In other words, how much data you can afford to lose.</li>
     </ul>
+    ${dgWrap(rtoSVG(),"RPO looks back from the disaster to the last recovery point; RTO looks forward to when service is back.")}
     <p>Both are business decisions, not technical ones. Best practice REL13-BP01 is to define them per workload, and REL13-BP02 is to use a recovery strategy that actually meets them.</p>
-    <p>One trap catches many teams: <b>replication is not a backup</b>. If someone deletes a table or ransomware encrypts your data, replication copies the damage to the other side within seconds. You still need point-in-time backups (REL09-BP01), and they should be secured and encrypted (REL09-BP02).</p>`},
+    <p>One trap catches many teams: <b>replication is not a backup</b>. If someone deletes a table or ransomware encrypts your data, replication copies the damage to the other side within seconds. You still need point-in-time backups (REL09-BP01), and they should be secured and encrypted (REL09-BP02).</p>`;}},
   {t:"widget", w:"dr", h:"Pick a disaster recovery strategy", plain:"Insurance gets more expensive the faster it pays out. Disaster recovery works the same way: the shorter your RTO and RPO, the more of a second environment you keep running all the time.",
    intro:"Set the business's recovery targets, and the widget picks the cheapest of AWS's four strategies that meets both. Click any strategy to see how it works.",
    tip:"Ask the business what an hour of downtime and an hour of lost orders actually cost. That number, not engineering taste, decides between pilot light and warm standby."},
@@ -713,7 +789,7 @@ const M = [
       <tr><td><b>Continuous optimization</b></td><td class="num">COST08–COST10</td><td>Keep reviewing as prices, services and usage change</td></tr>
     </tbody></table></div>
     <p>Examples from COST01: establish cloud budgets and forecasts (BP01), implement goals and targets (BP02), track the project lifecycle (BP03), and keep up to date with new service releases (BP04).</p>`},
-  {t:"text", h:"Waste versus trade-off", plain:"Throwing away food you never eat is waste. Skipping meals to save money is a trade-off, and you pay for it somewhere else. Good cost work removes the first kind and makes the second kind on purpose.", html:`
+  {t:"text", h:"Waste versus trade-off", wide:true, plain:"Throwing away food you never eat is waste. Skipping meals to save money is a trade-off, and you pay for it somewhere else. Good cost work removes the first kind and makes the second kind on purpose.", get html(){return `
     <p>The common levers, roughly in the order to pull them:</p>
     <ol>
       <li><b>Remove what nobody uses</b>: unattached disks, old snapshots, idle load balancers, forgotten test environments.</li>
@@ -722,7 +798,8 @@ const M = [
       <li><b>Commit</b>: for the steady baseline that's left, use Savings Plans or Reserved Instances in exchange for a lower rate.</li>
       <li><b>Pick the right storage class</b>: move old data to cheaper tiers.</li>
     </ol>
-    <p>Anything after that usually takes something from another pillar: fewer zones, less logging, smaller safety margins. That can still be the right call, but it's a decision, not a saving.</p>`,
+    <p>Anything after that usually takes something from another pillar: fewer zones, less logging, smaller safety margins. That can still be the right call, but it's a decision, not a saving.</p>
+    ${dgWrap(costSVG(),"Capacity sized for the peak pays for the whole red area every day. Capacity that follows demand pays only for a thin margin above it. Illustrative numbers.")}`;},
    tip:"Rightsize before you commit. A one-year commitment to oversized servers locks the waste in for a year."},
   {t:"widget", w:"costsim", h:"Simulate: cut the bill for an online store", plain:"Switch levers on and off and watch the monthly bill. Some savings are free. Some are paid for by another pillar, and the widget tells you which.",
    intro:"The store costs $9,000 a month. Try to save at least 30% without weakening reliability, security or operations.",
@@ -742,14 +819,15 @@ const M = [
 ]},
 
 { title:"Operational excellence", refs:["Pillar · OPS01–OPS07"], steps:[
-  {t:"text", h:"Prepare, operate, evolve", plain:"A good restaurant kitchen preps before service, runs service calmly with everyone knowing their station, and talks through what went wrong after closing. Operational excellence is that rhythm for software.", html:`
+  {t:"text", h:"Prepare, operate, evolve", wide:true, plain:"A good restaurant kitchen preps before service, runs service calmly with everyone knowing their station, and talks through what went wrong after closing. Operational excellence is that rhythm for software.", get html(){return `
     <p>The pillar's seven capabilities fall into three phases:</p>
     <div class="tw"><table><thead><tr><th>Phase</th><th>What it's about</th></tr></thead><tbody>
       <tr><td><b>Prepare</b></td><td>Adopt change flow processes with quality gates, mitigate deployment risks, and establish workload supportability for production.</td></tr>
       <tr><td><b>Operate</b></td><td>Observe from multiple perspectives, derive essential insights, and create an effective event response.</td></tr>
       <tr><td><b>Evolve</b></td><td>Learn and evolve from events, so the same problem doesn't come back.</td></tr>
     </tbody></table></div>
-    <p>Concrete best practices from the change capability (OPS03): adopt a configuration, build and release pipeline (BP01), test and validate any and all changes (BP02), and fully automate integration and deployment (BP04).</p>`},
+    <p>Concrete best practices from the change capability (OPS03): adopt a configuration, build and release pipeline (BP01), test and validate any and all changes (BP02), and fully automate integration and deployment (BP04).</p>
+    ${dgWrap(pipeSVG(),"Each release is small, reaches a few users first, and can be undone automatically. A bad change costs minutes, not an evening.")}`;}},
   {t:"widget", w:"deploy", h:"Simulate: ship a bad release four ways", plain:"Every team eventually ships a bug. What separates a small incident from a big one is how much of your traffic the bug reaches before you notice, and how fast you can undo it.",
    intro:"The same broken release goes out with four different deployment methods. Compare how many users are hit and for how long.",
    tip:"Canary releases only protect you if the pipeline compares the new version's health against the old one and rolls back on its own. A canary that a human has to watch is just a slower rollout."},
@@ -771,7 +849,7 @@ const M = [
 ]},
 
 { title:"Performance efficiency", refs:["Pillar · PERF01–PERF05"], steps:[
-  {t:"text", h:"Five capabilities", plain:"Picking the right vehicle matters more than driving it faster: a bicycle for the city, a lorry for a house move. Performance efficiency is picking and tuning the right resources for the job, and noticing when the job changes.", html:`
+  {t:"text", h:"Five capabilities", wide:true, plain:"Picking the right vehicle matters more than driving it faster: a bicycle for the city, a lorry for a house move. Performance efficiency is picking and tuning the right resources for the job, and noticing when the job changes.", get html(){return `
     <div class="tw"><table><thead><tr><th>ID</th><th>Capability</th></tr></thead><tbody>
       <tr><td class="num">PERF01</td><td>Validate workload performance requirements</td></tr>
       <tr><td class="num">PERF02</td><td>Compute and hardware</td></tr>
@@ -779,7 +857,8 @@ const M = [
       <tr><td class="num">PERF04</td><td>Networking and content delivery</td></tr>
       <tr><td class="num">PERF05</td><td>Monitor, test and improve workload performance</td></tr>
     </tbody></table></div>
-    <p>From PERF02: select the best compute options for your workload (BP01), configure and right-size compute resources (BP03), scale compute resources dynamically (BP04), and use hardware-based compute accelerators where they fit (BP05).</p>`,
+    <p>From PERF02: select the best compute options for your workload (BP01), configure and right-size compute resources (BP03), scale compute resources dynamically (BP04), and use hardware-based compute accelerators where they fit (BP05).</p>
+    ${dgWrap(scaleSVG(),"Two levers for speed: serve repeat work from a cache close to users, and let a rule add servers when metrics show demand rising (and remove them after).")}`;},
    tip:"PERF01 comes first for a reason. Without a written target, like 'checkout responds in under 300 ms for 95% of requests', you can't tell whether any change helped."},
   {t:"widget", w:"scale", h:"Explore: fixed servers versus autoscaling", plain:"Traffic to most systems rises in the evening and falls at night. A fixed number of servers is always either too few at the peak or too many the rest of the day.",
    intro:"This is one day of traffic for the store. Try different fixed sizes, then switch to autoscaling, and compare overloaded hours with the server-hours you pay for.",
@@ -813,14 +892,17 @@ const M = [
 ]},
 
 { title:"Reviews, the Well-Architected Tool and lenses", refs:["WA Tool","Lens Catalog"], steps:[
-  {t:"text", h:"How a review works", plain:"A review is like a health check-up: a set of standard questions, honest answers, a list of things to fix ranked by how much they matter, and a follow-up appointment.", html:`
+  {t:"text", h:"How a review works", wide:true, plain:"A review is like a health check-up: a set of standard questions, honest answers, a list of things to fix ranked by how much they matter, and a follow-up appointment.", get html(){return `
     <p>A Well-Architected Framework Review has three phases: <b>prepare</b>, <b>review</b> and <b>improve</b>. AWS stresses that it's a constructive conversation about architectural decisions, not an audit.</p>
     <ol>
       <li><b>Prepare</b>: pick the workload, get the people who build and run it in the room, and agree which pillars and lenses to cover.</li>
       <li><b>Review</b>: answer each question honestly, noting which best practices you follow. The answers produce <b>high risk issues (HRIs)</b> and <b>medium risk issues (MRIs)</b>.</li>
       <li><b>Improve</b>: list the risks, understand their business impact, choose solutions, prioritize, implement and track. Then repeat.</li>
     </ol>
-    <p>AWS's suggested rhythm: prioritize the HRIs within two to three days of the review, start the improvement plan within a week, and give the plan a duration of 90 or 180 days.</p>`,
+    <p>AWS's suggested rhythm: prioritize the HRIs within two to three days of the review, start the improvement plan within a week, and give the plan a duration of 90 or 180 days.</p>
+    ${dgWrap(reviewSVG({label:"An AWS Well-Architected review as a loop: prepare, review the questions, list high and medium risk issues, improve, then review again. The Well-Architected Tool and lenses feed it.", hot:2, center:"save a milestone, repeat",
+   inputs:[["Well-Architected Tool","questions, milestones"],["Lenses","Serverless, SaaS, AI…"]],
+   loop:[["1 · Prepare","workload, people, lenses"],["2 · Review","answer the questions"],["3 · Risks","HRIs and MRIs"],["4 · Improve","plan for 90 or 180 days"]]}),"Prepare, review, improve, then save a milestone and go round again.")}`;},
    tip:"The most common way reviews fail is answering how the system should work instead of how it does. An honest 'no' that gets fixed beats a hopeful 'yes'."},
   {t:"text", h:"The Well-Architected Tool and lenses", html:`
     <p>The <b>AWS Well-Architected Tool</b> provides a consistent process for reviewing and measuring your architecture. It's available at no cost in the AWS Management Console. In it you:</p>
@@ -847,6 +929,7 @@ const M = [
 ]},
 
 { title:"Final review", refs:["All modules"], steps:[
+  {t:"text", h:"The pillars on one architecture, revisited", wide:true, plain:"Same store, same pillars. Now you know what each one asks.", get html(){return storeRevisit();}},
   {t:"text", h:"How it all connects", wide:true, html:`
     <div class="chain"><span class="k">Cloud Foundations</span><b>→</b><span>Workload</span><b>→</b><span>6 pillars</span><b>→</b><span>Capabilities</span><b>→</b><span>Best practices</span><b>→</b><span class="k">Review</span><b>→</b><span class="x">HRIs and MRIs</span><b>→</b><span>Improvement plan</span><b>→</b><span>Milestone</span><b>→</b><span class="k">Review again</span></div>
     <p>Set up the foundations once for the organization. For each workload, walk the pillars, compare what you do with the best practices, and let the risks drive a plan. Save a milestone, fix the highest risks first, and review again.</p>
@@ -882,6 +965,9 @@ const M = [
 ];
 
 const D = {
+  cloud:{name:"AWS", zone:"Availability Zone", zones:"Availability Zones", edge:"CloudFront · AWS WAF", lb:"Elastic Load Balancing", app:"EC2 Auto Scaling", db:"Amazon RDS Multi-AZ", iam:"AWS IAM", obs:"Amazon CloudWatch",
+    p:{rel:"Reliability",sec:"Security",cost:"Cost optimization",ops:"Operational excellence",perf:"Performance efficiency",sus:"Sustainability"}, mod:{rel:2,sec:3,cost:4,ops:5,perf:6,sus:7},
+    overview:"One online store, the example used in every module. Each of the six pillars asks a different question about the same design. Underneath sits Cloud Foundations, set up once for the whole organization: accounts, identity, observability, networking and more. Press Next step to see which parts each pillar shapes."},
   P:{ops:"Operational excellence",sec:"Security",rel:"Reliability",perf:"Performance efficiency",cost:"Cost optimization",sus:"Sustainability"},
   sorters:{
     pillars:{labels:["Operational excellence","Security","Reliability","Performance efficiency","Cost optimization","Sustainability"],items:[
@@ -1095,7 +1181,7 @@ function sorter(el,key,items,labels,opts){
 /* ---------- widgets ---------- */
 const W={};
 
-/* ---------- shared helpers for the Well-Architected courses ---------- */
+/* ---------- core helpers shared by built courses: formatting, card reveal, stage picker, auto-registered widgets, results ---------- */
 const pct=p=>{let s=(p*100).toFixed(4); s=s.replace(/0+$/,"").replace(/\.$/,""); return s+"%";};
 function dur(min){
   if(min<1) return Math.round(min*60)+" s";
@@ -1128,6 +1214,70 @@ Object.keys(D.sorters||{}).forEach(k=>{W["sort_"+k]=el=>sorter(el,"so_"+k,D.sort
 Object.keys(D.cards||{}).forEach(k=>{W["cards_"+k]=el=>cards(el,"ca_"+k,D.cards[k]);});
 Object.keys(D.stages||{}).forEach(k=>{W["stages_"+k]=el=>stages(el,"st_"+k,D.stages[k]);});
 
+/* ---------- results ---------- */
+W.results=function(el){
+  let tot=0,right=0,answered=0; const rows=[];
+  M.forEach((m,i)=>{let q=0,r=0,a=0; m.steps.forEach((s,j)=>{ if(s.t!=="quiz")return; q++; const x=S.ans[i+"-"+j]; if(x!=null){a++; if(x===s.a)r++;} });
+    if(q){tot+=q;right+=r;answered+=a;rows.push([i,m.title,q,a,r,m.refs.join(", ")]);}});
+  S.w.ck=S.w.ck||{};
+  const p=tot?Math.round(right/tot*100):0;
+  el.innerHTML=`<div class="stats">
+      <div class="stat"><div class="v">${right}/${tot}</div><div class="l">checkpoints correct</div></div>
+      <div class="stat"><div class="v">${answered}/${tot}</div><div class="l">checkpoints answered</div></div>
+      <div class="stat"><div class="v">${Object.keys(S.seen).length}/${total}</div><div class="l">steps completed</div></div></div>
+    <div class="notice ${p>=80?"ok":"warn"}">${answered<tot?"Some checkpoints are still unanswered. Use the module list to go back to them.":p>=80?esc(D.goodMsg):esc(D.reviseMsg)}</div>
+    <div class="tw"><table><thead><tr><th>Module</th><th>Score</th><th>Revisit</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td>${r[0]}. ${esc(r[1])}</td><td class="num">${r[3]?r[4]+"/"+r[2]:"–"}</td><td>${esc(r[5])}</td></tr>`).join("")}</tbody></table></div>
+    <div><div class="wlabel" style="margin-bottom:8px">${esc(D.checkTitle)}</div>
+    <div class="check">${D.checklist.map((c,i)=>`<label for="ck${i}"><input type="checkbox" id="ck${i}" data-i="${i}" ${S.w.ck[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div></div>
+    <div><div class="wlabel" style="margin-bottom:6px">Read next</div><ul>
+      ${D.readNext.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join("")}
+    </ul></div>
+    <div class="starcta"><p><b>Found this course useful?</b> A star on GitHub helps other engineers find Field Courses, and tells me which courses to build next.</p><a class="starbtn" href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg> Star on GitHub</a></div>`;
+  el.querySelectorAll(".check input").forEach(c=>c.onchange=()=>{ if(c.checked)S.w.ck[c.dataset.i]=1; else delete S.w.ck[c.dataset.i]; save(); });
+};
+/* ---------- diagrams: inline SVG helpers shared by every course ----------
+   node(k,x,y,w,h,title,[sub lines],on,pick)  a labelled box; on = accent highlight
+   arrow(id,path,on,label,lx,ly,both,anchor)   a dashed arrow (solid accent when on)
+   MK(id)                                      marker defs; call once per SVG with the same id as its arrows
+   dgWrap(svg,caption)                         a figure for text steps (use a getter: get html(){...})
+   stepFlow(el,key,render,steps)               Previous / Next step-through over render(highlight)
+*/
+const MK=id=>`<defs><marker id="${id}m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk-m" d="M0 0L10 5L0 10z"/></marker><marker id="${id}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk-a" d="M0 0L10 5L0 10z"/></marker></defs>`;
+function node(k,x,y,w,h,t,s,on,pick){
+  return `<g data-k="${k}" class="${on?"on":""}${pick?" pick":""}"${pick?` tabindex="0" role="button" aria-label="${esc(t)}"`:""}><rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/><text class="t" x="${x+14}" y="${y+26}">${esc(t)}</text>${(s||[]).map((l,i)=>`<text class="s" x="${x+14}" y="${y+47+i*18}">${esc(l)}</text>`).join("")}</g>`;
+}
+function arrow(id,d,on,label,lx,ly,both,anchor){
+  return `<path class="ar ${on?"on":""}" d="${d}" marker-end="url(#${id}${on?"a":"m"})"${both?` marker-start="url(#${id}${on?"a":"m"})"`:""}/>${label?`<text class="al ${on?"on":""}" x="${lx}" y="${ly}" text-anchor="${anchor||"middle"}">${esc(label)}</text>`:""}`;
+}
+
+/* ---------- explanatory diagrams (rendered lazily from text steps through getters) ---------- */
+function dgWrap(svg,cap){
+  return `<figure class="dgfig"><div class="dg">${svg}</div><figcaption class="dgcap">${cap}<span class="dghint"> Swipe the diagram sideways to see all of it.</span></figcaption></figure>`;
+}
+
+/* on phones a diagram scrolls sideways: bring the highlighted parts into view */
+function focusDg(el){
+  const box=el.querySelector(".dg"), svg=box&&box.querySelector("svg");
+  if(!svg||box.scrollWidth<=box.clientWidth+2) return;
+  let lo=1e9,hi=-1e9; svg.querySelectorAll(".on").forEach(g=>{try{const b=g.getBBox();lo=Math.min(lo,b.x);hi=Math.max(hi,b.x+b.width);}catch(e){}});
+  if(hi<lo) return;
+  const k=svg.getBoundingClientRect().width/svg.viewBox.baseVal.width;
+  const span=(hi-lo)*k;
+  box.scrollLeft=Math.max(0,span>box.clientWidth-24?lo*k-12:(lo+hi)/2*k-box.clientWidth/2);
+}
+
+/* steps: [{all:true,h,p} | {n:[node keys],a:[arrow keys],h,p,code}]; a first step with all:true is an overview */
+function stepFlow(el,key,render,ST){
+  const v=Math.min(S.w[key]==null?0:S.w[key],ST.length-1), s=ST[v], ov=!!ST[0].all, num=ov?v:v+1, tot=ov?ST.length-1:ST.length, first=ov&&v===0;
+  el.innerHTML=`<div class="dg">${render(s.all?{all:true}:{nodes:s.n||[],arrows:s.a||[]})}</div>
+    <div class="stepper"><button class="btn" type="button" data-d="-1" ${v===0?"disabled":""}>Previous</button><button class="btn primary reveal" type="button" data-d="1">${v===ST.length-1?"Start again":"Next step"}</button><span class="pos">${first?"Overview":num+" / "+tot}</span></div>
+    <p class="dgcap dghint">Swipe the diagram sideways to see all of it.</p>
+    <div class="stepnote"><b>${first?"":num+". "}${esc(s.h)}</b><span>${esc(s.p)}</span>${s.code?`<span class="snip">${esc(s.code)}</span>`:""}</div>`;
+  el.querySelectorAll(".stepper .btn").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;S.w[key]=d>0&&v===ST.length-1?0:Math.max(0,v+d);save();stepFlow(el,key,render,ST);});
+  if(!s.all) focusDg(el);
+}
+/* ---------- Well-Architected course widgets (need the core pack) ---------- */
 /* ---------- availability calculator: chain of components, each with copies ---------- */
 W.avail=function(el){
   const A=D.avail, L=[99,99.5,99.9,99.95,99.99];
@@ -1248,28 +1398,222 @@ W.review=function(el){
   el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{v[b.dataset.i]=+b.dataset.v;save();W.review(el);});
 };
 
-/* ---------- results ---------- */
-W.results=function(el){
-  let tot=0,right=0,answered=0; const rows=[];
-  M.forEach((m,i)=>{let q=0,r=0,a=0; m.steps.forEach((s,j)=>{ if(s.t!=="quiz")return; q++; const x=S.ans[i+"-"+j]; if(x!=null){a++; if(x===s.a)r++;} });
-    if(q){tot+=q;right+=r;answered+=a;rows.push([i,m.title,q,a,r,m.refs.join(", ")]);}});
-  S.w.ck=S.w.ck||{};
-  const p=tot?Math.round(right/tot*100):0;
-  el.innerHTML=`<div class="stats">
-      <div class="stat"><div class="v">${right}/${tot}</div><div class="l">checkpoints correct</div></div>
-      <div class="stat"><div class="v">${answered}/${tot}</div><div class="l">checkpoints answered</div></div>
-      <div class="stat"><div class="v">${Object.keys(S.seen).length}/${total}</div><div class="l">steps completed</div></div></div>
-    <div class="notice ${p>=80?"ok":"warn"}">${answered<tot?"Some checkpoints are still unanswered. Use the module list to go back to them.":p>=80?esc(D.goodMsg):esc(D.reviseMsg)}</div>
-    <div class="tw"><table><thead><tr><th>Module</th><th>Score</th><th>Revisit</th></tr></thead><tbody>
-      ${rows.map(r=>`<tr><td>${r[0]}. ${esc(r[1])}</td><td class="num">${r[3]?r[4]+"/"+r[2]:"–"}</td><td>${esc(r[5])}</td></tr>`).join("")}</tbody></table></div>
-    <div><div class="wlabel" style="margin-bottom:8px">${esc(D.checkTitle)}</div>
-    <div class="check">${D.checklist.map((c,i)=>`<label for="ck${i}"><input type="checkbox" id="ck${i}" data-i="${i}" ${S.w.ck[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div></div>
-    <div><div class="wlabel" style="margin-bottom:6px">Read next</div><ul>
-      ${D.readNext.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join("")}
-    </ul></div>
-    <div class="starcta"><p><b>Found this course useful?</b> A star on GitHub helps other engineers find Field Courses, and tells me which courses to build next.</p><a class="starbtn" href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg> Star on GitHub</a></div>`;
-  el.querySelectorAll(".check input").forEach(c=>c.onchange=()=>{ if(c.checked)S.w.ck[c.dataset.i]=1; else delete S.w.ck[c.dataset.i]; save(); });
-};
+/* ---------- Well-Architected diagrams (need the diagrams pack and D.cloud) ---------- */
+
+/* one online store; every pillar shapes different parts of it */
+function storeSVG(hl){
+  const C=D.cloud; hl=hl||{};
+  const n=k=>hl.all||(hl.nodes||[]).includes(k), a=k=>hl.all||(hl.arrows||[]).includes(k);
+  return `<svg viewBox="0 0 800 494" role="img" aria-label="An online store on ${esc(C.name)}: customers reach a CDN and web firewall, then a load balancer in one region. App servers and a primary and standby database run in two zones. Identity, a deployment pipeline, monitoring and backups in another region sit around it.">${MK("st")}
+  ${node("users",320,8,160,52,"Customers",[],n("users"))}
+  ${node("edge",250,80,300,60,"CDN + web firewall",[C.edge],n("edge"))}
+  <rect class="zone" x="170" y="158" width="460" height="328" rx="16"/><text class="zl" x="186" y="182">Region</text>
+  ${node("lb",300,172,200,58,"Load balancer",[C.lb],n("lb"))}
+  <rect class="zone" x="186" y="252" width="200" height="200" rx="14"/><text class="zl" x="286" y="472" text-anchor="middle">${esc(C.zone)} A</text>
+  <rect class="zone" x="414" y="252" width="200" height="200" rx="14"/><text class="zl" x="514" y="472" text-anchor="middle">${esc(C.zone)} B</text>
+  ${node("appA",200,280,172,58,"App servers",[C.app],n("appA"))}
+  ${node("appB",428,280,172,58,"App servers",[C.app],n("appB"))}
+  ${node("dbA",200,362,172,76,"Database",["primary",C.db],n("dbA"))}
+  ${node("dbB",428,362,172,76,"Database",["standby",C.db],n("dbB"))}
+  ${node("iam",14,84,142,62,"Identity",[C.iam],n("iam"))}
+  ${node("pipe",14,280,142,74,"Pipeline",["tested, automated","releases"],n("pipe"))}
+  ${node("mon",644,84,142,62,"Monitoring",[C.obs],n("mon"))}
+  ${node("bak",644,362,142,76,"Backups",["a copy in","another region"],n("bak"))}
+  ${arrow("st","M400 62 L400 76",a("in"),"",0,0)}
+  ${arrow("st","M400 142 L400 168",a("in"),"",0,0)}
+  ${arrow("st","M350 232 L300 276",a("lb"),"",0,0)}
+  ${arrow("st","M450 232 L500 276",a("lb"),"",0,0)}
+  ${arrow("st","M286 340 L286 358",a("data"),"",0,0)}
+  ${arrow("st","M444 340 L364 360",a("data"),"",0,0)}
+  ${arrow("st","M376 400 L424 400",a("sync"),"",0,0)}
+  ${arrow("st","M604 400 L640 400",a("bak"),"",0,0)}
+  ${arrow("st","M160 312 L196 308",a("deploy"),"",0,0)}
+  ${arrow("st","M160 130 L190 156",a("access"),"",0,0)}
+  ${arrow("st","M610 156 L640 130",a("metrics"),"",0,0)}
+  </svg>`;
+}
+function storeSteps(){
+  const C=D.cloud, P=C.p, z=C.zones;
+  const ST=[
+    {all:true,h:"One online store, every pillar",p:C.overview},
+    {n:["lb","appA","appB","dbA","dbB","bak"],a:["lb","sync","bak"],h:P.rel,p:`Copies of the app run in two ${z} behind a load balancer, so losing one ${z.replace(/s$/,"")} doesn't take the store down. The database keeps a standby copy in the second ${z.replace(/s$/,"")}, and backups go to another region, because replication copies mistakes and deletions too.`},
+    {n:["edge","iam","dbA","dbB"],a:["access","in"],h:P.sec,p:`A web firewall at the edge filters attacks before they reach the app. Identity (${C.iam}) gives every person and service only the access it needs, with no long-lived keys pasted into code. Data is encrypted at rest and in transit.`},
+    {n:["appA","appB","edge","bak"],a:[],h:P.cost,p:"Pay for what the store actually uses: the app tier scales in at night, the steady baseline can use commitment discounts, the CDN takes load off the servers, and old backups move to cheaper storage or expire. Tags show which team owns which part of the bill."},
+    {n:["pipe","mon","appA","appB"],a:["deploy","metrics"],h:P.ops,p:`Changes reach production through an automated pipeline: infrastructure as code, small releases, gradual rollout and automatic rollback. Monitoring (${C.obs}) watches what customers experience, and every incident feeds back into improvements.`},
+    {n:["edge","lb","appA","appB"],a:["in","lb"],h:P.perf,p:"The CDN serves images and pages from close to customers. The load balancer spreads traffic, and the app tier adds servers when demand rises. Measure first, then tune: pick the right machine types, add caching, and load-test before a big sale."}];
+  if(P.sus) ST.push({n:["appA","appB","edge","bak"],a:[],h:P.sus,p:"Run only what's needed: scale in when traffic drops, prefer managed services that share infrastructure efficiently, keep data only as long as it's useful, and consider regions with lower-carbon electricity where requirements allow."});
+  return ST;
+}
+W.store=function(el){ stepFlow(el,"store",storeSVG,storeSteps()); };
+function storeRevisit(){
+  const C=D.cloud, P=C.p, M2=C.mod;
+  const rows=[["rel","Two zones, load balancer, standby database, backups in another region"],["sec","Web firewall, identity with least privilege, encrypted data"],["cost","App tier that scales in, CDN offload, backup lifecycle, tags"],["ops","Pipeline with gradual rollout and rollback, monitoring"],["perf","CDN, load balancer, autoscaling, load tests"],["sus","Scaling in, managed services, data lifecycle, region choice"]].filter(r=>P[r[0]]);
+  return `${dgWrap(storeSVG({all:true}),"The same store from module 0. Each pillar is a different question asked about the same design.")}
+    <div class="tw"><table><thead><tr><th>Pillar</th><th>Where you see it in the picture</th><th>Module</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td><b>${esc(P[r[0]])}</b></td><td>${esc(r[1])}</td><td class="num">${M2[r[0]]}</td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+/* a house: workload roof, pillars, foundation */
+function pillarsSVG(sp){
+  const n=sp.pillars.length, x0=40, w=(680-(n-1)*12)/n;
+  const col=(p,i)=>{const x=x0+i*(w+12);return `<g data-k="p${i}"><rect class="box" x="${x}" y="88" width="${w}" height="${sp.band?168:92}" rx="10"/>${p[0].map((l,j)=>`<text class="hd" x="${x+w/2}" y="${114+j*17}" text-anchor="middle" style="font-size:12.5px">${esc(l)}</text>`).join("")}<text class="m" x="${x+w/2}" y="${sp.band?158:160}" text-anchor="middle">${esc(p[1])}</text></g>`;};
+  const by=sp.band?272:202;
+  return `<svg viewBox="0 0 760 ${by+130}" role="img" aria-label="${esc(sp.label)}">
+  <polygon class="roof" points="24,74 380,14 736,74"/><text class="hd" x="380" y="58" text-anchor="middle">${esc(sp.roof)}</text>
+  ${sp.pillars.map(col).join("")}
+  ${sp.band?`<rect class="band" x="30" y="190" width="700" height="44" rx="10"/><text class="hd" x="46" y="210">${esc(sp.band[0])}</text><text class="tx" x="46" y="226">${esc(sp.band[1])}</text>`:""}
+  <text class="tx" x="380" y="${by}" text-anchor="middle">${esc(sp.detail)}</text>
+  <g data-k="base" class="on"><rect class="box" x="20" y="${by+16}" width="720" height="98" rx="12"/></g>
+  <text class="t" x="38" y="${by+44}">${esc(sp.base[0])}</text><text class="s" x="${38+sp.base[0].length*9.2}" y="${by+44}">${esc(sp.base[1])}</text>
+  ${sp.base[2].map((l,i)=>`<text class="tx" x="38" y="${by+70+i*19}">${esc(l)}</text>`).join("")}
+  </svg>`;
+}
+
+/* chain versus redundant copies */
+function availSVG(){
+  return `<svg viewBox="0 0 760 300" role="img" aria-label="Three components at 99.99% in a chain give about 99.97%. Two independent copies at 99.9% side by side give about 99.9999%.">${MK("av")}
+  <rect class="zone" x="10" y="10" width="740" height="130" rx="16"/><text class="zl" x="28" y="34">In a chain: hard dependencies multiply</text>
+  ${node("w",30,52,170,64,"Web",["99.99%"],false)}${node("a",240,52,170,64,"API",["99.99%"],false)}${node("d",450,52,170,64,"Database",["99.99%"],false)}
+  <g class="no">${node("r1",650,58,90,52,"≈ 99.97%",[],false)}</g>
+  ${arrow("av","M204 84 L236 84",false,"",0,0)}${arrow("av","M414 84 L446 84",false,"",0,0)}${arrow("av","M624 84 L646 84",true,"",0,0)}
+  <rect class="zone" x="10" y="156" width="740" height="134" rx="16"/><text class="zl" x="28" y="180">Side by side: independent copies</text>
+  ${node("c1",30,194,170,40,"Copy 1 · 99.9%",[],false)}${node("c2",30,242,170,40,"Copy 2 · 99.9%",[],false)}
+  <path class="axis" d="M204 214 L240 214 L240 262 L204 262"/>
+  ${arrow("av","M240 238 L330 238",true,"",0,0)}
+  <g class="ok">${node("r2",336,206,170,64,"≈ 99.9999%",["both must fail at once"],false)}</g>
+  <text class="tx" x="526" y="232">down only 0.1% × 0.1%</text><text class="tx" x="526" y="252">= 0.0001% of the time</text>
+  </svg>`;
+}
+
+/* recovery objectives on a timeline */
+function rtoSVG(){
+  return `<svg viewBox="0 0 760 210" role="img" aria-label="Timeline: last good backup, then the disaster, then service restored. The gap from backup to disaster is the data you can lose, measured by RPO. The gap from disaster to restoration is the downtime, measured by RTO.">${MK("rt")}
+  <rect class="band warn" x="170" y="64" width="260" height="34" rx="8"/><text class="hd" x="300" y="86" text-anchor="middle">RPO · data you can lose</text>
+  <rect class="band bad" x="430" y="64" width="220" height="34" rx="8"/><text class="hd" x="540" y="86" text-anchor="middle">RTO · time you are down</text>
+  <text class="tx" x="300" y="48" text-anchor="middle">orders written here may be gone</text><text class="tx" x="540" y="48" text-anchor="middle">customers can't order</text>
+  ${arrow("rt","M30 128 L736 128",false,"",0,0)}<text class="al" x="726" y="118" text-anchor="end">time</text>
+  <circle class="dot" cx="170" cy="128" r="7"/><circle class="dot bad" cx="430" cy="128" r="7"/><circle class="dot" cx="650" cy="128" r="7"/>
+  <text class="hd" x="170" y="160" text-anchor="middle">Last good backup</text><text class="hd" x="430" y="160" text-anchor="middle">Disaster</text><text class="hd" x="650" y="160" text-anchor="middle">Service restored</text>
+  <text class="tx" x="170" y="180" text-anchor="middle">recovery point</text><text class="tx" x="430" y="180" text-anchor="middle">a region fails, data is deleted</text><text class="tx" x="650" y="180" text-anchor="middle">back in business</text>
+  </svg>`;
+}
+
+/* flows rated by criticality */
+function flowsSVG(){
+  const row=(y,k,t,s,c,lab,on)=>`${node(k,250,y,490,70,t,[s],on)}<g class="pl ${c}"><rect x="640" y="${y+22}" width="84" height="26" rx="13"/><text x="682" y="${y+40}" text-anchor="middle">${lab}</text></g>`;
+  return `<svg viewBox="0 0 760 290" role="img" aria-label="A customer order starts three flows: checkout and payment is high criticality, order confirmation emails are medium, satisfaction surveys are low.">${MK("fl")}
+  ${node("cust",20,108,180,74,"Customer",["places an order"],false)}
+  ${row(18,"f1","Checkout and payment","must work: failure stops revenue","h","High",true)}
+  ${row(110,"f2","Order confirmation email","can wait in a queue and retry later","m","Medium",false)}
+  ${row(202,"f3","Satisfaction survey","can be paused during an incident","l","Low",false)}
+  ${arrow("fl","M204 132 L246 56",true,"",0,0)}${arrow("fl","M204 145 L246 145",false,"",0,0)}${arrow("fl","M204 158 L246 236",false,"",0,0)}
+  </svg>`;
+}
+
+/* SLO and error budget */
+function budgetSVG(){
+  return `<svg viewBox="0 0 760 236" role="img" aria-label="Over 30 days, an SLO of 99.9% leaves an error budget of 0.1%, about 43 minutes. With budget left, ship features; with the budget spent, prioritize reliability.">${MK("eb")}
+  <text class="tx" x="30" y="38">30 days of checkout requests</text><text class="tx" x="730" y="38" text-anchor="end">error budget: 0.1% ≈ 43 min</text>
+  <rect class="band" x="30" y="50" width="640" height="42" rx="8"/><text class="hd" x="350" y="76" text-anchor="middle">99.9% must succeed: the SLO</text>
+  <rect class="band warn" x="674" y="50" width="56" height="42" rx="8"/>
+  ${arrow("eb","M300 98 L200 130",false,"",0,0)}${arrow("eb","M700 98 L590 130",false,"",0,0)}
+  ${node("left",30,134,330,84,"Budget left",["ship features and run experiments"],true)}
+  <g class="no">${node("spent",400,134,330,84,"Budget spent",["pause risky launches,","fix reliability first"],false)}</g>
+  </svg>`;
+}
+
+/* who secures what */
+function sharedSVG(sp){
+  const nc=sp.cols.length, x0=290, cw=(740-x0-(nc-1)*10)/nc, rh=44, y0=sp.cols[0][1]?72:56;
+  const H=y0+sp.rows.length*(rh+8)+(sp.banner?64:8);
+  const lab={you:"You",prov:sp.prov,both:"Shared"};
+  return `<svg viewBox="0 0 760 ${H}" role="img" aria-label="${esc(sp.label)}">
+  ${sp.cols.map((c,i)=>`<text class="hd" x="${x0+i*(cw+10)+cw/2}" y="28" text-anchor="middle">${esc(c[0])}</text>${c[1]?`<text class="s" x="${x0+i*(cw+10)+cw/2}" y="47" text-anchor="middle">${esc(c[1])}</text>`:""}`).join("")}
+  ${sp.rows.map((r,j)=>{const y=y0+j*(rh+8);return `<text class="tx" x="20" y="${y+27}">${esc(r)}</text>`+sp.cells[j].map((c,i)=>`<rect class="cell ${c}" x="${x0+i*(cw+10)}" y="${y}" width="${cw}" height="${rh}" rx="10"/><text class="ct ${c}" x="${x0+i*(cw+10)+cw/2}" y="${y+27}" text-anchor="middle">${esc(lab[c])}</text>`).join("");}).join("")}
+  ${sp.banner?`<rect class="band" x="20" y="${H-56}" width="720" height="44" rx="10"/><text class="hd" x="36" y="${H-36}">${esc(sp.banner[0])}</text><text class="tx" x="36" y="${H-19}">${esc(sp.banner[1])}</text>`:""}
+  </svg>`;
+}
+
+/* fixed capacity versus capacity that follows demand */
+function costSVG(){
+  const d=[.25,.2,.18,.18,.2,.28,.4,.55,.65,.7,.72,.75,.78,.75,.72,.7,.75,.85,.97,1,.92,.7,.5,.35,.25];
+  const X=h=>60+h*27.5, Y=v=>236-v*165, fixed=1.08;
+  const curve=d.map((v,h)=>`${h?"L":"M"}${X(h).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
+  const waste=`M${X(0)} ${Y(fixed)} L${X(24)} ${Y(fixed)} `+d.slice().reverse().map((v,i)=>`L${X(24-i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ")+" Z";
+  let steps="";d.slice(0,24).forEach((v,h)=>{const c=Math.min(fixed,Math.ceil(Math.max(v,d[h+1])*1.1*10)/10);steps+=`${h?"L":"M"}${X(h)} ${Y(c).toFixed(1)} L${X(h+1)} ${Y(c).toFixed(1)} `;});
+  return `<svg viewBox="0 0 760 284" role="img" aria-label="Over a day, demand rises to an evening peak. Capacity fixed at the peak leaves a large shaded area paid for but idle. Capacity that scales with demand stays just above the demand curve.">
+  <path class="ln" d="M60 16 L82 16"/><text class="tx" x="90" y="20">demand</text>
+  <path class="ln acc" d="M160 16 L182 16"/><text class="tx" x="190" y="20">capacity that scales with demand</text>
+  <path class="ln cap" d="M420 16 L442 16"/><text class="tx" x="450" y="20">fixed capacity, sized for the peak</text>
+  <rect class="waste" x="672" y="8" width="22" height="16" rx="3"/><text class="tx" x="700" y="20">idle</text>
+  <path class="waste" d="${waste}"/>
+  <path class="axis" d="M60 238 L720 238"/>
+  <path class="ln cap" d="M${X(0)} ${Y(fixed)} L${X(24)} ${Y(fixed)}"/>
+  <path class="ln acc" d="${steps}"/>
+  <path class="ln" d="${curve}"/>
+  ${[0,6,12,18,24].map(h=>`<text class="s" x="${X(h)}" y="262" text-anchor="middle">${String(h).padStart(2,"0")}:00</text>`).join("")}
+  <text class="hd" x="${X(1)}" y="${Y(.88)}" style="fill:var(--bad)">paid for, sitting idle</text>
+  </svg>`;
+}
+
+/* gradual, reversible releases */
+function pipeSVG(){
+  return `<svg viewBox="0 0 760 236" role="img" aria-label="A change goes from commit to automated build and tests, then to a canary that gets a small share of traffic. If metrics stay healthy it rolls out to everyone; if errors rise it rolls back automatically and the team fixes it.">${MK("pp")}
+  ${node("c",20,24,130,66,"Commit",["a small change"],false)}
+  ${node("b",176,24,156,66,"Build and test",["automated"],false)}
+  ${node("k",358,24,166,66,"Canary",["a small share of traffic"],true)}
+  ${node("w",550,24,190,66,"Watch metrics",["errors, latency"],true)}
+  <g class="ok">${node("r",550,150,190,66,"Roll out to all",["one step at a time"],false)}</g>
+  <g class="no">${node("x",300,150,200,66,"Automatic rollback",["in minutes, not hours"],false)}</g>
+  ${arrow("pp","M154 57 L172 57",false,"",0,0)}${arrow("pp","M336 57 L354 57",false,"",0,0)}${arrow("pp","M528 57 L546 57",false,"",0,0)}
+  ${arrow("pp","M645 94 L645 146",true,"healthy",656,124,false,"start")}
+  ${arrow("pp","M590 94 L480 146",false,"errors rise",548,140,false,"start")}
+  ${arrow("pp","M296 183 L85 183 L85 94",false,"fix it, try again",190,176)}
+  </svg>`;
+}
+
+/* autoscaling and caching */
+function scaleSVG(){
+  return `<svg viewBox="0 0 760 256" role="img" aria-label="Customers hit a CDN and cache for repeat requests and a load balancer for the rest. The load balancer spreads requests across a server group. Metrics such as CPU and request rate feed a scaling rule that adds or removes servers.">${MK("sc")}
+  ${node("u",20,96,140,58,"Customers",[],false)}
+  ${node("cdn",196,18,176,66,"CDN and cache",["serves repeat requests"],true)}
+  ${node("lb",196,150,176,58,"Load balancer",[],false)}
+  <rect class="zone" x="406" y="128" width="196" height="112" rx="14"/><text class="zl" x="420" y="150">Server group</text>
+  ${node("s1",420,164,52,40,"VM",[],false)}${node("s2",480,164,52,40,"VM",[],false)}
+  <g data-k="s3" class="on"><rect class="box" x="540" y="164" width="52" height="40" rx="12" style="stroke-dasharray:4 3"/><text class="t" x="566" y="190" text-anchor="middle">+</text></g>
+  ${node("m",626,18,124,66,"Metrics",["CPU, requests"],false)}
+  ${node("p",626,150,124,66,"Scaling rule",["add or remove"],true)}
+  ${arrow("sc","M164 116 L192 64",false,"",0,0)}${arrow("sc","M164 134 L192 172",false,"",0,0)}
+  ${arrow("sc","M376 179 L402 179",false,"",0,0)}
+  ${arrow("sc","M580 124 L640 88",false,"",0,0)}
+  ${arrow("sc","M688 88 L688 146",true,"",0,0)}
+  ${arrow("sc","M622 196 L606 196",true,"",0,0)}
+  <text class="al on" x="700" y="122">triggers</text>
+  </svg>`;
+}
+
+/* review as a loop */
+function reviewSVG(sp){
+  const L=[[290,20],[550,20],[550,200],[290,200]];
+  const gap=sp.inputs.length>2?92:120, iy=sp.inputs.length>2?16:44;
+  return `<svg viewBox="0 0 760 292" role="img" aria-label="${esc(sp.label)}">${MK("rv")}
+  ${sp.inputs.map((p,i)=>node("i"+i,20,iy+i*gap,224,66,p[0],[p[1]],false)+arrow("rv",`M248 ${iy+i*gap+33} L286 ${56}`,false,"",0,0)).join("")}
+  ${sp.loop.map((p,i)=>node("l"+i,L[i][0],L[i][1],190,72,p[0],[p[1]],i===sp.hot)).join("")}
+  ${arrow("rv","M484 56 L546 56",true,"",0,0)}${arrow("rv","M645 96 L645 196",true,"",0,0)}${arrow("rv","M546 236 L484 236",true,"",0,0)}${arrow("rv","M385 196 L385 96",true,"",0,0)}
+  <text class="al on" x="515" y="150" text-anchor="middle">${esc(sp.center)}</text>
+  </svg>`;
+}
+
+/* pillars crossed by perspectives */
+function matrixSVG(sp){
+  const n=sp.cols.length, x0=200, w=(740-x0-(n-1)*8)/n;
+  return `<svg viewBox="0 0 760 240" role="img" aria-label="${esc(sp.label)}">
+  ${sp.cols.map((c,i)=>{const x=x0+i*(w+8);return `<g data-k="c${i}"><rect class="box" x="${x}" y="16" width="${w}" height="212" rx="10"/>${c.map((l,j)=>`<text class="hd" x="${x+w/2}" y="${40+j*16}" text-anchor="middle" style="font-size:12px">${esc(l)}</text>`).join("")}</g>`;}).join("")}
+  <text class="hd" x="20" y="40">Pillars</text><text class="tx" x="20" y="58">one quality, any workload</text><text class="tx" x="20" y="76">each: principles →</text><text class="tx" x="20" y="92">recommendations</text>
+  ${sp.rows.map((r,i)=>{const y=120+i*54;return `<rect class="band" x="194" y="${y}" width="552" height="42" rx="10"/><text class="hd" x="20" y="${y+18}">${esc(r[0])}</text><text class="tx" x="20" y="${y+35}">perspective</text><text class="tx" x="${x0+12}" y="${y+26}">${esc(r[1])}</text>`;}).join("")}
+  </svg>`;
+}
 
 /* ---------- course-specific widgets ---------- */
 /* disaster recovery strategy picker */
