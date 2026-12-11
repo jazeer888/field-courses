@@ -1,0 +1,14 @@
+{
+  "slug": "gcp-well-architected",
+  "title": "Google Cloud Well-Architected Field Course",
+  "desc": "A free, interactive course on the Google Cloud Well-Architected Framework: six pillars, perspectives, core principles, SLOs and error budgets, shared fate, cost and performance levers, sustainability and reviews.",
+  "kicker": "Self-paced course · 10 modules · about 55 minutes · beginner to practitioner",
+  "src": "The six pillars of the <a href=\"https://docs.cloud.google.com/architecture/framework\" target=\"_blank\" rel=\"noopener\">Google Cloud Well-Architected Framework</a>, explained simply, with an error budget simulator and other hands-on widgets. Includes the sustainability pillar added in 2026.",
+  "light": "--accent:#A3297A; --accent-ink:#FFFFFF; --accent-soft:#FBE3F1;",
+  "dark": "--accent:#F28AC9; --accent-ink:#0E1220; --accent-soft:#3D1530;",
+  "reviewed": "December 2026",
+  "disclaimer": "An independent study guide, not affiliated with or endorsed by Google.",
+  "widgets": [
+    "well-architected"
+  ]
+}

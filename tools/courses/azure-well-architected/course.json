@@ -1,0 +1,14 @@
+{
+  "slug": "azure-well-architected",
+  "title": "Azure Well-Architected Field Course",
+  "desc": "A free, interactive course on the Microsoft Azure Well-Architected Framework: the five pillars, design review checklists, flow criticality, composite availability, cost levers, safe deployment, trade-offs, the Well-Architected Review and Azure Advisor.",
+  "kicker": "Self-paced course · 10 modules · about 55 minutes · beginner to practitioner",
+  "src": "The five pillars of the <a href=\"https://learn.microsoft.com/en-us/azure/well-architected/\" target=\"_blank\" rel=\"noopener\">Azure Well-Architected Framework</a>, explained simply, with calculators and simulators. Follows the framework's design principles, design review checklists and trade-off guidance as published on Microsoft Learn.",
+  "light": "--accent:#0B63CE; --accent-ink:#FFFFFF; --accent-soft:#DDEBFC;",
+  "dark": "--accent:#6CB4FF; --accent-ink:#0E1220; --accent-soft:#10294A;",
+  "reviewed": "December 2026",
+  "disclaimer": "An independent study guide, not affiliated with or endorsed by Microsoft.",
+  "widgets": [
+    "well-architected"
+  ]
+}

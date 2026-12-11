@@ -1,0 +1,14 @@
+{
+  "slug": "aws-well-architected",
+  "title": "AWS Well-Architected Field Course",
+  "desc": "A free, interactive course on the AWS Well-Architected Framework as restructured in November 2026: Cloud Foundations, the six pillars, availability math, disaster recovery, cost levers, safe deployments, reviews, the Well-Architected Tool and lenses.",
+  "kicker": "Self-paced course · 10 modules · about 55 minutes · beginner to practitioner",
+  "src": "The six pillars of the <a href=\"https://aws.amazon.com/architecture/well-architected/\" target=\"_blank\" rel=\"noopener\">AWS Well-Architected Framework</a>, explained simply, with calculators and simulators. Based on the framework version of 16 November 2026, which added Cloud Foundations and organizes best practices by capability.",
+  "light": "--accent:#4F46E5; --accent-ink:#FFFFFF; --accent-soft:#E7E6FD;",
+  "dark": "--accent:#A5A1FF; --accent-ink:#0E1220; --accent-soft:#25234A;",
+  "reviewed": "December 2026",
+  "disclaimer": "An independent study guide, not affiliated with or endorsed by Amazon Web Services.",
+  "widgets": [
+    "well-architected"
+  ]
+}

@@ -12,10 +12,15 @@ Open a [course request](https://github.com/jazeer888/field-courses/issues/new?te
 
 ## Add or change a course
 
-1. Create `courses/<slug>/index.html` as a single self-contained file. Copy `courses/sre-workbook/index.html` as the starting point and replace the content array (`M`), widgets and results checklist.
+1. Create `courses/<slug>/index.html` as a single self-contained file, either way:
+   - Build it from parts with `python3 tools/build.py <slug>`.
+   - Copy an existing course page and replace the content array (`M`), widgets and results checklist.
+
+   [tools/README.md](tools/README.md) explains both.
 2. Give it a unique progress key, e.g. `course-<slug>-v1`.
-3. Add a card to `index.html` and a row to the table in `README.md`.
-4. Run the smoke test (below) and open a pull request.
+3. Run `python3 tools/restyle.py <slug>`. This brings the page to the shared design in `tools/design/`. Don't restyle a single page by hand: change `tools/design/` and restyle every course instead.
+4. Add a card to `index.html` and a row to the table in `README.md`.
+5. Run the smoke test (below) and open a pull request.
 
 ### Quality bar
 

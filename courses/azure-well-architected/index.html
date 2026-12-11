@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free, interactive course on the Microsoft Azure Well-Architected Framework: the five pillars, design review checklists, flow criticality, composite availability, cost levers, safe deployment, trade-offs, the Well-Architected Review and Azure Advisor.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Azure Well-Architected Field Course</title>
+<script>try{var t=localStorage.getItem("fc-theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Field Courses design system v2: sticky top bar, editorial hero, outline rail, one step at a time */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --sunk:#F0F2F5; --raise:#FAFBFC; --chip-on:#FFFFFF;
+  --ink:#0E1422; --ink-2:#3A4356; --muted:#667085; --line:#E3E6EB; --line-2:#EDEFF3;
+  --accent:#0B63CE; --accent-ink:#FFFFFF; --accent-soft:#DDEBFC;
+  --budget:#B25E09; --budget-soft:#FEF4E6; --ok:#067647; --ok-soft:#E6F5EC; --bad:#C4320A; --bad-soft:#FEEEE9;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+  --shadow-md:0 1px 2px rgba(16,24,40,.04),0 6px 16px -6px rgba(16,24,40,.10);
+  --shadow-lg:0 1px 3px rgba(16,24,40,.04),0 24px 56px -28px rgba(16,24,40,.22);
+  --f-serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:18px; --top:60px; --gut:max(20px,env(safe-area-inset-left,0px));
+  --ease:cubic-bezier(.2,.75,.25,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0C11; --surface:#12151C; --sunk:#191D26; --raise:#151922; --chip-on:#2A303D;
+  --ink:#EEF0F4; --ink-2:#C3C9D4; --muted:#949DAE; --line:#252A35; --line-2:#1D212B;
+  --accent:#6CB4FF; --accent-ink:#0E1220; --accent-soft:#10294A;
+  --budget:#F5A54A; --budget-soft:#2B2014; --ok:#47CD89; --ok-soft:#10271B; --bad:#F97A6A; --bad-soft:#331916;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 1px 2px rgba(0,0,0,.3),0 8px 20px -8px rgba(0,0,0,.55);
+  --shadow-lg:0 1px 2px rgba(0,0,0,.3),0 28px 64px -28px rgba(0,0,0,.8);
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0A0C11; --surface:#12151C; --sunk:#191D26; --raise:#151922; --chip-on:#2A303D;
+  --ink:#EEF0F4; --ink-2:#C3C9D4; --muted:#949DAE; --line:#252A35; --line-2:#1D212B;
+  --accent:#6CB4FF; --accent-ink:#0E1220; --accent-soft:#10294A;
+  --budget:#F5A54A; --budget-soft:#2B2014; --ok:#47CD89; --ok-soft:#10271B; --bad:#F97A6A; --bad-soft:#331916;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 1px 2px rgba(0,0,0,.3),0 8px 20px -8px rgba(0,0,0,.55);
+  --shadow-lg:0 1px 2px rgba(0,0,0,.3),0 28px 64px -28px rgba(0,0,0,.8);
+  color-scheme:dark;}
+:root{--accent-line:color-mix(in srgb,var(--accent) 40%,var(--line));--accent-glow:color-mix(in srgb,var(--accent) 12%,transparent)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 16px)}
+body{background:radial-gradient(1100px 420px at 12% -8%,var(--accent-glow),transparent 70%) no-repeat,var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"cv02","cv03","cv04","cv11";text-rendering:optimizeLegibility}
+h1,h2,h3,h4{line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0;text-wrap:pretty}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.topbar .in{max-width:1280px;margin:0 auto;height:var(--top);display:flex;align-items:center;gap:10px;padding-inline:var(--gut) max(20px,env(safe-area-inset-right,0px))}
+.brandlink{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-serif);font-size:19px;line-height:1;padding-top:1px}
+.crumb{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb .sep{color:var(--line)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:4px}
+.tprog{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px;white-space:nowrap}
+.tprog b{color:var(--ink);font-weight:600}
+.pring{width:22px;height:22px;transform:rotate(-90deg)}
+.pring .tr,.ring .tr{fill:none;stroke:var(--line);stroke-width:3}
+.pring .pr,.ring .pr{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.tbtn,.iconbtn{display:inline-flex;align-items:center;gap:7px;height:36px;border-radius:10px;border:1px solid transparent;background:none;color:var(--muted);font-size:13.5px;font-weight:500;padding:0 10px;transition:background .15s,color .15s,border-color .15s}
+.iconbtn{width:36px;padding:0;justify-content:center}
+.tbtn:hover,.iconbtn:hover{background:var(--sunk);color:var(--ink)}
+.tbtn.armed{color:var(--bad);background:var(--bad-soft)}
+.topbar .bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.topbar .bar i{display:block;height:100%;background:var(--accent);transition:width .6s var(--ease)}
+
+/* hero */
+.app{max-width:1280px;margin:0 auto;padding-inline:var(--gut) max(20px,env(safe-area-inset-right,0px));padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+.hero{padding:44px 0 36px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:end}
+.hero-main{max-width:860px;min-width:0}
+.resume{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:14px}
+.resume .rk{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.resume .rbig{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.resume .rbig span{font-family:var(--f-serif);font-size:56px;line-height:.9;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.resume .rbig small{font-size:28px;color:var(--muted);margin-left:2px}
+.resume .rbig svg{width:56px;height:56px;transform:rotate(-90deg)}
+.resume .rbig .tr{fill:none;stroke:var(--line);stroke-width:3.5}
+.resume .rbig .pr{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.resume .rmeta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.resume .rnext{display:flex;flex-direction:column;gap:1px;padding-top:12px;border-top:1px solid var(--line-2)}
+.resume .rnext span{font-size:12px;color:var(--muted)}
+.resume .rnext b{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.resume .btn{width:100%}
+@media (max-width:1060px){.hero{grid-template-columns:minmax(0,1fr)}.resume{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;box-shadow:var(--shadow-sm)}
+.chip.lead{color:var(--accent);background:var(--accent-soft);border-color:transparent;box-shadow:none}
+.hero h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(40px,5.6vw,64px);line-height:1;letter-spacing:-.012em}
+.hero .src{color:var(--muted);font-size:clamp(16px,1.6vw,17.5px);line-height:1.6;max-width:66ch;margin-top:16px}
+.hero .src a{color:var(--ink-2);text-decoration-color:var(--accent-line)}
+.hero .src a:hover{color:var(--accent)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:44px;align-items:start}
+.rail{position:sticky;top:calc(var(--top) + 20px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow-sm);scrollbar-width:thin}
+.rail .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 10px 12px;margin-bottom:6px;border-bottom:1px solid var(--line-2)}
+.rail .lbl b{font-size:13px;font-weight:600;color:var(--ink)}
+.rail .lbl span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mod{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:11px;padding:8px 10px 8px 8px;color:var(--ink-2);transition:background .15s,color .15s}
+.mod:hover{background:var(--sunk);color:var(--ink)}
+.mod.on{background:var(--accent-soft);color:var(--ink)}
+.ring{position:relative;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ring > svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.mod .n{position:relative;font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:var(--muted)}
+.mod.on .n{color:var(--accent)}
+.mod.done .ring{background:var(--accent)}
+.mod.done .ring > svg{display:none}
+.mod.done .n{color:var(--accent-ink)}
+.mod.done .n .i{width:14px;height:14px;stroke-width:3;position:static;transform:none}
+.mod .t{font-size:14px;font-weight:500;line-height:1.3}
+.mod.on .t{font-weight:600}
+.mod .c{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* lesson */
+.lesson{min-width:0}
+.lhead{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.02em;text-transform:uppercase}
+.eyebrow .of{color:var(--muted);font-weight:500}
+.lesson h2.mtitle{font-family:var(--f-serif);font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1.04;letter-spacing:-.008em}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ref{font-family:var(--f-mono);font-size:11.5px;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.stepbar{display:flex;flex-direction:column;gap:10px;margin:26px 0 14px}
+.dots{display:flex;gap:5px}
+.dot{position:relative;flex:1;height:4px;border-radius:99px;background:var(--line);border:0;padding:0;transition:background .25s}
+.dot::after{content:"";position:absolute;inset:-9px 0}
+.dot:hover{background:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.dot.seen{background:color-mix(in srgb,var(--accent) 38%,var(--line))}
+.dot.cur{background:var(--accent)}
+.stepmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kind{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink-2)}
+.kind .i{color:var(--accent);width:15px;height:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3.6vw,44px);box-shadow:var(--shadow-lg);outline:none}
+.card.enter{animation:enter .4s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{font-family:var(--f-display);font-size:clamp(21px,2.2vw,26px);font-weight:650;letter-spacing:-.022em;line-height:1.22;margin-bottom:18px;color:var(--ink)}
+.card .body{display:flex;flex-direction:column;gap:16px;max-width:70ch;color:var(--ink-2)}
+.card .body.wide{max-width:none}
+.card .body b,.card .body strong{color:var(--ink);font-weight:600}
+.card .body .intro{max-width:70ch}
+.card ul,.card ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
+.card ul li::marker{color:var(--accent)}
+.card ol li::marker{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.steptype{display:none}
+.plain{margin:0 0 24px;max-width:70ch;padding:18px 22px 20px;border-radius:16px;background:linear-gradient(180deg,var(--budget-soft),color-mix(in srgb,var(--budget-soft) 45%,var(--surface)));border:1px solid color-mix(in srgb,var(--budget) 18%,transparent)}
+.plain .who{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--budget);margin-bottom:6px}
+.plain .who .i{width:15px;height:15px}
+.plain p{font-family:var(--f-serif);font-size:clamp(19px,1.9vw,22px);line-height:1.38;color:var(--ink);letter-spacing:.002em}
+.tutor{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;margin-top:26px;max-width:70ch;padding:14px 18px 15px 14px;border-radius:16px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 14%,transparent)}
+.tutor .av{width:34px;height:34px;border-radius:10px;background:var(--surface);color:var(--accent);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.tutor .who{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.tutor p{font-size:15px;color:var(--ink-2)}
+.src a{color:var(--accent)}
+.foot{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+.foot a{color:var(--ink-2);text-decoration:none}
+.foot a:hover{color:var(--accent)}
+.starcta{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 35%,var(--surface)));border:1px solid color-mix(in srgb,var(--accent) 16%,transparent);border-radius:16px;padding:16px 18px}
+.starcta p{font-size:15px;max-width:52ch}
+.starbtn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-ink);border-radius:11px;padding:10px 16px;font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px -8px var(--accent)}
+.starbtn:hover{filter:brightness(1.07)}
+.formula{font-family:var(--f-mono);background:var(--raise);border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;color:var(--ink)}
+
+/* step navigation */
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:600;font-size:14.5px;box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .15s,border-color .15s,filter .15s}
+.btn:hover:not(:disabled){border-color:color-mix(in srgb,var(--ink) 22%,var(--line))}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);padding-inline:20px;box-shadow:0 1px 2px rgba(16,24,40,.12),0 8px 20px -10px var(--accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.primary .i{transition:transform .2s var(--ease)}
+.btn.primary:hover .i{transform:translateX(2px)}
+.btn:disabled{opacity:.38;cursor:default;box-shadow:none}
+.stepcount{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stepcount .mb{display:none;font-family:var(--f-mono)}
+kbd{font-family:var(--f-mono);font-size:11px;line-height:1;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;background:var(--surface);color:var(--muted)}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--raise);font-weight:600;border-bottom-color:var(--line)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:color-mix(in srgb,var(--sunk) 55%,transparent)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--f-mono);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+
+/* course map */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.part{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--raise)}
+.part h4{font-family:var(--f-display);font-size:15px;font-weight:650;letter-spacing:-.01em;margin:0 0 2px;color:var(--ink)}
+.part .sub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.part ol{font-size:14px;gap:4px;padding-left:2.1em}
+.part li::marker{font-family:var(--f-mono);font-size:11.5px;color:var(--accent)}
+
+/* chain diagram */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chain span{padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink);box-shadow:var(--shadow-sm)}
+.chain span.k{background:var(--accent-soft);color:var(--accent);border-color:transparent;box-shadow:none}
+.chain span.x{background:var(--bad-soft);color:var(--bad);border-color:transparent;box-shadow:none}
+.chain b{color:var(--muted);font-weight:400}
+
+/* quiz */
+.q{font-size:clamp(19px,2vw,22px);font-weight:600;line-height:1.4;letter-spacing:-.016em;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 16px 13px 13px;font-size:15.5px;line-height:1.45;color:var(--ink-2);box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s,opacity .2s}
+.opt:hover:not(:disabled){border-color:var(--accent-line);box-shadow:var(--shadow-md);transform:translateY(-1px);color:var(--ink)}
+.opt .k{font-family:var(--f-mono);font-size:12px;font-weight:600;width:30px;height:30px;border-radius:9px;background:var(--sunk);display:grid;place-items:center;color:var(--muted);transition:background .15s,color .15s}
+.opt:hover:not(:disabled) .k{background:var(--accent-soft);color:var(--accent)}
+.opt .mk .i{width:18px;height:18px;stroke-width:2.5}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.opt.right .k{background:var(--ok);color:var(--surface)}
+.opt.right .mk{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.opt.wrong .k{background:var(--bad);color:var(--surface)}
+.opt.wrong .mk{color:var(--bad)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.right):not(.wrong){opacity:.55;box-shadow:none}
+.fb{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start;border-radius:16px;padding:16px 18px;font-size:15px;color:var(--ink-2);animation:enter .35s var(--ease) both}
+.fb .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--surface)}
+.fb .ic .i{stroke-width:3}
+.fb.ok{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 22%,transparent)}
+.fb.ok .ic{background:var(--ok)}
+.fb.no{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 22%,transparent)}
+.fb.no .ic{background:var(--bad)}
+.fb b{display:block;margin-bottom:3px;color:var(--ink);font-size:15.5px}
+.qhint{font-size:13.5px;color:var(--muted)}
+
+/* widgets */
+.w{display:flex;flex-direction:column;gap:16px}
+.wlabel{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--sunk);border:1px solid var(--line-2);border-radius:12px;align-self:flex-start;max-width:100%}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;transition:background .15s,color .15s,box-shadow .15s}
+.seg button:hover{color:var(--ink);background:color-mix(in srgb,var(--chip-on) 50%,transparent)}
+.seg button.on{background:var(--chip-on);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.10),0 0 0 1px var(--line)}
+.seg:has(> .pill){background:none;border:0;padding:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field label{font-size:13px;color:var(--muted);font-weight:500}
+.field input,.field select{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);width:100%;box-shadow:var(--shadow-sm);font-variant-numeric:tabular-nums;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--raise);border:1px solid var(--line-2);border-radius:14px;padding:14px 16px}
+.stat .v{font-family:var(--f-body);font-size:24px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15;color:var(--ink)}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--budget-soft);color:var(--budget)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.off{background:var(--sunk);color:var(--muted)}
+.meter{height:10px;background:var(--sunk);border-radius:99px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px var(--line-2)}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--ok);transition:width .5s var(--ease),background .3s}
+.meter.warn i{background:var(--budget)}
+.meter.over i{background:var(--bad)}
+.evbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.evbtn{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;color:var(--ink-2);box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+.evbtn b{color:var(--ink);font-weight:600}
+.evbtn:hover{border-color:var(--accent-line);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.evbtn.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.evbtn small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.notice{border-radius:14px;padding:12px 16px;font-size:14.5px;color:var(--ink-2);border:1px solid transparent;animation:enter .3s var(--ease) both}
+.notice b{color:var(--ink)}
+.notice.warn{background:var(--budget-soft);border-color:color-mix(in srgb,var(--budget) 20%,transparent)}
+.notice.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 20%,transparent)}
+.notice.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 20%,transparent)}
+.notice.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 16%,transparent)}
+.log{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.log div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.log .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:var(--surface);box-shadow:var(--shadow-sm);transition:box-shadow .2s,border-color .2s}
+.pc:hover{box-shadow:var(--shadow-md)}
+.pc h4{margin:0;font-family:var(--f-display);font-size:16px;font-weight:650;letter-spacing:-.012em;color:var(--ink)}
+.pc .more{font-size:14px;display:flex;flex-direction:column;gap:6px;animation:enter .3s var(--ease) both}
+.pc .more .tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.pc .more .tag.g{color:var(--ok)} .pc .more .tag.b{color:var(--bad)} .pc .more .tag.a{color:var(--accent)}
+.link{background:none;border:0;padding:0;color:var(--accent);font-weight:600;font-size:14px;text-align:left}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+.sort{display:flex;flex-direction:column;gap:10px}
+.sitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 16px;background:var(--surface);box-shadow:var(--shadow-sm);transition:border-color .2s,background .2s}
+.sitem .txt{font-size:14.5px;color:var(--ink)}
+.sitem .txt small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-bottom:3px;letter-spacing:.02em}
+.sitem .why{grid-column:1/-1;font-size:13.5px;color:var(--ink-2);padding-top:9px;border-top:1px dashed var(--line);animation:enter .3s var(--ease) both}
+.sitem.right{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok-soft) 50%,var(--surface))}
+.sitem.wrong{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad-soft) 50%,var(--surface))}
+.sitem .seg button{font-size:13px}
+.snip{font-family:var(--f-mono);font-size:13px;background:var(--raise);border:1px solid var(--line-2);border-radius:9px;padding:9px 11px;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+@media (max-width:600px){.sitem{grid-template-columns:minmax(0,1fr)}}
+
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stage{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+.stage:hover{border-color:var(--accent-line);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.stage .s{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+.stage b{font-size:14.5px;line-height:1.3;color:var(--ink)}
+.stage.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.stage.on .s{color:var(--accent)}
+.detail{border-left:2px solid var(--accent);padding:6px 0 6px 18px;display:flex;flex-direction:column;gap:10px;animation:enter .3s var(--ease) both}
+
+.check{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:6px;background:var(--surface)}
+.check label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px;cursor:pointer;padding:9px 10px;border-radius:9px;color:var(--ink-2);transition:background .15s}
+.check label:hover{background:var(--sunk)}
+.check input{margin-top:3px;accent-color:var(--accent);width:17px;height:17px}
+.check input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent)}
+.glo{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.glo dt,.glo dd{margin:0;padding:11px 14px;border-bottom:1px solid var(--line-2);font-size:14.5px}
+.glo dt{font-weight:600;color:var(--ink);background:var(--raise)}
+.glo dd{color:var(--ink-2)}
+.glo dt:nth-last-of-type(1),.glo dd:last-child{border-bottom:0}
+
+@media (max-width:860px){
+  :root{--top:54px}
+  .crumb,.tprog .lbl{display:none}
+  .tbtn .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbtn{width:36px;padding:0;justify-content:center}
+  .hero{padding:24px 0 20px}
+  .hero h1{font-size:clamp(34px,9.5vw,44px)}
+  .hero .src{font-size:15px;margin-top:12px}
+  .chip{font-size:12px;padding:3px 9px}
+  .chips{margin-bottom:14px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .rail{position:relative;top:auto;max-height:none;flex-direction:row;overflow-x:auto;gap:4px;padding:5px;border-radius:14px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .lbl{display:none}
+  .mod{grid-template-columns:24px auto;flex:0 0 auto;white-space:nowrap;gap:8px;padding:6px 12px 6px 6px;scroll-snap-align:center}
+  .mod .c{display:none}
+  .ring{width:24px;height:24px}
+  .mod .n{font-size:10.5px}
+  .mod.done .n .i{width:12px;height:12px}
+  .stepbar{margin-top:20px}
+  .controls{position:sticky;bottom:0;z-index:10;margin:16px calc(-1 * var(--gut)) 0;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+  .controls .btn{flex:0 0 auto}
+  .stepcount .kb{display:none}
+  .stepcount .mb{display:inline}
+  .glo{grid-template-columns:minmax(0,1fr)}
+  .glo dt{border-bottom:0;padding-bottom:2px}
+}
+@media (max-width:420px){.btn{padding:10px 13px}.btn.primary{padding-inline:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- glass layer ----------
+   Frosted, translucent panels over a slow accent-tinted backdrop. Big panels (top bar, rail,
+   progress card, lesson card, phone controls) blur what is behind them; elements inside the
+   lesson card are only translucent, which keeps scrolling smooth. The lesson card stays mostly
+   opaque so long text reads like paper. */
+:root{
+  --glass:color-mix(in srgb,var(--surface) 56%,transparent);
+  --glass-card:color-mix(in srgb,var(--surface) 72%,transparent);
+  --glass-in:color-mix(in srgb,var(--surface) 58%,transparent);
+  --glass-edge:rgba(255,255,255,.78);
+  --glass-line:color-mix(in srgb,var(--line) 70%,transparent);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.9);
+  --glass-blur:saturate(1.8) blur(22px);
+  --sheen:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 42%,rgba(255,255,255,0) 60%,rgba(255,255,255,.22));
+  --orb-a:38%; --orb-b:30%; --orb-c:26%; --grain:.035;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --glass:color-mix(in srgb,var(--surface) 52%,transparent);
+  --glass-card:color-mix(in srgb,var(--surface) 74%,transparent);
+  --glass-in:color-mix(in srgb,#FFFFFF 4%,transparent);
+  --glass-edge:rgba(255,255,255,.10); --glass-line:rgba(255,255,255,.08);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.07);
+  --sheen:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(255,255,255,.03));
+  --orb-a:36%; --orb-b:26%; --orb-c:20%; --grain:.05;}}
+:root[data-theme="dark"]{
+  --glass:color-mix(in srgb,var(--surface) 52%,transparent);
+  --glass-card:color-mix(in srgb,var(--surface) 74%,transparent);
+  --glass-in:color-mix(in srgb,#FFFFFF 4%,transparent);
+  --glass-edge:rgba(255,255,255,.10); --glass-line:rgba(255,255,255,.08);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.07);
+  --sheen:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(255,255,255,.03));
+  --orb-a:36%; --orb-b:26%; --orb-c:20%; --grain:.05;}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root,:root[data-theme="dark"]{--glass:color-mix(in srgb,var(--surface) 94%,transparent);--glass-card:var(--surface)}}
+
+/* backdrop: three soft accent orbs drifting slowly, plus fine grain */
+html{background:var(--bg)}
+body{background:transparent;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:-18vmax;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(34vmax 30vmax at 20% 24%,color-mix(in srgb,var(--accent) var(--orb-a),transparent),transparent 70%),
+    radial-gradient(32vmax 30vmax at 82% 42%,color-mix(in srgb,color-mix(in srgb,var(--accent) 45%,#22D3EE) var(--orb-b),transparent),transparent 70%),
+    radial-gradient(38vmax 30vmax at 38% 78%,color-mix(in srgb,color-mix(in srgb,var(--accent) 40%,#F59E0B) var(--orb-c),transparent),transparent 70%);
+  animation:drift 48s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}100%{transform:translate3d(-2vmax,2vmax,0) scale(1.02)}}
+
+/* frosted panels */
+.topbar{background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom-color:var(--glass-line);box-shadow:var(--glass-hi)}
+.resume,.rail,.card{-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-color:var(--glass-edge)}
+.resume,.rail{background:var(--sheen),var(--glass);box-shadow:var(--glass-hi),var(--shadow-md)}
+.card{background:var(--sheen),var(--glass-card);box-shadow:var(--glass-hi),var(--shadow-lg)}
+.chip,.ref,kbd{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--glass-edge)}
+.chip{box-shadow:var(--glass-hi),var(--shadow-sm)}
+.chip.lead{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:var(--glass-hi)}
+.mod.on{background:color-mix(in srgb,var(--accent-soft) 82%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)}
+.mod:hover:not(.on),.tbtn:hover,.iconbtn:hover{background:color-mix(in srgb,var(--sunk) 70%,transparent)}
+.btn{background:var(--glass);border-color:var(--glass-edge);box-shadow:var(--glass-hi),var(--shadow-sm);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#FFFFFF),var(--accent) 60%);border-color:color-mix(in srgb,var(--accent) 70%,#FFFFFF);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(16,24,40,.12),0 10px 24px -10px var(--accent)}
+
+/* translucent surfaces inside the lesson card (no extra blur) */
+.card :is(.opt,.evbtn,.stage,.sitem,.pc,.tw,.glo,.check,.chain span,.field input,.field select,.lrow,.avrow){background:var(--glass-in);border-color:var(--glass-line);box-shadow:var(--glass-hi)}
+.card :is(.opt,.evbtn,.stage,.pc):hover:not(:disabled):not(.on){background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:var(--glass-hi),var(--shadow-md)}
+.card :is(.stat,.part,.formula,.snip,th,.glo dt){background:color-mix(in srgb,var(--raise) 55%,transparent)}
+.card .stat,.card .part{border-color:var(--glass-line);box-shadow:var(--glass-hi)}
+.card .seg{background:color-mix(in srgb,var(--sunk) 70%,transparent);border-color:var(--glass-line)}
+.card .chain span.k,.card .evbtn.on,.card .stage.on{background:color-mix(in srgb,var(--accent-soft) 85%,transparent)}
+.card .evbtn.on,.card .stage.on{border-color:var(--accent)}
+.card .opt.right{background:color-mix(in srgb,var(--ok-soft) 88%,transparent);border-color:var(--ok)}
+.card .opt.wrong{background:color-mix(in srgb,var(--bad-soft) 88%,transparent);border-color:var(--bad)}
+.card .sitem.right{background:color-mix(in srgb,var(--ok-soft) 70%,transparent);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.card .sitem.wrong{background:color-mix(in srgb,var(--bad-soft) 70%,transparent);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.plain{background:linear-gradient(180deg,color-mix(in srgb,var(--budget-soft) 92%,transparent),color-mix(in srgb,var(--budget-soft) 50%,transparent));box-shadow:var(--glass-hi)}
+.tutor{background:color-mix(in srgb,var(--accent-soft) 80%,transparent);box-shadow:var(--glass-hi)}
+.tutor .av{background:var(--glass-in);box-shadow:var(--glass-hi),var(--shadow-sm)}
+.dot{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+
+@media (max-width:860px){
+  .rail{-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+  .controls{background:color-mix(in srgb,var(--bg) 52%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-top-color:var(--glass-line);box-shadow:var(--glass-hi)}
+  .controls .btn{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* ---------- course-specific ---------- */
+/* availability calculator */
+.avlist{display:flex;flex-direction:column;gap:8px}
+.avrow{display:grid;grid-template-columns:minmax(150px,1fr) auto auto 84px;gap:10px 14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.avname b{font-size:14.5px;display:block}
+.avname small{color:var(--muted);font-size:12.5px;display:block;line-height:1.35}
+.avctl{display:flex;flex-direction:column;gap:4px}
+.avctl .wlabel{font-size:10.5px}
+.avctl .seg button{padding:4px 8px;font-size:12px}
+.avres{text-align:right;font-size:14px;font-weight:600}
+
+/* horizontal comparison bars */
+.hbars{display:flex;flex-direction:column;gap:8px}
+.hbar{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13.5px}
+.hbar.on span:first-child{font-weight:700;color:var(--accent)}
+.hbar .mono{text-align:right;font-size:12.5px}
+
+/* one-day capacity chart */
+.day{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:170px;align-items:end;padding:0 0 18px;border-bottom:1px solid var(--line);position:relative}
+.hr{position:relative;height:100%}
+.hr .dem{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--accent) 55%,transparent);border-radius:3px 3px 0 0}
+.hr.over .dem{background:var(--bad)}
+.hr .cap{position:absolute;left:-1px;right:-1px;height:0;border-top:2.5px solid var(--ink)}
+.hr span{position:absolute;bottom:-18px;left:0;font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* review plan */
+ol.plan{display:flex;flex-direction:column;gap:8px;padding-left:1.4em;margin:0}
+ol.plan li{font-size:14.5px}
+ol.plan .pill{font-size:11.5px;padding:2px 8px;margin-right:4px}
+
+/* small pillar map */
+.pmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.pmap div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.pmap b{display:block;font-family:var(--f-display);font-size:16px}
+.pmap span{font-size:13.5px;color:var(--muted);display:block;line-height:1.4;margin-top:2px}
+.tree{font-family:var(--f-mono);font-size:13px;background:var(--sunk);border-radius:8px;padding:12px 14px;white-space:pre;overflow-x:auto;line-height:1.55}
+
+@media (max-width:700px){
+  .avrow{grid-template-columns:minmax(0,1fr) 84px}
+  .avname{grid-column:1;grid-row:1}
+  .avctl{grid-column:1/-1}
+  .avres{grid-column:2;grid-row:1}
+  .hbar{grid-template-columns:minmax(0,1fr) 56px}
+  .hbar span:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="in">
+    <a class="brandlink" href="../../" aria-label="All Field Courses"><span class="logo" aria-hidden="true">F</span><span>Field Courses</span></a>
+    <span class="crumb"><span class="sep">/</span><span>Azure Well-Architected</span></span>
+    <div class="tb-right">
+      <div class="tprog" aria-live="polite" title="Course progress"><svg class="pring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15.5"/><circle class="pr" id="progRing" cx="18" cy="18" r="15.5" stroke-dasharray="97.39" stroke-dashoffset="97.39"/></svg><span><b id="progTxt">0%</b><span class="lbl"> complete</span></span></div>
+      <button class="tbtn" id="resetBtn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span class="lab">Start over</span></button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Theme"></button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="progBar" style="width:0%"></i></div>
+</header>
+<div class="app">
+  <section class="hero">
+    <div class="hero-main">
+      <div class="chips"><span class="chip lead">Self-paced course</span><span class="chip">10 modules</span><span class="chip">about 55 minutes</span><span class="chip">beginner to practitioner</span></div>
+      <h1>Azure Well-Architected Field Course</h1>
+      <p class="src">The five pillars of the <a href="https://learn.microsoft.com/en-us/azure/well-architected/" target="_blank" rel="noopener">Azure Well-Architected Framework</a>, explained simply, with calculators and simulators. Follows the framework's design principles, design review checklists and trade-off guidance as published on Microsoft Learn.</p>
+    </div>
+    <aside class="resume" id="resume" aria-label="Your progress"></aside>
+  </section>
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="Modules"></nav>
+    <main class="lesson" id="lesson"></main>
+  </div>
+  <footer class="foot">
+    <span>Last reviewed: December 2026</span>
+    <a href="https://github.com/jazeer888/field-courses/issues/new?template=error-report.md&amp;title=%5Bazure-well-architected%5D+" target="_blank" rel="noopener">Found an error? Report it</a>
+    <a href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener">★ Star on GitHub</a>
+    <span>Content <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code MIT</span>
+    <span>An independent study guide, not affiliated with or endorsed by Microsoft.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- course content ---------- */
+const M = [
+{ title:"Start here", refs:["No prerequisites"], steps:[
+  {t:"text", h:"What you'll be able to do after this course", plain:"Before a bridge opens, engineers check it against a standard: load, wind, wear, cost of upkeep. The Azure Well-Architected Framework is that standard for a system running on Azure, written down as principles and checklists anyone on the team can use.", html:`
+    <p>This course is for anyone who designs, builds or runs systems on Azure: developers, DevOps and platform engineers, architects, engineering managers and people preparing for cloud interviews. You don't need to have taken the Azure Well-Architected Review before.</p>
+    <p>By the end you'll be able to:</p>
+    <ul>
+      <li><b>Explain</b> how the framework is organized: five pillars, design principles, design review checklists with codes such as RE:04, and trade-offs.</li>
+      <li><b>Rate</b> a workload's flows by criticality, and set reliability targets with SLOs, RTO and RPO.</li>
+      <li><b>Calculate</b> a composite availability target from the services a flow depends on.</li>
+      <li><b>Weigh</b> the trade-offs between pillars the way Microsoft documents them, instead of treating every recommendation as free.</li>
+      <li><b>Use</b> the Azure Well-Architected Review and Azure Advisor to find and track improvements.</li>
+    </ul>`,
+   tip:"Each module has at least one checkpoint question. Your first answer is the one that counts, and the explanation tells you why. Progress is saved in your browser, so you can leave and come back."},
+  {t:"text", h:"The course on one page", wide:true, html:`
+    <p>The framework in one sentence: <b>know what matters most in your workload, check every design decision against five pillars, say the trade-offs out loud, and keep improving.</b></p>
+    <div class="map">
+      <div class="part"><h4>Part I · The framework</h4><div class="sub">How it's built and the words it uses</div><ol start="1">
+        <li>How the framework is built</li></ol></div>
+      <div class="part"><h4>Part II · The five pillars</h4><div class="sub">One module per pillar, each with something to try</div><ol start="2">
+        <li>Reliability</li><li>Security</li><li>Cost Optimization</li><li>Operational Excellence</li><li>Performance Efficiency</li></ol></div>
+      <div class="part"><h4>Part III · Use it</h4><div class="sub">Trade-offs, reviews and your checklist</div><ol start="7">
+        <li>Trade-offs between pillars</li><li>The Well-Architected Review and Azure Advisor</li><li>Final review, cheat sheet and checklist</li></ol></div>
+    </div>`},
+  {t:"quiz", q:"What is the Azure Well-Architected Framework, in one line?", o:[
+     "A set of principles, checklists and trade-off guidance for designing and improving the quality of a workload on Azure",
+     "A list of Azure services you must use to pass a certification",
+     "A billing discount for well-designed subscriptions",
+     "A compliance standard that auditors use to certify workloads"], a:0,
+   why:"The framework is guidance for making good architecture decisions and finding improvements. It doesn't mandate services, change your bill by itself, or certify anything."}
+]},
+
+{ title:"How the framework is built", refs:["Pillars","Design review checklists"], steps:[
+  {t:"text", h:"Five pillars", plain:"A pillar is one lens on the same system. A house can be strong, safe, cheap to run, easy to maintain and comfortable, and each of those needs its own checks. Azure uses five lenses.", html:`
+    <div class="pmap">
+      <div><b>Reliability</b><span>Meet uptime and recovery targets by building redundancy and resiliency into the workload.</span></div>
+      <div><b>Security</b><span>Protect the workload from attacks, keeping data confidential and intact.</span></div>
+      <div><b>Cost Optimization</b><span>Keep an optimization mindset at every level, so spending stays within budget and matches value.</span></div>
+      <div><b>Operational Excellence</b><span>Reduce production issues with holistic observability and automated, repeatable processes.</span></div>
+      <div><b>Performance Efficiency</b><span>Meet demand by scaling horizontally, and test performance before production.</span></div>
+    </div>
+    <p>A <b>workload</b> is the thing you're designing: a set of application resources, data and supporting infrastructure that delivers a business goal, such as an online store or a claims-processing system.</p>`,
+   tip:"Azure has five pillars, not six. Sustainability is covered as separate workload guidance rather than as a pillar, so don't be surprised when it's missing from the review."},
+  {t:"text", h:"Principles, checklists and guides", plain:"A cookbook has a philosophy in the introduction, then recipes with numbered steps. Each Azure pillar has the same shape: principles that explain the goal, then a numbered checklist you can actually tick off.", html:`
+    <div class="tree">Azure Well-Architected Framework
+├─ 5 pillars, each with:
+│   ├─ design principles        what the pillar is trying to achieve
+│   ├─ design review checklist  numbered items, e.g. RE:04, SE:07, CO:03
+│   │   └─ recommendation guide one detailed guide per checklist item
+│   ├─ trade-offs               what this pillar costs the others
+│   └─ maturity model           a staged path to improve the pillar
+├─ workload guidance            e.g. AI, SaaS, mission-critical, HPC,
+│                               sustainability
+├─ service guides               pillar advice for individual Azure services
+└─ tools                        Well-Architected Review, Azure Advisor</div>
+    <p>Checklist codes use the pillar's two letters and a number: <b>RE</b> reliability, <b>SE</b> security, <b>CO</b> cost optimization, <b>OE</b> operational excellence and <b>PE</b> performance efficiency. RE:04 is the fourth reliability item, about defining reliability and recovery targets. You'll see these codes throughout this course and in every Azure design review.</p>`,
+   tip:"In a design meeting, quoting the checklist code (\"this is an SE:09 problem\") lets everyone find the same guide in seconds."},
+  {t:"text", h:"Words you'll hear in every review", html:`
+    <dl class="glo">
+      <dt>Workload</dt><dd>Application resources, data and supporting infrastructure that together deliver a business goal.</dd>
+      <dt>Flow</dt><dd>A path through the workload. A <b>user flow</b> is something a user does (sign in, check out). A <b>system flow</b> is work the system does on its own (sync inventory, send logs).</dd>
+      <dt>Criticality</dt><dd>How much a flow matters to the business: high, medium or low. It decides where you spend effort.</dd>
+      <dt>SLO / SLI / SLA</dt><dd>Your target for a measure, the measure itself, and a contract with financial consequences if it's missed.</dd>
+      <dt>RTO / RPO</dt><dd>The maximum acceptable time the workload can be unavailable, and the maximum acceptable amount of data loss measured in time.</dd>
+      <dt>MTTR / MTBF</dt><dd>Mean time to recover from a failure, and mean time between failures.</dd>
+      <dt>Trade-off</dt><dd>A gain in one pillar that costs something in another.</dd>
+    </dl>`},
+  {t:"widget", w:"sort_pillars", h:"Sort it: which pillar?", plain:"Every checklist item lives in one pillar, even if it helps others too. Sorting a few real ones is the quickest way to learn what each pillar cares about.",
+   intro:"These are paraphrased items from the five design review checklists. Put each one in its pillar.",
+   tip:"The code gives the answer away once you know it: RE, SE, CO, OE, PE. Try it without looking at the code first."},
+  {t:"quiz", q:"Which of these is NOT one of the five pillars of the Azure Well-Architected Framework?", o:[
+     "Reliability",
+     "Operational Excellence",
+     "Performance Efficiency",
+     "Sustainability"], a:3,
+   why:"Azure covers sustainability as workload guidance, not as a pillar. The five pillars are Reliability, Security, Cost Optimization, Operational Excellence and Performance Efficiency. (AWS and Google Cloud do have a sustainability pillar, which is why this trips people up.)"},
+  {t:"quiz", q:"A colleague says a design \"fails RE:04\". What are they most likely pointing at?", o:[
+     "A missing encryption setting",
+     "A reliability checklist item: the workload has no clear reliability and recovery targets",
+     "A budget alert that fired",
+     "A failed deployment in the pipeline"], a:1,
+   why:"RE is the reliability checklist, and RE:04 is about defining reliability and recovery targets such as SLOs, RTO and RPO. Encryption would be an SE item and budgets a CO item."}
+]},
+
+{ title:"Reliability", refs:["Pillar · RE:01–RE:10"], steps:[
+  {t:"text", h:"Design principles and the checklist", plain:"A reliable bus service doesn't promise no breakdowns. It promises spare buses, a plan for when one fails, and a timetable it can actually keep.", html:`
+    <p>The reliability pillar has five design principles: <b>design for business requirements</b>, <b>design for resilience</b>, <b>design for recovery</b>, <b>design for operations</b> and <b>keep it simple</b>.</p>
+    <div class="tw"><table><thead><tr><th>Code</th><th>Checklist item, in short</th></tr></thead><tbody>
+      <tr><td class="num">RE:01</td><td>Keep the design simple and efficient</td></tr>
+      <tr><td class="num">RE:02</td><td>Identify user and system flows, and rate them by criticality</td></tr>
+      <tr><td class="num">RE:03</td><td>Do failure mode analysis on each component and dependency</td></tr>
+      <tr><td class="num">RE:04</td><td>Define reliability and recovery targets</td></tr>
+      <tr><td class="num">RE:05</td><td>Add redundancy, especially for critical flows</td></tr>
+      <tr><td class="num">RE:06</td><td>Scale in a timely and reliable way</td></tr>
+      <tr><td class="num">RE:07</td><td>Build self-healing and self-preservation into the workload</td></tr>
+      <tr><td class="num">RE:08</td><td>Test resiliency, including with chaos engineering</td></tr>
+      <tr><td class="num">RE:09</td><td>Have disaster recovery plans, and test them</td></tr>
+      <tr><td class="num">RE:10</td><td>Measure and model the workload's health</td></tr>
+    </tbody></table></div>`},
+  {t:"text", h:"Flows and criticality", plain:"In a hospital, the emergency room gets a backup generator before the gift shop does. Rating flows by criticality is deciding which parts of your system get the generator.", html:`
+    <p>RE:02 asks you to list the workload's flows and rate each one, because you can't make everything equally reliable for a sensible price.</p>
+    <div class="tw"><table><thead><tr><th>Criticality</th><th>What it means</th><th>Store example</th></tr></thead><tbody>
+      <tr><td><span class="pill bad">High</span></td><td>Core to the business. Failure stops revenue or breaks a promise to customers.</td><td>Checkout and payment</td></tr>
+      <tr><td><span class="pill warn">Medium</span></td><td>Important, but not directly customer-facing, or work that can safely be retried later.</td><td>Sending order confirmation emails</td></tr>
+      <tr><td><span class="pill off">Low</span></td><td>Nice to have. Can be paused during an incident.</td><td>Customer satisfaction surveys, moving old logs</td></tr>
+    </tbody></table></div>`,
+   tip:"Ask the business, not only the engineers. A flow that looks minor in the code, like a tax calculation, can be high criticality because of the law."},
+  {t:"widget", w:"sort_flows", h:"Sort it: rate the store's flows", plain:"Give each flow the rating the business would give it. Ask yourself: if this stopped for an hour, what would it cost and who would notice?",
+   intro:"Rate each flow of an online store as high, medium or low criticality.",
+   tip:"High-criticality flows get redundancy and tight targets first. Low ones can be switched off during an incident to protect the high ones."},
+  {t:"text", h:"Targets in numbers", plain:"\"Three nines\" sounds like perfection, but it still allows about 43 minutes of downtime every month. Each extra nine allows ten times less.", html:`
+    <p>An <b>SLO</b> is the target you set, such as 99.9% of checkout requests succeeding over 30 days. An <b>SLA</b> is a contract, for example the one Microsoft publishes per Azure service, with financial consequences when it's missed.</p>
+    <div class="tw"><table><thead><tr><th>Availability</th><th>Downtime per month</th><th>Downtime per year</th></tr></thead><tbody>
+      <tr><td class="num">99%</td><td>7.2 hours</td><td>3.65 days</td></tr>
+      <tr><td class="num">99.9%</td><td>43.2 minutes</td><td>8.76 hours</td></tr>
+      <tr><td class="num">99.95%</td><td>21.6 minutes</td><td>4.38 hours</td></tr>
+      <tr><td class="num">99.99%</td><td>4.32 minutes</td><td>52.56 minutes</td></tr>
+      <tr><td class="num">99.999%</td><td>25.9 seconds</td><td>5.26 minutes</td></tr>
+    </tbody></table></div>
+    <p>A flow is only as available as everything it depends on, multiplied together. Microsoft's guidance works through an example where a flow depends on Azure Front Door, Azure Container Apps, Azure SQL Managed Instance and Azure Private Link: multiplying their published SLAs gives a composite of about 99.72%, lower than any single service.</p>`,
+   tip:"Service SLAs change and differ by tier and configuration. Always check the current SLA for the exact SKU you use before you promise a number."},
+  {t:"widget", w:"avail", h:"Calculate: the store's composite availability", plain:"A chain is as weak as its links multiplied together. A second copy of a weak link helps a lot. Copies of a link you don't control don't help at all.",
+   intro:"The checkout flow needs all four of these. Change each part's availability and the number of independent copies (for example across availability zones), and compare the result with a 99.9% target.",
+   tip:"Notice that the payment provider ends up as the limit, because you can't add a copy of someone else's API. That's where RE:07 comes in: design checkout to queue the payment and retry, rather than fail. The figures here are illustrative, not published Azure SLAs."},
+  {t:"quiz", q:"The home page's product recommendations service is down, but checkout still works. What does a well-architected store do?", o:[
+     "Hide the recommendations and keep the rest of the site working, because recommendations are a lower-criticality flow",
+     "Take the whole site offline until recommendations are fixed",
+     "Fail over the entire workload to another region",
+     "Keep retrying the recommendations service as fast as possible until it responds"], a:0,
+   why:"RE:07 is about self-preservation: degrade gracefully and protect the high-criticality flows. Taking everything down turns a small failure into a big one. A region failover is far too big a response, and aggressive retries can stop a struggling service from recovering."},
+  {t:"quiz", q:"Which statement about SLOs and SLAs is correct?", o:[
+     "They're two names for the same thing",
+     "An SLA is your internal target; an SLO is a legal contract",
+     "An SLO is your target for a measure; an SLA is a contract with financial consequences if it's missed",
+     "An SLO only applies to databases"], a:2,
+   why:"You set SLOs to guide engineering decisions. An SLA is a promise in a contract, such as Microsoft's per-service SLAs, with credits or penalties attached. Your SLO should usually be stricter than any SLA you offer customers."}
+]},
+
+{ title:"Security", refs:["Pillar · SE:01–SE:12"], steps:[
+  {t:"text", h:"Design principles and the checklist", plain:"Good office security isn't one big lock. It's badges for staff, locked cupboards for valuables, cameras, and a plan for what to do when something goes missing.", html:`
+    <p>The security pillar's design principles: <b>plan your security readiness</b>, <b>protect confidentiality</b>, <b>protect integrity</b>, <b>protect availability</b>, and <b>sustain and evolve your security posture</b>. Confidentiality, integrity and availability are the classic CIA triad.</p>
+    <div class="tw"><table><thead><tr><th>Code</th><th>Checklist item, in short</th><th>Code</th><th>Checklist item, in short</th></tr></thead><tbody>
+      <tr><td class="num">SE:01</td><td>Set a security baseline</td><td class="num">SE:07</td><td>Encrypt data</td></tr>
+      <tr><td class="num">SE:02</td><td>Secure development lifecycle</td><td class="num">SE:08</td><td>Harden all components</td></tr>
+      <tr><td class="num">SE:03</td><td>Classify and label data</td><td class="num">SE:09</td><td>Protect application secrets</td></tr>
+      <tr><td class="num">SE:04</td><td>Segment and isolate</td><td class="num">SE:10</td><td>Monitor and detect threats</td></tr>
+      <tr><td class="num">SE:05</td><td>Identity and access management</td><td class="num">SE:11</td><td>Test security regularly</td></tr>
+      <tr><td class="num">SE:06</td><td>Control network ingress and egress</td><td class="num">SE:12</td><td>Prepare incident response</td></tr>
+    </tbody></table></div>`},
+  {t:"text", h:"Shared responsibility", plain:"In a rented flat the landlord maintains the building and you lock your own door. The more furnished the flat, the more the landlord looks after, but your keys are always your problem.", html:`
+    <p>Microsoft secures the physical datacenters, network and hosts. What you're responsible for depends on the type of service:</p>
+    <div class="tw"><table><thead><tr><th>Service type</th><th>Example</th><th>You also manage</th></tr></thead><tbody>
+      <tr><td>Infrastructure (IaaS)</td><td>Azure Virtual Machines</td><td>The operating system and its patches, network rules, applications</td></tr>
+      <tr><td>Platform (PaaS)</td><td>Azure App Service, Azure SQL Database</td><td>Application code, configuration and access settings. Microsoft patches the OS and platform.</td></tr>
+      <tr><td>Software (SaaS)</td><td>Microsoft 365</td><td>How it's configured and who has access</td></tr>
+    </tbody></table></div>
+    <p>Whatever the service type, three things always stay with you: your <b>data</b>, the <b>accounts and identities</b> that access it, and the <b>devices</b> your people use.</p>`,
+   tip:"Use managed identities so Azure resources can reach each other without any secret in your code, and keep the secrets you can't avoid in Azure Key Vault."},
+  {t:"widget", w:"sort_shared", h:"Sort it: Microsoft or you?", plain:"For each task, decide whether Microsoft does it as part of running Azure, or you do it as part of what you build on top.",
+   intro:"Put each responsibility on the right side of the shared responsibility model.",
+   tip:"If a task involves your data, your identities or your configuration, it's yours, even on a fully managed platform service."},
+  {t:"quiz", q:"A developer stores a database connection string with a password in the app's settings file in the repository. Which checklist item addresses this most directly?", o:[
+     "SE:11, test security regularly",
+     "SE:04, segment and isolate",
+     "SE:01, set a security baseline",
+     "SE:09, protect application secrets: use a managed identity, or keep the secret in a store such as Azure Key Vault"], a:3,
+   why:"SE:09 is about secrets. A managed identity removes the password entirely; a secret store keeps the ones you can't avoid out of code. Testing might find the problem, but it doesn't fix it."},
+  {t:"quiz", q:"Your app runs on Azure App Service, a platform service. A vulnerability is announced in the underlying operating system. Who patches it?", o:[
+     "You, the same as on a virtual machine",
+     "Microsoft, because on a platform service it manages the OS; you still own your code, configuration, identities and data",
+     "Nobody, because platform services can't be attacked",
+     "Your customers, by updating their browsers"], a:1,
+   why:"Moving from IaaS to PaaS moves OS patching to Microsoft. That's one of the security benefits of managed services. It doesn't move your data, identities or app code."}
+]},
+
+{ title:"Cost Optimization", refs:["Pillar · CO:01–CO:14"], steps:[
+  {t:"text", h:"Design principles and the checklist", plain:"Saving money isn't the goal; spending on purpose is. A good budget knows what each pound is for, and cuts the ones that aren't for anything.", html:`
+    <p>The cost pillar's design principles: <b>develop cost-management discipline</b>, <b>design with a cost-efficiency mindset</b>, <b>design for usage optimization</b>, <b>design for rate optimization</b>, and <b>monitor and optimize over time</b>.</p>
+    <p>A few of its fourteen checklist items show the range:</p>
+    <ul>
+      <li><b>CO:01</b> Build a culture of financial responsibility.</li>
+      <li><b>CO:02</b> Create and maintain a cost model.</li>
+      <li><b>CO:03</b> Collect and review cost data daily, with alerts for anomalies.</li>
+      <li><b>CO:04</b> Set spending guardrails.</li>
+      <li><b>CO:05</b> Get the best rates from providers.</li>
+      <li><b>CO:07</b> Remove legacy and underused components.</li>
+      <li><b>CO:08</b> Optimize environment costs, for example dev and test.</li>
+      <li><b>CO:12</b> Optimize scaling costs.</li>
+      <li><b>CO:13</b> Optimize the personnel time spent on the workload.</li>
+    </ul>`,
+   tip:"Usage optimization (use less) and rate optimization (pay less per unit) are separate levers. Do usage first, so you don't negotiate a great rate on something you didn't need."},
+  {t:"widget", w:"costsim", h:"Simulate: cut the bill for an online store", plain:"Switch levers on and off and watch the monthly bill. Some savings are pure waste removed. Others are paid for by another pillar, and the widget tells you which.",
+   intro:"The store costs $9,000 a month. Try to save at least 30% without weakening reliability, security or operations.",
+   tip:"You can get past 40% with the first five levers alone. The last two save money by moving risk onto other pillars."},
+  {t:"quiz", q:"Which change lowers the bill with no cost to any other pillar?", o:[
+     "Moving production from two availability zones to one",
+     "Turning off diagnostic logging",
+     "Shutting down dev and test environments outside working hours",
+     "Dropping to a lower database tier with no zone redundancy"], a:2,
+   why:"Idle dev and test servers at night do no work, so stopping them is pure waste removed (CO:08). The other three trade away reliability or operational visibility. They might still be the right call, but they're trade-offs, not free savings."},
+  {t:"quiz", q:"To save money, someone suggests removing the web application firewall from the store. What does Microsoft's guidance say about this kind of trade-off?", o:[
+     "Always do it; cost comes first",
+     "Do it only in production",
+     "It's fine as long as you have backups",
+     "Don't compromise on security to gain cost optimizations"], a:3,
+   why:"The cost pillar's trade-off guidance is explicit: don't compromise security for cost savings. Find savings elsewhere, such as rightsizing, scheduling or better rates."}
+]},
+
+{ title:"Operational Excellence", refs:["Pillar · OE:01–OE:11"], steps:[
+  {t:"text", h:"Design principles and the checklist", plain:"A good kitchen has recipes everyone follows, ingredients prepped the same way every time, and a quick look at every plate before it leaves. Operational excellence is that discipline for software.", html:`
+    <p>Design principles: <b>embrace DevOps culture</b>, <b>establish development standards</b>, <b>evolve operations with observability</b>, <b>automate for efficiency</b>, and <b>adopt safe deployment practices</b>.</p>
+    <div class="tw"><table><thead><tr><th>Code</th><th>Checklist item, in short</th></tr></thead><tbody>
+      <tr><td class="num">OE:01</td><td>Define standards and a blameless culture</td></tr>
+      <tr><td class="num">OE:02</td><td>Standardize operational tasks</td></tr>
+      <tr><td class="num">OE:03</td><td>Formalize the software development lifecycle</td></tr>
+      <tr><td class="num">OE:04</td><td>Use consistent development and quality-assurance practices</td></tr>
+      <tr><td class="num">OE:05</td><td>Use infrastructure as code, preferably declarative</td></tr>
+      <tr><td class="num">OE:06</td><td>Build pipelines for the supply chain of the workload</td></tr>
+      <tr><td class="num">OE:07</td><td>Design and implement monitoring</td></tr>
+      <tr><td class="num">OE:08</td><td>Establish incident management</td></tr>
+      <tr><td class="num">OE:09</td><td>Automate testing</td></tr>
+      <tr><td class="num">OE:10</td><td>Automate wherever it pays off</td></tr>
+      <tr><td class="num">OE:11</td><td>Adopt safe deployment practices</td></tr>
+    </tbody></table></div>`},
+  {t:"widget", w:"deploy", h:"Simulate: ship a bad release four ways", plain:"Every team eventually ships a bug. What separates a small incident from a big one is how much traffic sees it before you notice, and how fast you can undo it.",
+   intro:"The same broken release goes out four ways. Compare how many users are hit and for how long.",
+   tip:"OE:11 describes small, frequent releases, quality gates and progressive exposure. A canary is progressive exposure in its simplest form."},
+  {t:"quiz", q:"Your team deploys by hand once a month, and each release touches dozens of features. Which change does OE:11 point to?", o:[
+     "Small, frequent releases through a pipeline with quality gates and progressive exposure, starting with a small slice of users",
+     "Release even less often, so there are fewer releases to break",
+     "Add a second manual approval step",
+     "Deploy only at night"], a:0,
+   why:"Safe deployment is small changes, automated quality gates and exposing a change to a few users before everyone. Bigger, rarer releases mean more change per release and a harder rollback."},
+  {t:"quiz", q:"OE:05 recommends infrastructure as code, preferably declarative. What's the main benefit of declarative over a script of commands?", o:[
+     "It runs faster",
+     "You describe the desired end state, so the same template produces the same environment every time and drift is easy to spot",
+     "It doesn't need source control",
+     "It removes the need for testing"], a:1,
+   why:"Declarative templates (such as Bicep or Terraform) say what should exist; the tool works out how. That makes environments repeatable and reviewable. They still belong in source control and still need testing."}
+]},
+
+{ title:"Performance Efficiency", refs:["Pillar · PE:01–PE:12"], steps:[
+  {t:"text", h:"Design principles and the checklist", plain:"A restaurant sets a target, like food out within 15 minutes, then plans staff for Friday night, checks the timings, and keeps tuning. Performance efficiency is the same loop.", html:`
+    <p>Design principles: <b>negotiate realistic performance targets</b>, <b>design to meet capacity requirements</b>, <b>achieve and sustain performance</b>, and <b>improve efficiency through optimization</b>.</p>
+    <p>Selected checklist items:</p>
+    <ul>
+      <li><b>PE:01</b> Define performance targets, tied to the workload's flows.</li>
+      <li><b>PE:02</b> Plan capacity for expected demand, including peaks.</li>
+      <li><b>PE:03</b> Select the right services and tiers.</li>
+      <li><b>PE:04</b> Collect performance data.</li>
+      <li><b>PE:05</b> Optimize scaling and partitioning.</li>
+      <li><b>PE:06</b> Test performance in an environment that matches production.</li>
+      <li><b>PE:09</b> Prioritize the performance of critical flows.</li>
+      <li><b>PE:12</b> Continuously optimize performance.</li>
+    </ul>`,
+   tip:"Scaling out (more instances) is usually preferred over scaling up (a bigger instance): it has no ceiling and it helps reliability too."},
+  {t:"widget", w:"scale", h:"Explore: fixed servers versus autoscaling", plain:"Traffic rises in the evening and falls at night. A fixed number of servers is always too few at the peak or too many the rest of the day.",
+   intro:"One day of the store's traffic. Try fixed sizes, then switch to autoscaling, and compare overloaded hours with the server-hours you pay for.",
+   tip:"Autoscaling helps two pillars at once: performance at the peak and cost the rest of the day. Many Azure services, such as App Service and Container Apps, can scale out on rules."},
+  {t:"quiz", q:"Your team is about to start tuning the store for speed. According to PE:01, what should come first?", o:[
+     "Buy the largest database tier available",
+     "Add a cache in front of everything",
+     "Rewrite the slowest service in a faster language",
+     "Agree measurable performance targets for the key flows, such as checkout responding within a set time for most requests"], a:3,
+   why:"Without a target you can't tell whether a change helped or when to stop. Targets come first, then measurement, then targeted fixes. The other options guess at a solution before knowing the problem."}
+]},
+
+{ title:"Trade-offs between pillars", refs:["Trade-offs per pillar"], steps:[
+  {t:"text", h:"Why trade-offs are part of the framework", plain:"A car can be fast, safe and cheap to run, but rarely all three at the maximum. Choosing well means knowing what each choice takes from the others.", html:`
+    <p>Every Azure pillar has a trade-offs page that lists how its recommendations affect the other four. A few patterns repeat:</p>
+    <ul>
+      <li><b>Redundancy costs money.</b> Extra replicas, zones and regions improve reliability and raise cost.</li>
+      <li><b>More parts mean more to secure and operate.</b> Every replica is more surface area and more to monitor.</li>
+      <li><b>Security controls add dependencies and latency.</b> A firewall, a key service or an identity provider in the request path is now something that must stay up.</li>
+      <li><b>Cutting cost often cuts margins.</b> Cheaper tiers, fewer backups and less observability move risk elsewhere.</li>
+    </ul>
+    <p>The goal isn't to avoid trade-offs. It's to make them on purpose, write them down, and revisit them when the business changes.</p>`},
+  {t:"widget", w:"cards_tradeoffs", h:"Every fix has a price", plain:"Open each decision to see which pillar gains and which one pays. These follow the trade-offs Microsoft documents for each pillar.",
+   intro:"Click each decision to reveal the trade-off.",
+   tip:"Record big trade-offs in a decision record: what you chose, what you gave up and why. Future you will be grateful."},
+  {t:"quiz", q:"You add read replicas of the store's database in two more regions to improve reliability. Which security trade-off does Microsoft's guidance warn about?", o:[
+     "Encryption stops working across regions",
+     "Replicas can't use managed identities",
+     "More copies of the data mean a larger surface area to protect and more places to keep configured correctly",
+     "Replicas automatically make the data public"], a:2,
+   why:"The reliability trade-offs page notes that redundancy increases the workload's surface area. Each replica needs the same access controls, encryption and monitoring as the original."},
+  {t:"quiz", q:"You put a network firewall in front of the store's API. Which reliability trade-off does this create?", o:[
+     "None; security controls never affect reliability",
+     "The firewall becomes a critical dependency in the request path, so it needs its own redundancy and monitoring",
+     "The API becomes faster",
+     "The firewall removes the need for backups"], a:1,
+   why:"The security trade-offs guidance calls out critical dependencies such as firewalls, certificate checks and identity services. If the firewall fails, the store fails, so it needs the same reliability care as the rest of the flow."}
+]},
+
+{ title:"The Well-Architected Review and Azure Advisor", refs:["Assessment","Azure Advisor"], steps:[
+  {t:"text", h:"Two tools, two jobs", plain:"A yearly health check asks you questions about your habits. A fitness tracker measures what you actually do every day. You want both: the review is the check-up, Advisor is the tracker.", html:`
+    <div class="tw"><table><thead><tr><th></th><th>Azure Well-Architected Review</th><th>Azure Advisor</th></tr></thead><tbody>
+      <tr><td><b>What it is</b></td><td>A free, self-guided assessment: multiple-choice questions about your workload's design, per pillar.</td><td>A service that analyzes the resources you've actually deployed.</td></tr>
+      <tr><td><b>What you get</b></td><td>An overall score, a score per pillar and recommendations linked to guidance. Signed in, you can save and share it, and export results to CSV.</td><td>Recommendations grouped by pillar, and an Advisor score that tracks how many you've acted on.</td></tr>
+      <tr><td><b>When</b></td><td>At design time, before go-live, and periodically after. It takes roughly an hour.</td><td>Continuously, once resources exist.</td></tr>
+      <tr><td><b>Blind spot</b></td><td>Only as honest as the answers.</td><td>Only sees what's deployed, not the design decisions and processes around it.</td></tr>
+    </tbody></table></div>
+    <p>There are also specialized versions of the review, such as one for mission-critical workloads and a go-live review for launches.</p>`,
+   tip:"Run the review with the people who build and run the workload, not alone. Disagreements about the answers are where the real risks hide."},
+  {t:"widget", w:"review", h:"Simulate a mini review", plain:"Answer honestly for a system you know, or imagine a small online store. Each 'no' becomes a high-priority item and each 'partly' a medium one.",
+   intro:"Eight questions in the spirit of the real assessment, across the five pillars.",
+   tip:"The real assessment has many more questions and weights them differently. This simplified version shows how answers turn into a prioritized plan."},
+  {t:"quiz", q:"You want to know which of your running virtual machines are underused and could be resized, without filling in a questionnaire. Which tool fits?", o:[
+     "Azure Advisor, because it analyzes deployed resources and makes recommendations grouped by pillar",
+     "The Azure Well-Architected Review, because it reads your subscription",
+     "A design review checklist in a spreadsheet",
+     "The Azure pricing calculator"], a:0,
+   why:"Advisor looks at what's actually deployed and recommends changes such as resizing underused VMs. The Well-Architected Review is based on your answers, not on telemetry. The pricing calculator estimates costs before you deploy."}
+]},
+
+{ title:"Final review", refs:["All modules"], steps:[
+  {t:"text", h:"How it all connects", wide:true, html:`
+    <div class="chain"><span class="k">Business goals</span><b>→</b><span>Flows rated by criticality</span><b>→</b><span>Targets (SLO, RTO, RPO)</span><b>→</b><span>5 pillars</span><b>→</b><span>Design review checklists</span><b>→</b><span class="x">Trade-offs</span><b>→</b><span class="k">Review + Advisor</span><b>→</b><span>Improve and repeat</span></div>
+    <p>Start from what the business needs, find the flows that matter most and set targets for them. Check the design against each pillar's checklist, decide the trade-offs on purpose, and use the Well-Architected Review and Azure Advisor to keep finding the next improvement.</p>`},
+  {t:"text", h:"Cheat sheet", html:`
+    <dl class="glo">
+      <dt>Five pillars</dt><dd>Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency.</dd>
+      <dt>Checklist codes</dt><dd>RE, SE, CO, OE, PE plus a number, e.g. RE:04 reliability targets, SE:09 secrets, OE:11 safe deployment.</dd>
+      <dt>Flow criticality</dt><dd>High (core business), medium (important, can be retried), low (can pause in an incident).</dd>
+      <dt>Composite availability</dt><dd>Multiply the availability of every dependency in a flow. Four services can give a lower number than any one of them.</dd>
+      <dt>SLO vs SLA</dt><dd>Your target vs a contract with financial consequences.</dd>
+      <dt>Shared responsibility</dt><dd>Microsoft runs the platform; data, identities and devices are always yours.</dd>
+      <dt>Usage vs rate optimization</dt><dd>Use less, then pay less per unit. Never trade away security for cost.</dd>
+      <dt>Safe deployment</dt><dd>Small, frequent changes, quality gates and progressive exposure.</dd>
+      <dt>Review vs Advisor</dt><dd>Questionnaire about the design vs analysis of deployed resources.</dd>
+    </dl>`},
+  {t:"quiz", q:"A team says: \"Everything in our store is equally important, so we'll make every component 99.99% available in three regions.\" What's the best response, using the framework?", o:[
+     "Agree; more availability is always better",
+     "Make everything 99% instead, to save money",
+     "Skip reliability planning and rely on Azure's SLAs",
+     "Rate the flows by criticality first, set targets per flow, and spend on redundancy where the high-criticality flows need it"], a:3,
+   why:"RE:02 and RE:04 exist because uniform maximum reliability is expensive and usually unnecessary. Rating flows lets you put money where it matters. Relying only on provider SLAs ignores your own code, configuration and dependencies."},
+  {t:"quiz", q:"Which pair correctly matches a pillar to one of its checklist items?", o:[
+     "Cost Optimization: SE:07 encrypt data",
+     "Operational Excellence: OE:05 use infrastructure as code",
+     "Reliability: PE:01 define performance targets",
+     "Security: CO:03 review cost data daily"], a:1,
+   why:"The two-letter prefix names the pillar. OE:05 is operational excellence's infrastructure-as-code item. The others pair a pillar with another pillar's code."},
+  {t:"widget", w:"results", h:"Your results and next steps",
+   intro:"Here's how you did, and a short checklist to run against one real workload. Tick items off as you go; it's saved in your browser."}
+]}
+];
+
+const D = {
+  P:{rel:"Reliability",sec:"Security",cost:"Cost Optimization",ops:"Operational Excellence",perf:"Performance Efficiency"},
+  sorters:{
+    pillars:{labels:["Reliability","Security","Cost Optimization","Operational Excellence","Performance Efficiency"],items:[
+      ["RE:05 Add redundancy, especially for critical flows",0,"Redundancy is the core reliability tool."],
+      ["SE:09 Protect application secrets",1,"Secrets handling is a security checklist item."],
+      ["CO:03 Review cost data daily, with alerts for anomalies",2,"Watching spend and anomalies is cost optimization."],
+      ["OE:05 Use infrastructure as code, preferably declarative",3,"Repeatable, automated environments are operational excellence."],
+      ["PE:05 Optimize scaling and partitioning",4,"Scaling to meet demand is performance efficiency."],
+      ["RE:08 Test resiliency, including with chaos engineering",0,"Breaking things on purpose to prove recovery is reliability."],
+      ["SE:03 Classify and label sensitive data",1,"Knowing what's sensitive is the start of data protection."],
+      ["CO:08 Optimize environment costs, such as dev and test",2,"Right-sizing non-production environments is cost optimization."],
+      ["OE:11 Adopt safe deployment practices",3,"Small releases and progressive exposure are operational excellence."],
+      ["PE:01 Define performance targets",4,"Targets are the first step of performance efficiency."]]},
+    flows:{labels:["High","Medium","Low"],items:[
+      ["Checkout and payment",0,"No checkout, no revenue."],
+      ["Customer sign-in",0,"Customers can't buy or see their orders without it."],
+      ["Browsing and searching the product catalog",0,"If customers can't find products, they can't buy them."],
+      ["Sending order confirmation emails",1,"Important, but it can be queued and retried a few minutes later."],
+      ["Syncing stock levels with the warehouse",1,"Important for accuracy, not directly customer-facing, and safe to retry."],
+      ["Nightly sales report for the finance team",1,"Internal and important, but a delay of hours is acceptable."],
+      ["Customer satisfaction survey after delivery",2,"Nice to have; it can be paused during an incident."],
+      ["Moving old application logs to archive storage",2,"A background task that can wait."]]},
+    shared:{labels:["Microsoft","You"],items:[
+      ["Physical security of Azure datacenters",0,"Facilities are part of the platform."],
+      ["The physical network and hosts",0,"Microsoft runs the hardware for every service type."],
+      ["Patching the OS on an Azure virtual machine",1,"On IaaS the operating system is yours."],
+      ["Patching the OS under Azure App Service",0,"On a platform service Microsoft manages the OS."],
+      ["Deciding which accounts can sign in to the app",1,"Accounts and identities are always yours."],
+      ["Classifying and protecting your customers' data",1,"Data is always yours, on every service type."],
+      ["Network security group rules on your virtual machines",1,"Network configuration of your resources is yours."],
+      ["Securing the laptops your staff use to manage Azure",1,"Devices are always on the customer side."]]}
+  },
+  cards:{tradeoffs:[
+    {t:"Run the database in three regions",r:[["Gains","Reliability: survives a full region outage.","g"],["Pays","Cost: three copies to pay for. Security: more surface area to protect. Performance: replication can add write latency.","b"]]},
+    {t:"Choose cheaper tiers without zone redundancy",r:[["Gains","Cost: a lower monthly bill.","g"],["Pays","Reliability: one zone failure can take the flow down.","b"]]},
+    {t:"Cut diagnostic logs and metrics to save on storage",r:[["Gains","Cost: less data to ingest and keep.","g"],["Pays","Operational Excellence: slower diagnosis when something breaks. Security: less evidence after an incident.","b"]]},
+    {t:"Add a web application firewall and network segmentation",r:[["Gains","Security: blocks common attacks and limits how far an intruder can move.","g"],["Pays","Cost: extra services. Reliability: one more critical dependency in the path. Performance: a little added latency.","b"]]},
+    {t:"Require several approvals for every production change",r:[["Gains","Security: fewer unreviewed changes.","g"],["Pays","Operational Excellence: slower, larger releases, which are riskier to ship.","b"]]},
+    {t:"Scale in aggressively to the minimum instance count",r:[["Gains","Cost: pay only for what's busy.","g"],["Pays","Performance: slow responses while new instances start, and flapping if the rules are too tight.","b"]]}]},
+  avail:{target:99.9,comps:[
+    ["Global entry point",4,"A managed global load balancer such as Azure Front Door",1],
+    ["App servers",1,"One virtual machine to start",1],
+    ["Database",2,"A single-zone database to start",1],
+    ["Payment provider API",3,"A third party you can't duplicate",1]],
+    okMsg:"Look at which part limits you now. It's usually the one you can't add copies of.",
+    badMsg:"Find the weakest link and add an independent copy, for example in a second availability zone."},
+  cost:{commit:"Buy Azure Reservations or a savings plan for steady compute and the database",archive:"the Archive access tier"},
+  deployNote:"OE:11 asks for exactly this: small releases, quality gates and progressive exposure, so a bad change reaches few users and is easy to undo.",
+  review:{intro:"Answer for a small online store, or for a workload you know.",planTitle:"Improvement plan, highest priority first",high:"High",med:"Medium",qs:[
+    ["rel","Have you rated your user and system flows by criticality?","Map the workload's flows and rate each one high, medium or low (RE:02)."],
+    ["rel","Do high-criticality flows run across availability zones?","Add zone redundancy to the components behind high-criticality flows (RE:05)."],
+    ["sec","Do apps reach other Azure resources with managed identities instead of stored secrets?","Switch to managed identities and move remaining secrets into Key Vault (SE:05, SE:09)."],
+    ["sec","Is there a practised security incident response plan?","Write and rehearse a security incident response plan (SE:12)."],
+    ["cost","Is cost data reviewed regularly, with budgets and anomaly alerts?","Set budgets and anomaly alerts, and review cost data regularly (CO:03, CO:04)."],
+    ["ops","Is all infrastructure defined as code and deployed through a pipeline?","Move infrastructure to declarative templates deployed by a pipeline (OE:05, OE:06)."],
+    ["ops","Do releases go out progressively, with automated rollback?","Adopt progressive exposure with health checks and automatic rollback (OE:11)."],
+    ["perf","Are there measurable performance targets for the key flows?","Agree performance targets for each high-criticality flow (PE:01)."]]},
+  checkTitle:"Azure Well-Architected starter checklist for one workload",
+  checklist:[
+    "The workload's user and system flows are listed and rated high, medium or low",
+    "Each high-criticality flow has an SLO, an RTO and an RPO agreed with the business",
+    "The composite availability of each critical flow is calculated from its dependencies' current SLAs",
+    "Components behind critical flows are spread across availability zones, and a disaster recovery plan has been tested",
+    "Apps use managed identities; any remaining secrets are in Key Vault",
+    "Sensitive data is classified, encrypted at rest and in transit, and access is least privilege",
+    "Infrastructure is defined as code and deployed through a pipeline with quality gates",
+    "Releases go out progressively, with health checks and automatic rollback",
+    "Budgets and cost anomaly alerts are set, and dev and test environments are shut down when idle",
+    "Performance targets exist for critical flows and are tested before production",
+    "Big trade-offs are written down in decision records",
+    "The Well-Architected Review has been taken and Azure Advisor recommendations are reviewed regularly"],
+  readNext:[
+    ["Azure Well-Architected Framework","https://learn.microsoft.com/en-us/azure/well-architected/"],
+    ["Reliability pillar","https://learn.microsoft.com/en-us/azure/well-architected/reliability/"],
+    ["Security pillar","https://learn.microsoft.com/en-us/azure/well-architected/security/"],
+    ["Azure Well-Architected Review (assessment)","https://learn.microsoft.com/en-us/assessments/azure-architecture-review/"],
+    ["Azure Advisor overview","https://learn.microsoft.com/en-us/azure/advisor/advisor-overview"]],
+  goodMsg:"You have a solid working grasp of the Azure Well-Architected Framework. Next, take the Azure Well-Architected Review for one real workload with its team.",
+  reviseMsg:"Review the modules where you missed questions. The reference chips next to each module show which checklist to read on Microsoft Learn."
+};
+
+/* ---------- state ---------- */
+const KEY="course-azure-well-architected-v1";
+let S={m:0,s:0,seen:{},ans:{},w:{}};
+try{const raw=localStorage.getItem(KEY); if(raw){const p=JSON.parse(raw); if(p&&typeof p==="object") S=Object.assign(S,p);}}catch(e){}
+if(!M[S.m]) S.m=0; if(!M[S.m].steps[S.s]) S.s=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(sel,el)=> (el||document).querySelector(sel);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const total=M.reduce((a,m)=>a+m.steps.length,0);
+const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timers=[];
+function clearTimers(){timers.forEach(t=>clearTimeout(t));timers=[];}
+
+/* ---------- shell ---------- */
+const RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const IP={
+  next:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  restart:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  lesson:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  widget:'<path d="M4 6h9"/><path d="M19 6h1"/><path d="M4 12h3"/><path d="M13 12h7"/><path d="M4 18h11"/><circle cx="16" cy="6" r="2.5"/><circle cx="10" cy="12" r="2.5"/><circle cx="18" cy="18" r="2.5"/>',
+  quiz:'<circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  plain:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  tutor:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.7 9 2.7 12 0v-5"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IP[n]}</svg>`;
+const RC=97.39;
+
+function renderRail(){
+  const rail=$("#rail");
+  let doneMods=0;
+  const items=M.map((m,i)=>{
+    const n=m.steps.length, seen=m.steps.filter((_,j)=>S.seen[i+"-"+j]).length, done=seen===n;
+    if(done) doneMods++;
+    const cls=["mod"]; if(i===S.m) cls.push("on"); if(done) cls.push("done");
+    return `<button class="${cls.join(" ")}" data-m="${i}" type="button" ${i===S.m?'aria-current="step"':''} aria-label="Module ${i}: ${esc(m.title)}. ${seen} of ${n} steps seen"><span class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15.5"/><circle class="pr" cx="18" cy="18" r="15.5" stroke-dasharray="${RC}" stroke-dashoffset="${(RC*(1-seen/n)).toFixed(2)}"/></svg><span class="n">${done?ic("check"):i}</span></span><span class="t">${esc(m.title)}</span><span class="c">${seen}/${n}</span></button>`;
+  }).join("");
+  rail.innerHTML=`<div class="lbl"><b>Course outline</b><span>${doneMods} of ${M.length} complete</span></div>`+items;
+  rail.querySelectorAll(".mod").forEach(b=>b.onclick=()=>{S.m=+b.dataset.m;S.s=0;go();});
+  const seenAll=Object.keys(S.seen).length, pct=Math.min(100,Math.round(seenAll/total*100));
+  $("#progTxt").textContent=pct+"%";
+  $("#progBar").style.width=pct+"%";
+  const ring=$("#progRing"); if(ring) ring.style.strokeDashoffset=(RC*(1-pct/100)).toFixed(2);
+  const R=$("#resume");
+  if(R){
+    const cm=M[S.m];
+    R.innerHTML=`<div class="rk">Your progress</div>
+      <div class="rbig"><span>${pct}<small>%</small></span><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15.5"/><circle class="pr" cx="18" cy="18" r="15.5" stroke-dasharray="${RC}" stroke-dashoffset="${(RC*(1-pct/100)).toFixed(2)}"/></svg></div>
+      <div class="rmeta">${seenAll} of ${total} steps · ${doneMods} of ${M.length} modules</div>
+      <div class="rnext"><span>${seenAll>1?"Pick up where you left off":"Start with"}</span><b>Module ${S.m} · ${esc(cm.title)}</b></div>
+      <button class="btn primary" type="button" id="resumeGo"><span>${seenAll>1?"Continue":"Start the course"}</span>${ic("next")}</button>`;
+    $("#resumeGo").onclick=()=>toLesson(true);
+  }
+  const on=rail.querySelector(".mod.on");
+  if(on&&rail.scrollWidth>rail.clientWidth+4) rail.scrollTo({left:Math.max(0,on.offsetLeft-(rail.clientWidth-on.offsetWidth)/2),behavior:RM?"auto":"smooth"});
+}
+
+function renderLesson(){
+  if(typeof clearTimers==="function") clearTimers();
+  const m=M[S.m], st=m.steps[S.s], L=$("#lesson");
+  S.seen[S.m+"-"+S.s]=1;
+  const kind=st.t==="quiz"?["quiz","Checkpoint"]:st.t==="widget"?["widget","Hands-on"]:["lesson","Lesson"];
+  const atEnd=S.m===M.length-1&&S.s===m.steps.length-1;
+  const nextLbl=S.s<m.steps.length-1?"Next":S.m<M.length-1?"Next module":"Back to start";
+  L.innerHTML=`
+    <header class="lhead">
+      <div class="eyebrow">Module ${S.m} <span class="of">of ${M.length-1}</span></div>
+      <h2 class="mtitle">${esc(m.title)}</h2>
+      <div class="refs">${m.refs.map(r=>`<span class="ref">${esc(r)}</span>`).join("")}</div>
+    </header>
+    <div class="stepbar">
+      <div class="dots" role="group" aria-label="Steps in this module">${m.steps.map((_,j)=>`<button class="dot ${j===S.s?"cur":S.seen[S.m+"-"+j]?"seen":""}" data-s="${j}" type="button" title="Step ${j+1}" aria-label="Step ${j+1}" ${j===S.s?'aria-current="step"':''}></button>`).join("")}</div>
+      <div class="stepmeta"><span class="kind">${ic(kind[0])}${kind[1]}</span><span>Step ${S.s+1} of ${m.steps.length}</span></div>
+    </div>
+    <article class="card${RM?"":" enter"}" id="stepCard" tabindex="-1">
+      <div id="stepBody"></div>
+    </article>
+    <nav class="controls" aria-label="Step navigation">
+      <button class="btn" id="back" type="button" ${S.m===0&&S.s===0?"disabled":""}>${ic("back")}<span>Back</span></button>
+      <span class="stepcount"><span class="kb"><kbd>←</kbd><kbd>→</kbd> to move between steps</span><span class="mb">${S.m}.${S.s+1}</span></span>
+      <button class="btn primary" id="next" type="button"><span>${nextLbl}</span>${ic(atEnd?"restart":"next")}</button>
+    </nav>`;
+  const B=$("#stepBody");
+  if(st.t==="text"){
+    B.innerHTML=`<h3>${esc(st.h)}</h3>${plain(st.plain)}<div class="body ${st.wide?"wide":""}">${st.html}</div>${tip(st.tip)}`;
+  } else if(st.t==="quiz"){
+    renderQuiz(B,st,S.m+"-"+S.s);
+  } else {
+    B.innerHTML=`<h3>${esc(st.h)}</h3>${plain(st.plain)}<div class="body wide"><p class="intro">${esc(st.intro)}</p><div class="w" id="wbox"></div></div>${tip(st.tip)}`;
+    W[st.w]($("#wbox"));
+  }
+  L.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{S.s=+d.dataset.s;go();});
+  $("#back").onclick=()=>{ if(S.s>0)S.s--; else if(S.m>0){S.m--;S.s=M[S.m].steps.length-1;} go(); };
+  $("#next").onclick=()=>{ if(S.s<m.steps.length-1)S.s++; else if(S.m<M.length-1){S.m++;S.s=0;} else {S.m=0;S.s=0;} go(); };
+}
+function plain(t){return t?`<div class="plain"><span class="who">${ic("plain")}In plain words</span><p>${esc(t)}</p></div>`:"";}
+function tip(t){return t?`<div class="tutor"><span class="av">${ic("tutor")}</span><div><span class="who">Tutor tip</span><p>${esc(t)}</p></div></div>`:"";}
+
+function renderQuiz(B,st,key){
+  const chosen=S.ans[key], has=chosen!=null, ok=has&&chosen===st.a;
+  B.innerHTML=`<div class="body"><p class="q">${esc(st.q)}</p><div class="opts" role="group" aria-label="Answer options">${st.o.map((o,i)=>{
+      let c="opt", mk=""; if(has){ if(i===st.a){c+=" right";mk=ic("check");} else if(i===chosen){c+=" wrong";mk=ic("x");} }
+      return `<button class="${c}" data-i="${i}" type="button" ${has?"disabled":""}><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span><span class="mk">${mk}</span></button>`;}).join("")}</div>
+    ${has?`<div class="fb ${ok?"ok":"no"}" role="status"><span class="ic">${ic(ok?"check":"x")}</span><div><b>${ok?"Correct.":"Not quite. The answer is "+"ABCD"[st.a]+"."}</b>${esc(st.why)}</div></div>`:`<p class="qhint">Pick one. Your first answer is the one that counts.</p>`}</div>`;
+  B.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(S.ans[key]!=null)return; S.ans[key]=+b.dataset.i; save(); renderQuiz(B,st,key); renderRail(); });
+}
+
+function toLesson(always){
+  const L=$("#lesson"), top=L.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top"))||60)-20;
+  if(always||window.scrollY>top) window.scrollTo({top:Math.max(0,top),behavior:RM?"auto":"smooth"});
+  const c=$("#stepCard"); if(c) c.focus({preventScroll:true});
+}
+function go(){ renderLesson(); renderRail(); save(); toLesson(false); }
+
+/* ---------- generic sorter (two or more buckets) ---------- */
+function sorter(el,key,items,labels,opts){
+  opts=opts||{};
+  S.w[key]=S.w[key]||{};
+  const st=S.w[key];
+  const done=Object.keys(st).length, right=Object.entries(st).filter(([i,a])=>items[i][1]===a).length;
+  el.innerHTML=`<div class="sort">${items.map((t,i)=>{const a=st[i];const has=a!=null;const ok=has&&a===t[1];
+      const txt=opts.snippet?`<span class="txt"><small>${esc(t[3]||"")}</small><span class="snip">${esc(t[0])}</span></span>`:`<span class="txt">${esc(t[0])}</span>`;
+      return `<div class="sitem ${has?(ok?"right":"wrong"):""}">${txt}
+      <div class="seg">${has?`<span class="pill ${ok?"ok":"bad"}">${esc(labels[t[1]])}</span>`:labels.map((l,j)=>`<button type="button" data-i="${i}" data-v="${j}">${esc(l)}</button>`).join("")}</div>
+      ${has?`<span class="why">${ok?"Correct. ":"It's "+esc(labels[t[1]])+". "}${esc(t[2])}</span>`:""}</div>`;}).join("")}</div>
+    <p style="font-size:14px;color:var(--muted)">${done}/${items.length} sorted${done?` · ${right} correct`:""}</p>`;
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{st[b.dataset.i]=+b.dataset.v;save();sorter(el,key,items,labels,opts);});
+}
+
+/* ---------- widgets ---------- */
+const W={};
+
+/* ---------- shared helpers for the Well-Architected courses ---------- */
+const pct=p=>{let s=(p*100).toFixed(4); s=s.replace(/0+$/,"").replace(/\.$/,""); return s+"%";};
+function dur(min){
+  if(min<1) return Math.round(min*60)+" s";
+  if(min<60) return (min<10?+min.toFixed(1):Math.round(min))+" min";
+  if(min<1440){const h=Math.floor(min/60),m=Math.round(min%60);return h+" h"+(m?" "+m+" min":"");}
+  const d=Math.floor(min/1440),h=Math.round((min%1440)/60);return d+" days"+(h?" "+h+" h":"");
+}
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+
+/* card reveal: list of {k,t,s,btn,r:[[tag,text,cls]]} */
+function cards(el,key,list){
+  S.w[key]=S.w[key]||{};
+  const st=S.w[key];
+  el.innerHTML=`<div class="grid2">${list.map((c,i)=>`<div class="pc">${c.k?`<span class="ref" style="align-self:flex-start">${esc(c.k)}</span>`:""}<h4>${esc(c.t)}</h4>${c.s?`<p style="font-size:14px;color:var(--muted)">${esc(c.s)}</p>`:""}
+    ${st[i]?`<div class="more">${c.r.map(r=>`<span class="tag ${r[2]||"a"}">${esc(r[0])}</span><span>${esc(r[1])}</span>`).join("")}</div>`:`<button class="link" type="button" data-i="${i}">${esc(c.btn||"Show what it means")} →</button>`}</div>`).join("")}</div>
+    <p style="font-size:13.5px;color:var(--muted)">${Object.keys(st).length} of ${list.length} opened</p>`;
+  el.querySelectorAll(".link").forEach(b=>b.onclick=()=>{st[b.dataset.i]=1;save();cards(el,key,list);});
+}
+
+/* stage picker: list of {s,t,pill,cls,p,ul:[],ulh} */
+function stages(el,key,list){
+  const v=S.w[key]==null?0:S.w[key];
+  const c=list[v];
+  el.innerHTML=`<div class="stages">${list.map((s,i)=>`<button type="button" class="stage ${i===v?"on":""}" data-i="${i}"><span class="s">${esc(s.s)}</span><b>${esc(s.t)}</b></button>`).join("")}</div>
+    <div class="detail">${c.pill?`<span class="pill ${c.cls||"off"}" style="align-self:flex-start">${esc(c.pill)}</span>`:""}<p>${esc(c.p)}</p>${c.ul?`<div class="wlabel">${esc(c.ulh||"In practice")}</div><ul>${c.ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`;
+  el.querySelectorAll(".stage").forEach(b=>b.onclick=()=>{S.w[key]=+b.dataset.i;save();stages(el,key,list);});
+}
+
+Object.keys(D.sorters||{}).forEach(k=>{W["sort_"+k]=el=>sorter(el,"so_"+k,D.sorters[k].items,D.sorters[k].labels);});
+Object.keys(D.cards||{}).forEach(k=>{W["cards_"+k]=el=>cards(el,"ca_"+k,D.cards[k]);});
+Object.keys(D.stages||{}).forEach(k=>{W["stages_"+k]=el=>stages(el,"st_"+k,D.stages[k]);});
+
+/* ---------- availability calculator: chain of components, each with copies ---------- */
+W.avail=function(el){
+  const A=D.avail, L=[99,99.5,99.9,99.95,99.99];
+  S.w.av=S.w.av||{a:A.comps.map(c=>c[1]),n:A.comps.map(c=>c[3]||1)};
+  const v=S.w.av;
+  const per=A.comps.map((c,i)=>1-Math.pow(1-L[v.a[i]]/100,v.n[i]));
+  const comp=per.reduce((x,y)=>x*y,1);
+  const ok=comp*100>=A.target-1e-9;
+  el.innerHTML=`<div class="avlist">${A.comps.map((c,i)=>`<div class="avrow">
+      <div class="avname"><b>${esc(c[0])}</b><small>${esc(c[2])}</small></div>
+      <div class="avctl"><span class="wlabel">Each copy</span><div class="seg">${L.map((l,j)=>`<button type="button" class="${j===v.a[i]?"on":""}" data-k="a" data-i="${i}" data-v="${j}">${l}%</button>`).join("")}</div></div>
+      <div class="avctl"><span class="wlabel">Copies</span><div class="seg">${[1,2,3].map(n=>`<button type="button" class="${n===v.n[i]?"on":""}" data-k="n" data-i="${i}" data-v="${n}">${n}</button>`).join("")}</div></div>
+      <div class="avres mono">${pct(per[i])}</div></div>`).join("")}</div>
+    <div class="formula">chain  = A₁ × A₂ × A₃ × …        (every part must work)
+copies = 1 − (1 − A)ⁿ             (any one copy is enough, if they fail independently)</div>
+    <div class="stats">
+      <div class="stat"><div class="v">${pct(comp)}</div><div class="l">whole workload</div></div>
+      <div class="stat"><div class="v">${dur((1-comp)*43200)}</div><div class="l">expected downtime per 30-day month</div></div>
+      <div class="stat"><div class="v">${dur((1-comp)*525600)}</div><div class="l">expected downtime per year</div></div></div>
+    <div class="notice ${ok?"ok":"bad"}">${ok?`<b>Meets the ${A.target}% target.</b> `:`<b>Misses the ${A.target}% target.</b> `}${esc(ok?A.okMsg:A.badMsg)}</div>`;
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.dataset.k==="a")v.a[i]=+b.dataset.v;else v.n[i]=+b.dataset.v;save();W.avail(el);});
+};
+
+/* ---------- cost levers simulator ---------- */
+W.costsim=function(el){
+  const C=D.cost;
+  const LV=[
+    ["rs","Rightsize oversized production servers","Most run below 30% CPU. Move them down one size."],
+    ["sch","Stop dev and test environments outside working hours","Running 50 of 168 hours a week instead of all of them."],
+    ["com",C.commit,"Commit to a steady baseline for one year in exchange for a lower rate."],
+    ["arc","Move logs older than 30 days to "+C.archive,"Same data, cheaper storage tier, slower to read back."],
+    ["idl","Delete unattached disks, old snapshots and idle IP addresses","Leftovers from past experiments that nobody owns."],
+    ["zone","Remove the second availability zone","Run production in one zone only."],
+    ["logs","Switch off most application logging","Keep only error logs."]];
+  S.w.co=S.w.co||{};
+  const o=S.w.co;
+  const rows=[
+    ["Production compute",4000,4000*(o.rs?0.8:1)*(o.zone?0.65:1)*(o.com?0.72:1)],
+    ["Dev and test compute",1500,1500*(o.sch?0.3:1)],
+    ["Managed database",2200,2200*(o.zone?0.6:1)*(o.com?0.8:1)],
+    ["Storage and logs",900,900*(o.arc?0.6:1)*(o.logs?0.67:1)],
+    ["Idle leftovers",400,o.idl?0:400]];
+  const before=rows.reduce((a,r)=>a+r[1],0), after=rows.reduce((a,r)=>a+r[2],0);
+  const warns=[];
+  if(o.zone) warns.push(["bad",`<b>${esc(D.P.rel)} pays for this.</b> One zone is now a single point of failure. A zone outage takes the whole store offline. This is a deliberate trade-off, not free savings.`]);
+  if(o.logs) warns.push(["bad",`<b>${esc(D.P.ops)} and ${esc(D.P.sec)} pay for this.</b> When the next incident happens you'll have no trail to debug it or to show what an attacker touched.`]);
+  if(o.com&&!o.rs) warns.push(["warn",`<b>Order matters.</b> You committed to a year of oversized servers. Rightsize first, then commit to what's left.`]);
+  el.innerHTML=`<div class="evbtns">${LV.map(l=>`<button type="button" class="evbtn ${o[l[0]]?"on":""}" data-k="${l[0]}"><b>${o[l[0]]?"✓ ":""}${esc(l[1])}</b><small>${esc(l[2])}</small></button>`).join("")}</div>
+    <div class="tw"><table><thead><tr><th>Monthly cost</th><th>Before</th><th>After</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="num">${money(r[1])}</td><td class="num">${money(r[2])}</td></tr>`).join("")}
+      <tr><td><b>Total</b></td><td class="num"><b>${money(before)}</b></td><td class="num"><b>${money(after)}</b></td></tr></tbody></table></div>
+    <div class="stats"><div class="stat"><div class="v">${money(before-after)}</div><div class="l">saved per month</div></div>
+      <div class="stat"><div class="v">${Math.round((before-after)/before*100)}%</div><div class="l">of the bill</div></div></div>
+    ${warns.map(w=>`<div class="notice ${w[0]}">${w[1]}</div>`).join("")}
+    ${!warns.length&&after<before?`<div class="notice ok">Every saving so far is pure waste removed. No other pillar pays for it.</div>`:""}
+    <p style="font-size:13px;color:var(--muted)">Illustrative numbers for a small online store, not real prices.</p>`;
+  el.querySelectorAll(".evbtn").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(o[k])delete o[k];else o[k]=1;save();W.costsim(el);});
+};
+
+/* ---------- safe deployment simulator ---------- */
+W.deploy=function(el){
+  const ST=[
+    ["All at once","Replace every server with the new version in one go.",100,30,"Everyone gets the bug at once. Rolling back means a second full deployment."],
+    ["Rolling, 25% at a time","Update a quarter of the servers, check health, then the next quarter.",25,15,"The health check fails after the first batch, so the rollout stops. A quarter of users saw errors until the batch was replaced."],
+    ["Blue-green","Build a full copy with the new version, then switch all traffic to it.",100,3,"Everyone hits the bug the moment traffic switches, but switching back to the old copy takes a couple of minutes."],
+    ["Canary with automatic rollback","Send 5% of traffic to the new version, compare its error rate with the old one, and roll back automatically if it's worse.",5,8,"Only the canary slice saw errors, and the pipeline rolled back on its own."]];
+  const v=S.w.dp==null?0:S.w.dp, s=ST[v];
+  const max=Math.max(...ST.map(x=>x[2]*x[3]));
+  el.innerHTML=`<div class="wlabel">A release with a bug that makes 1 in 3 checkouts fail. Pick how to ship it.</div>
+    <div class="evbtns">${ST.map((x,i)=>`<button type="button" class="evbtn ${i===v?"on":""}" data-i="${i}"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`).join("")}</div>
+    <div class="stats"><div class="stat"><div class="v">${s[2]}%</div><div class="l">of users exposed</div></div>
+      <div class="stat"><div class="v">${s[3]} min</div><div class="l">until back to normal</div></div>
+      <div class="stat"><div class="v">${(s[2]*s[3]).toLocaleString("en-US")}</div><div class="l">user-%-minutes of impact</div></div></div>
+    <div class="notice ${v===3?"ok":v===0?"bad":"warn"}">${esc(s[4])}</div>
+    <div class="hbars">${ST.map((x,i)=>`<div class="hbar ${i===v?"on":""}"><span>${esc(x[0])}</span><div class="meter ${x[2]*x[3]>1000?"over":x[2]*x[3]>100?"warn":""}"><i style="width:${Math.max(2,x[2]*x[3]/max*100)}%"></i></div><span class="mono">${(x[2]*x[3]).toLocaleString("en-US")}</span></div>`).join("")}</div>
+    <p style="font-size:13px;color:var(--muted)">Illustrative numbers. ${esc(D.deployNote)}</p>`;
+  el.querySelectorAll(".evbtn").forEach(b=>b.onclick=()=>{S.w.dp=+b.dataset.i;save();W.deploy(el);});
+};
+
+/* ---------- scaling explorer: one day of traffic ---------- */
+W.scale=function(el){
+  const DM=[3,2,2,2,2,3,4,6,7,7,7,8,8,7,7,7,8,9,10,10,9,7,5,4];
+  const FX=[4,6,8,10,14];
+  S.w.sc2=S.w.sc2||{mode:0,f:2};
+  const v=S.w.sc2;
+  const cap=DM.map(d=>v.mode===0?FX[v.f]:Math.max(2,Math.ceil(d/0.75)));
+  const over=DM.filter((d,i)=>d>cap[i]).length;
+  const ih=cap.reduce((a,b)=>a+b,0), util=DM.reduce((a,b)=>a+b,0)/ih;
+  const top=14;
+  el.innerHTML=`<div class="fields">
+      <div class="field"><span class="wlabel">Capacity</span><div class="seg">${["Fixed number of servers","Autoscale to 75% busy"].map((l,i)=>`<button type="button" class="${i===v.mode?"on":""}" data-k="mode" data-v="${i}">${l}</button>`).join("")}</div></div>
+      ${v.mode===0?`<div class="field"><span class="wlabel">Servers, all day</span><div class="seg">${FX.map((n,i)=>`<button type="button" class="${i===v.f?"on":""}" data-k="f" data-v="${i}">${n}</button>`).join("")}</div></div>`:""}
+    </div>
+    <div class="day" role="img" aria-label="Demand and capacity for each hour of the day">${DM.map((d,i)=>`<div class="hr ${d>cap[i]?"over":""}"><i class="dem" style="height:${d/top*100}%"></i><i class="cap" style="bottom:${Math.min(cap[i],top)/top*100}%"></i><span>${i%6===0?i+"h":""}</span></div>`).join("")}</div>
+    <p style="font-size:13px;color:var(--muted)">Bars: demand in each hour (one unit fills one server). Line: servers running. Red bars: more demand than servers.</p>
+    <div class="stats"><div class="stat"><div class="v">${over} h</div><div class="l">hours overloaded</div></div>
+      <div class="stat"><div class="v">${ih}</div><div class="l">server-hours paid for</div></div>
+      <div class="stat"><div class="v">${Math.round(util*100)}%</div><div class="l">average utilization</div></div></div>
+    <div class="notice ${over?"bad":v.mode===0?"warn":"ok"}">${over?"Customers wait or get errors at the busiest hours. Fixed capacity sized for the average fails at the peak.":v.mode===0?"No overload, but you pay for peak capacity all night while it sits mostly idle.":"Capacity follows demand: no overload and far fewer server-hours. Real autoscaling reacts with a delay of minutes, so known peaks still deserve a scheduled scale-up ahead of time."}</div>`;
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{v[b.dataset.k]=+b.dataset.v;save();W.scale(el);});
+};
+
+/* ---------- review simulator ---------- */
+W.review=function(el){
+  const R=D.review, A=["Yes","Partly","No"];
+  S.w.rv=S.w.rv||{};
+  const v=S.w.rv;
+  const done=Object.keys(v).length;
+  const ps=[...new Set(R.qs.map(q=>q[0]))];
+  const score=p=>{const qs=R.qs.map((q,i)=>[q,i]).filter(x=>x[0][0]===p);const a=qs.filter(x=>v[x[1]]!=null);if(!a.length)return null;return Math.round(a.reduce((s,x)=>s+(2-v[x[1]]),0)/(a.length*2)*100);};
+  const issues=R.qs.map((q,i)=>[q,i,v[i]]).filter(x=>x[2]===2||x[2]===1).sort((a,b)=>b[2]-a[2]);
+  el.innerHTML=`<div class="wlabel">${esc(R.intro)}</div>
+    <div class="sort">${R.qs.map((q,i)=>`<div class="sitem ${v[i]==null?"":v[i]===0?"right":v[i]===2?"wrong":""}"><span class="txt"><small>${esc(D.P[q[0]])}</small>${esc(q[1])}</span>
+      <div class="seg">${A.map((a,j)=>`<button type="button" class="${v[i]===j?"on":""}" data-i="${i}" data-v="${j}">${a}</button>`).join("")}</div></div>`).join("")}</div>
+    <p style="font-size:14px;color:var(--muted)">${done}/${R.qs.length} answered</p>
+    ${done?`<div class="hbars">${ps.map(p=>{const s=score(p);return `<div class="hbar"><span>${esc(D.P[p])}</span><div class="meter ${s==null?"":s<50?"over":s<100?"warn":""}"><i style="width:${s==null?0:Math.max(3,s)}%"></i></div><span class="mono">${s==null?"–":s+"%"}</span></div>`;}).join("")}</div>
+    <div><div class="wlabel" style="margin-bottom:6px">${esc(R.planTitle)}</div>${issues.length?`<ol class="plan">${issues.map(x=>`<li><span class="pill ${x[2]===2?"bad":"warn"}">${esc(x[2]===2?R.high:R.med)}</span> ${esc(x[0][2])}</li>`).join("")}</ol>`:`<p>No issues found yet.</p>`}</div>`:""}`;
+  el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{v[b.dataset.i]=+b.dataset.v;save();W.review(el);});
+};
+
+/* ---------- results ---------- */
+W.results=function(el){
+  let tot=0,right=0,answered=0; const rows=[];
+  M.forEach((m,i)=>{let q=0,r=0,a=0; m.steps.forEach((s,j)=>{ if(s.t!=="quiz")return; q++; const x=S.ans[i+"-"+j]; if(x!=null){a++; if(x===s.a)r++;} });
+    if(q){tot+=q;right+=r;answered+=a;rows.push([i,m.title,q,a,r,m.refs.join(", ")]);}});
+  S.w.ck=S.w.ck||{};
+  const p=tot?Math.round(right/tot*100):0;
+  el.innerHTML=`<div class="stats">
+      <div class="stat"><div class="v">${right}/${tot}</div><div class="l">checkpoints correct</div></div>
+      <div class="stat"><div class="v">${answered}/${tot}</div><div class="l">checkpoints answered</div></div>
+      <div class="stat"><div class="v">${Object.keys(S.seen).length}/${total}</div><div class="l">steps completed</div></div></div>
+    <div class="notice ${p>=80?"ok":"warn"}">${answered<tot?"Some checkpoints are still unanswered. Use the module list to go back to them.":p>=80?esc(D.goodMsg):esc(D.reviseMsg)}</div>
+    <div class="tw"><table><thead><tr><th>Module</th><th>Score</th><th>Revisit</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td>${r[0]}. ${esc(r[1])}</td><td class="num">${r[3]?r[4]+"/"+r[2]:"–"}</td><td>${esc(r[5])}</td></tr>`).join("")}</tbody></table></div>
+    <div><div class="wlabel" style="margin-bottom:8px">${esc(D.checkTitle)}</div>
+    <div class="check">${D.checklist.map((c,i)=>`<label for="ck${i}"><input type="checkbox" id="ck${i}" data-i="${i}" ${S.w.ck[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div></div>
+    <div><div class="wlabel" style="margin-bottom:6px">Read next</div><ul>
+      ${D.readNext.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join("")}
+    </ul></div>
+    <div class="starcta"><p><b>Found this course useful?</b> A star on GitHub helps other engineers find Field Courses, and tells me which courses to build next.</p><a class="starbtn" href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg> Star on GitHub</a></div>`;
+  el.querySelectorAll(".check input").forEach(c=>c.onchange=()=>{ if(c.checked)S.w.ck[c.dataset.i]=1; else delete S.w.ck[c.dataset.i]; save(); });
+};
+
+/* ---------- course-specific widgets ---------- */
+
+
+/* ---------- boot ---------- */
+$("#resetBtn").onclick=()=>{
+  const b=$("#resetBtn"), lab=b.querySelector(".lab");
+  if(b.dataset.armed){S={m:0,s:0,seen:{},ans:{},w:{}};save();lab.textContent="Start over";delete b.dataset.armed;b.classList.remove("armed");go();}
+  else{b.dataset.armed="1";b.classList.add("armed");lab.textContent="Click again to erase";setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.classList.remove("armed");lab.textContent="Start over";}},4000);}
+};
+const THEMES=["auto","light","dark"], TI={auto:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',dark:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>'};
+let theme="auto"; try{theme=localStorage.getItem("fc-theme")||"auto";}catch(e){}
+function applyTheme(){
+  if(theme==="auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=theme;
+  const b=$("#themeBtn"); b.innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${TI[theme]}</svg>`;
+  const t="Theme: "+(theme==="auto"?"match system":theme)+". Click to change."; b.title=t; b.setAttribute("aria-label",t);
+}
+$("#themeBtn").onclick=()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];try{localStorage.setItem("fc-theme",theme);}catch(e){}applyTheme();};
+applyTheme();
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,select,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="ArrowRight"){$("#next").click();} else if(e.key==="ArrowLeft"){const b=$("#back"); if(!b.disabled)b.click();}
+});
+renderLesson(); renderRail(); save();
+})();
+</script>
+</body>
+</html>

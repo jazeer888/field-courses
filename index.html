@@ -4,115 +4,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Field Courses</title>
-<meta name="description" content="Free, interactive courses on DevOps, SRE, platform engineering, AI agents and security. Plain-language lessons, simulators and checkpoints, right in your browser.">
+<script>try{var t=localStorage.getItem("fc-theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="description" content="Free, interactive courses on DevOps, SRE, cloud architecture, platform engineering, AI agents and security. Plain-language lessons, simulators and checkpoints, right in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: catalog — intro band, "how it works" row, course cards grid, footer */
+/* Layout: catalog — top bar, editorial hero with stats, "how it works" cards, course grid, footer */
 :root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --sunk:#EBEEF5; --ink:#131A2A; --muted:#566079; --line:#D9DEE8;
+  --bg:#F6F7F9; --surface:#FFFFFF; --sunk:#F0F2F5; --raise:#FAFBFC;
+  --ink:#0E1422; --ink-2:#3A4356; --muted:#667085; --line:#E3E6EB; --line-2:#EDEFF3;
   --accent:#2A43C4; --accent-ink:#FFFFFF; --accent-soft:#E5E9FB;
-  --budget:#A85F00; --budget-soft:#FBEFD9; --ok:#1C7348; --ok-soft:#DFF2E7;
-  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --f-body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --budget:#B25E09; --budget-soft:#FEF4E6; --ok:#067647; --ok-soft:#E6F5EC;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+  --shadow-md:0 1px 2px rgba(16,24,40,.04),0 10px 24px -10px rgba(16,24,40,.14);
+  --f-serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --gut:max(20px,env(safe-area-inset-left,0px)); --ease:cubic-bezier(.2,.75,.25,1);
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root{
-  --bg:#0E1220; --surface:#161B2B; --sunk:#1C2236; --ink:#E7EAF3; --muted:#9BA4BA; --line:#2A3149;
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0C11; --surface:#12151C; --sunk:#191D26; --raise:#151922;
+  --ink:#EEF0F4; --ink-2:#C3C9D4; --muted:#949DAE; --line:#252A35; --line-2:#1D212B;
   --accent:#8FA2FF; --accent-ink:#0E1220; --accent-soft:#1F2752;
-  --budget:#F2A640; --budget-soft:#3A2A12; --ok:#55C890; --ok-soft:#14321F; color-scheme:dark;}}
+  --budget:#F5A54A; --budget-soft:#2B2014; --ok:#47CD89; --ok-soft:#10271B;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35); --shadow-md:0 1px 2px rgba(0,0,0,.3),0 12px 28px -12px rgba(0,0,0,.6);
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0A0C11; --surface:#12151C; --sunk:#191D26; --raise:#151922;
+  --ink:#EEF0F4; --ink-2:#C3C9D4; --muted:#949DAE; --line:#252A35; --line-2:#1D212B;
+  --accent:#8FA2FF; --accent-ink:#0E1220; --accent-soft:#1F2752;
+  --budget:#F5A54A; --budget-soft:#2B2014; --ok:#47CD89; --ok-soft:#10271B;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35); --shadow-md:0 1px 2px rgba(0,0,0,.3),0 12px 28px -12px rgba(0,0,0,.6);
+  color-scheme:dark;}
 *{box-sizing:border-box}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
-a{color:var(--accent)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 48px;display:flex;flex-direction:column;gap:44px}
-h1,h2,h3{font-family:var(--f-display);line-height:1.12;text-wrap:balance;margin:0}
-p{margin:0}
-.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.intro{display:flex;flex-direction:column;gap:14px;max-width:760px}
-.intro h1{font-size:clamp(36px,6vw,58px)}
-.intro .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:62ch}
-.intro .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.btn{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px 16px;font-weight:600;font-size:15px;text-decoration:none}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.how div{border-top:2px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:4px}
-.how b{font-family:var(--f-display);font-size:18px}
-.how span{color:var(--muted);font-size:15px}
-.sec{display:flex;flex-direction:column;gap:16px}
-.sec h2{font-size:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.course{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
-a.course:hover{border-color:var(--accent)}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 520px at 15% -10%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%) no-repeat,var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"cv02","cv03","cv04","cv11"}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.topbar .in{max-width:1180px;margin:0 auto;height:60px;display:flex;align-items:center;gap:10px;padding-inline:var(--gut) max(20px,env(safe-area-inset-right,0px))}
+.brandlink{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;letter-spacing:-.01em}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-serif);font-size:19px;line-height:1;padding-top:1px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:4px}
+.tlink,.iconbtn{display:inline-flex;align-items:center;gap:7px;height:36px;border-radius:10px;border:0;background:none;color:var(--muted);font-size:13.5px;font-weight:500;padding:0 10px;text-decoration:none;transition:background .15s,color .15s}
+.iconbtn{width:36px;padding:0;justify-content:center}
+.tlink:hover,.iconbtn:hover{background:var(--sunk);color:var(--ink)}
+.tlink .i,.iconbtn .i{width:16px;height:16px}
+
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--gut) max(20px,env(safe-area-inset-right,0px));padding-block:0 56px;display:flex;flex-direction:column;gap:72px}
+.intro{display:flex;flex-direction:column;gap:20px;padding-top:72px;max-width:880px}
+.kicker{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 8px;box-shadow:var(--shadow-sm)}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.intro h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(56px,10vw,112px);line-height:.92;letter-spacing:-.02em}
+.intro .lead{font-size:clamp(17px,2vw,21px);color:var(--ink-2);max-width:60ch;line-height:1.55}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .12s,border-color .15s,filter .15s}
+.btn:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--line))}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.primary:hover{filter:brightness(1.2)}
+.btn .i{width:16px;height:16px;transition:transform .2s var(--ease)}
+.btn.primary:hover .i{transform:translateX(2px)}
+.stats{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:22px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:var(--f-serif);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted);margin-top:4px}
+
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm)}
+.how .ic{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:8px}
+.how b{font-size:16px;font-weight:650;letter-spacing:-.015em}
+.how span{color:var(--muted);font-size:14.5px;line-height:1.5}
+
+.sec{display:flex;flex-direction:column;gap:22px}
+.sechead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.sec h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1;letter-spacing:-.01em}
+.sechead p{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.course{--cc:var(--c);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;overflow:hidden}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .course{--cc:var(--cd)}}
+:root[data-theme="dark"] .course{--cc:var(--cd)}
+.course::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--cc);opacity:0;transition:opacity .2s}
+a.course:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--cc) 40%,var(--line))}
+a.course:hover::before{opacity:1}
 .course .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.course h3{font-size:21px}
-.course p{color:var(--muted);font-size:15px}
+.glyph{width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--cc) 13%,var(--surface));color:var(--cc);display:grid;place-items:center}
+.glyph .i{width:21px;height:21px}
+.course .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cc);margin-top:4px}
+.course h3{font-size:21px;font-weight:650;letter-spacing:-.02em}
+.course p{color:var(--muted);font-size:14.5px;line-height:1.55}
 .pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .pill.live{background:var(--ok-soft);color:var(--ok)}
 .pill.soon{background:var(--budget-soft);color:var(--budget)}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
-.meta span{font-family:var(--f-mono);font-size:11.5px;padding:3px 8px;border-radius:99px;background:var(--sunk);color:var(--muted)}
-.course.planned{background:transparent;border-style:dashed}
-.go{font-weight:600;font-size:14px;color:var(--accent)}
-footer{border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.meta span{font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px;background:var(--sunk);color:var(--ink-2)}
+.go{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ink);padding-top:14px;border-top:1px solid var(--line-2)}
+.go .i{width:15px;height:15px;color:var(--cc);transition:transform .2s var(--ease)}
+a.course:hover .go .i{transform:translateX(3px)}
+.course.planned{background:transparent;border-style:dashed;box-shadow:none}
+.note{color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{color:var(--accent)}
+/* glass layer: same treatment as the courses (tools/design/base.css), with the course accents in the backdrop */
+:root{--glass:rgba(255,255,255,.55);--glass-edge:rgba(255,255,255,.8);--glass-hi:inset 0 1px 0 rgba(255,255,255,.9);--glass-blur:saturate(1.8) blur(22px);
+  --sheen:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 42%,rgba(255,255,255,0) 60%,rgba(255,255,255,.22));--orb:34%;--grain:.035}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass:rgba(18,21,28,.5);--glass-edge:rgba(255,255,255,.1);--glass-hi:inset 0 1px 0 rgba(255,255,255,.07);
+  --sheen:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(255,255,255,.03));--orb:30%;--grain:.05}}
+:root[data-theme="dark"]{--glass:rgba(18,21,28,.5);--glass-edge:rgba(255,255,255,.1);--glass-hi:inset 0 1px 0 rgba(255,255,255,.07);
+  --sheen:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(255,255,255,.03));--orb:30%;--grain:.05}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root,:root[data-theme="dark"]{--glass:var(--surface)}}
+html{background:var(--bg)}
+body{background:transparent;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:-18vmax;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(34vmax 30vmax at 20% 22%,color-mix(in srgb,var(--accent) var(--orb),transparent),transparent 70%),
+    radial-gradient(32vmax 30vmax at 82% 40%,color-mix(in srgb,#0E9C9A var(--orb),transparent),transparent 70%),
+    radial-gradient(38vmax 30vmax at 40% 80%,color-mix(in srgb,#C0398F calc(var(--orb) - 8%),transparent),transparent 70%);
+  animation:drift 48s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}100%{transform:translate3d(-2vmax,2vmax,0) scale(1.02)}}
+.topbar{background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-hi)}
+.how div,.course{background:var(--sheen),var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-color:var(--glass-edge);box-shadow:var(--glass-hi),var(--shadow-sm)}
+a.course:hover{box-shadow:var(--glass-hi),var(--shadow-md)}
+.course.planned{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-color:color-mix(in srgb,var(--muted) 40%,transparent)}
+.kicker,.btn:not(.primary){background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--glass-edge);box-shadow:var(--glass-hi),var(--shadow-sm)}
+.meta span{background:color-mix(in srgb,var(--sunk) 70%,transparent)}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 80%,#FFFFFF),var(--ink) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -12px var(--ink)}
+@media (max-width:700px){
+  .wrap{gap:52px}
+  .intro{padding-top:40px}
+  .tlink .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .stats{gap:14px 28px}
+  .stats b{font-size:32px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="in">
+    <a class="brandlink" href="./"><span class="logo" aria-hidden="true">F</span><span>Field Courses</span></a>
+    <div class="tb-right">
+      <a class="tlink" href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.5 9.4l6.6-1z"/></svg><span class="lab">Star on GitHub</span></a>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Theme"></button>
+    </div>
+  </div>
+</header>
 <div class="wrap">
   <header class="intro">
-    <div class="kicker">Free · open source · no sign-up</div>
+    <div class="kicker"><span class="dot" aria-hidden="true"></span>Free · open source · no sign-up</div>
     <h1>Field Courses</h1>
-    <p class="lead">Interactive courses on DevOps, SRE, platform engineering, AI agents and security. Learn the ideas that matter in plain language, then try them in simulators and checkpoints, right in your browser.</p>
+    <p class="lead">Interactive courses on DevOps, SRE, cloud architecture, platform engineering, AI agents and security. Learn the ideas that matter in plain language, then try them in simulators and checkpoints, right in your browser.</p>
     <div class="ctas">
-      <a class="btn primary" href="courses/sre-workbook/">Start with SRE</a>
+      <a class="btn primary" href="courses/sre-workbook/">Start with SRE <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a class="btn" href="courses/ai-agent-security/">AI Agent Security</a>
-      <a class="btn" href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg> Star on GitHub</a>
+      <a class="btn" href="#avail">Browse all courses</a>
+    </div>
+    <div class="stats" aria-label="At a glance">
+      <div><b>5</b><span>courses available</span></div>
+      <div><b>51</b><span>modules</span></div>
+      <div><b>4½ h</b><span>of guided learning</span></div>
+      <div><b>0</b><span>sign-ups or trackers</span></div>
     </div>
   </header>
 
   <section class="how" aria-label="How each course works">
-    <div><b>Plain words first</b><span>Every concept opens with an everyday comparison, then the precise version.</span></div>
-    <div><b>Learn by doing</b><span>Calculators, simulators and sorting exercises show cause and effect.</span></div>
-    <div><b>Check yourself</b><span>Each module ends with a checkpoint that explains the answer.</span></div>
-    <div><b>Pick up where you left off</b><span>Progress is saved in your browser. Nothing is sent anywhere.</span></div>
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><b>Plain words first</b><span>Every concept opens with an everyday comparison, then the precise version.</span></div>
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9"/><path d="M19 6h1"/><path d="M4 12h3"/><path d="M13 12h7"/><path d="M4 18h11"/><circle cx="16" cy="6" r="2.5"/><circle cx="10" cy="12" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span><b>Learn by doing</b><span>Calculators, simulators and sorting exercises show cause and effect.</span></div>
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><b>Check yourself</b><span>Each module ends with a checkpoint that explains the answer.</span></div>
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span><b>Pick up where you left off</b><span>Progress is saved in your browser. Nothing is sent anywhere.</span></div>
   </section>
 
   <section class="sec" aria-labelledby="avail">
-    <h2 id="avail">Courses</h2>
+    <div class="sechead"><h2 id="avail">Courses</h2><p>Self-paced. About an hour each. Start anywhere.</p></div>
     <div class="grid">
-      <a class="course" href="courses/sre-workbook/">
-        <div class="row"><span class="kicker">Book companion</span><span class="pill live">Available</span></div>
+      <a class="course" href="courses/sre-workbook/" style="--c:#2A43C4;--cd:#8FA2FF">
+        <div class="row"><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span class="pill live">Available</span></div>
+        <div class="k">Book companion</div>
         <h3>SRE Workbook</h3>
         <p>The core ideas of <i>The Site Reliability Workbook</i>: SLIs, SLOs, error budgets, burn-rate alerting, toil, incidents, postmortems and how SRE teams work.</p>
         <div class="meta"><span>11 modules</span><span>~50 min</span><span>Beginner–practitioner</span></div>
-        <span class="go">Start course →</span>
+        <span class="go">Start course <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
-      <a class="course" href="courses/ai-agent-security/">
-        <div class="row"><span class="kicker">Security</span><span class="pill live">Available</span></div>
+      <a class="course" href="courses/ai-agent-security/" style="--c:#0E7C7B;--cd:#5ED3CF">
+        <div class="row"><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="pill live">Available</span></div>
+        <div class="k">Security</div>
         <h3>AI Agent Security</h3>
         <p>The beginner's guide to agentic security: how agents work, prompt injection, jailbreaks, excessive agency, six layers of defense, identity and secrets, guardrails, human-in-the-loop, and the OWASP lists.</p>
         <div class="meta"><span>10 modules</span><span>~55 min</span><span>Beginner</span></div>
-        <span class="go">Start course →</span>
+        <span class="go">Start course <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
-      <div class="course planned">
-        <div class="row"><span class="kicker">Platform</span><span class="pill soon">Planned</span></div>
+      <a class="course" href="courses/aws-well-architected/" style="--c:#4F46E5;--cd:#A5A1FF">
+        <div class="row"><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span class="pill live">Available</span></div>
+        <div class="k">Cloud architecture</div>
+        <h3>AWS Well-Architected</h3>
+        <p>The AWS Well-Architected Framework as restructured in November 2026: Cloud Foundations, the six pillars, availability math, disaster recovery strategies, cost levers, safe deployments, reviews and lenses.</p>
+        <div class="meta"><span>10 modules</span><span>~55 min</span><span>Beginner–practitioner</span></div>
+        <span class="go">Start course <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="course" href="courses/azure-well-architected/" style="--c:#0B63CE;--cd:#6CB4FF">
+        <div class="row"><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span class="pill live">Available</span></div>
+        <div class="k">Cloud architecture</div>
+        <h3>Azure Well-Architected</h3>
+        <p>The Azure Well-Architected Framework: five pillars, design review checklists, flow criticality, composite availability, trade-offs, the Well-Architected Review and Azure Advisor.</p>
+        <div class="meta"><span>10 modules</span><span>~55 min</span><span>Beginner–practitioner</span></div>
+        <span class="go">Start course <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="course" href="courses/gcp-well-architected/" style="--c:#A3297A;--cd:#F28AC9">
+        <div class="row"><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span class="pill live">Available</span></div>
+        <div class="k">Cloud architecture</div>
+        <h3>Google Cloud Well-Architected</h3>
+        <p>The Google Cloud Well-Architected Framework: six pillars, perspectives, core principles, SLOs and error budgets, shared fate, cost and performance levers, and sustainability.</p>
+        <div class="meta"><span>10 modules</span><span>~55 min</span><span>Beginner–practitioner</span></div>
+        <span class="go">Start course <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <div class="course planned" style="--c:#667085;--cd:#949DAE">
+        <div class="row"><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><span class="pill soon">Planned</span></div>
+        <div class="k">Platform</div>
         <h3>Platform Engineering</h3>
         <p>Internal developer platforms, golden paths, self-service, and how to measure developer productivity.</p>
         <div class="meta"><span>In progress</span></div>
       </div>
     </div>
-    <p style="color:var(--muted);font-size:15px">Found a course useful? <a href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener">Star the repo on GitHub</a> so others can find it. Want a course on something else? <a href="https://github.com/jazeer888/field-courses/issues/new?template=course-request.md" target="_blank" rel="noopener">Request it on GitHub</a>.</p>
+    <p class="note">Found a course useful? <a href="https://github.com/jazeer888/field-courses" target="_blank" rel="noopener">Star the repo on GitHub</a> so others can find it. Want a course on something else? <a href="https://github.com/jazeer888/field-courses/issues/new?template=course-request.md" target="_blank" rel="noopener">Request it on GitHub</a>.</p>
   </section>
 
   <footer>
     <span>Code under MIT · course content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
     <a href="https://github.com/jazeer888/field-courses/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
     <a href="https://github.com/jazeer888/field-courses/issues/new?template=error-report.md" target="_blank" rel="noopener">Report an error</a>
-    <span>Book companions are independent study guides, not affiliated with the authors or publishers.</span>
+    <span>Book companions and cloud framework courses are independent study guides, not affiliated with the authors, publishers or cloud providers.</span>
   </footer>
 </div>
+<script>
+(function(){
+  const T=["auto","light","dark"], P={auto:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',dark:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>'};
+  const b=document.getElementById("themeBtn"); let t="auto"; try{t=localStorage.getItem("fc-theme")||"auto";}catch(e){}
+  function apply(){ if(t==="auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=t;
+    b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[t]+'</svg>'; const l="Theme: "+(t==="auto"?"match system":t)+". Click to change."; b.title=l; b.setAttribute("aria-label",l); }
+  b.onclick=()=>{t=T[(T.indexOf(t)+1)%3]; try{localStorage.setItem("fc-theme",t);}catch(e){} apply();};
+  apply();
+})();
+</script>
 </body>
 </html>
